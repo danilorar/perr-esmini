@@ -149,8 +149,8 @@ class OuTests(unittest.TestCase):
 
 class SettingsTests(unittest.TestCase):
     def test_registry_finds_every_plugin_and_no_helper(self):
-        self.assertEqual(set(errors.all_plugins()), {'box', 'detection', 'fitted', 'identification', 'ou', 'size',
-                                                         'size_bearing', 'template'})
+        self.assertEqual(set(errors.all_plugins()), {'box', 'classify', 'detection', 'fitted', 'identification', 'ou',
+                                                         'size', 'size_bearing', 'template'})
 
     def test_defaults_are_filled_in(self):
         entries = config([{'type': 'detection'}, {'type': 'size', 'name': 'big', 'scale': 2}])['errors']
@@ -447,6 +447,100 @@ class FittedTests(unittest.TestCase):
                     {'offset_m': 50.0}):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 config([{**self.entry(), **bad}])
+
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+def classify_file(folder, p_wrong=(0.0, 0.0, 0.5, 1.0)):
+    """A parameter file with only what classify reads, profile "test"."""
+    path = Path(folder) / 'classes.json'
+    curve = {'ratio_edges': [1.0, 1.1, 1.2], 'p_wrong': list(p_wrong)}
+    path.write_text(json.dumps({'test': {'frame_period_s': 0.1, 'class_from_size': curve}}), encoding='utf-8')
+    return str(path)
+
+
+class ClassifyTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+
+    def entry(self):
+        return {'type': 'classify', 'parameters': classify_file(self.folder.name), 'profile': 'test'}
+
+    def test_class_follows_the_length_ratio_and_changes_nothing_else(self):
+        for scale, share in ((1.0, 0.0), (1.15, 0.5), (1.25, 1.0)):
+            box = {'type': 'box', 'length_scale': scale, 'keep': 'near_end'}
+            with_class, without = ChainRun([box, self.entry()], seed=5), ChainRun([box], seed=5)
+            for step in range(1200):
+                self.assertEqual(with_class.step(step), without.step(step))
+            rows = with_class.log()
+            without.log()
+            wrong = [row['classify.wrong'] == '1' for row in rows]
+            self.assertEqual(wrong, [row['class_correct'] == '0' for row in rows])
+            self.assertTrue(all(len(set(wrong[k:k + 10])) == 1 for k in range(0, 1200, 10)))  # one draw per frame
+            self.assertAlmostEqual(sum(wrong) / len(wrong), share, delta=0.12)
+
+    def test_missed_frames_keep_the_last_measured_class(self):
+        run = ChainRun([{'type': 'box', 'length_scale': 1.15, 'keep': 'near_end'},
+                        {'type': 'detection', 'miss_rate': 0.3, 'lost_target': 'predict'}, self.entry()], seed=7)
+        for step in range(1200):
+            run.step(step)
+        rows = run.log()
+        measured = [row['classify.measured'] == '1' for row in rows]
+        first = measured.index(True)
+        self.assertTrue(all(row['classify.wrong'] == '0' for row in rows[:first]))
+        kept, last = 0, None
+        for row, now in zip(rows[first:], measured[first:]):
+            if now:
+                last = row['classify.wrong']
+            else:
+                self.assertEqual(row['classify.wrong'], last)
+                kept += 1
+        self.assertGreater(kept, 50)
+
+    def test_rejects_missing_curve_or_profile(self):
+        for bad in ({'profile': 'other'}, {'parameters': fitted_file(self.folder.name)}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                config([{**self.entry(), **bad}])
+
+
+class UnitTests(unittest.TestCase):
+    """The perception unit (docs/UNIT.md): fitted, then size_bearing with keep near_end, then classify."""
+
+    def test_size_and_class_leave_the_gap_of_fitted_alone(self):
+        entries = json.loads((REPO / 'configs' / 'unit_kradar.json').read_text(encoding='utf-8'))['errors']
+        self.assertEqual([entry['type'] for entry in entries], ['fitted', 'size_bearing', 'classify'])
+        lengths, predicted = set(), 0
+        for seed in (1, 2, 3):
+            whole, alone = ChainRun(entries, seed), ChainRun(entries[:1], seed)
+            for step in range(800):
+                gap = 45.0 - 0.05 * step
+                flags_whole, seen_whole = whole.step(step, gap=gap)
+                flags_alone, seen_alone = alone.step(step, gap=gap)
+                self.assertEqual(flags_whole & errors.SEEN, flags_alone & errors.SEEN)
+                # The gap to the near end (centre range - half the length) is what HiDrive reacts to.
+                self.assertAlmostEqual(seen_whole['range'] - seen_whole['length'] / 2.0,
+                                       seen_alone['range'] - seen_alone['length'] / 2.0, places=9)
+                self.assertEqual(seen_whole['speed'], seen_alone['speed'])
+                lengths.add(seen_whole['length'])
+            predicted += sum(row['predicted'] == '1' for row in whole.log())
+            alone.log()
+        self.assertGreater(len(lengths), 100)      # the size error is on
+        self.assertGreater(predicted, 0)           # and missed frames are predicted
+
+    def test_unit_files_use_the_fitted_size_settings(self):
+        parameters = json.loads((REPO / 'pipeline' / 'kradar' / 'parameters.json').read_text(encoding='utf-8'))
+        grid = json.loads((REPO / 'experiments' / 'unit_kradar.json').read_text(encoding='utf-8'))
+        single = json.loads((REPO / 'configs' / 'unit_kradar.json').read_text(encoding='utf-8'))['errors']
+        self.assertEqual({group['name'] for group in grid['groups']}, {'asf', 'pvrcnn', 'l4dr'})
+        for group in grid['groups']:
+            profile, settings = group['name'], group['set']
+            self.assertEqual((settings['errors.fitted.profile'], settings['errors.classify.profile']), (profile, profile))
+            for key, value in parameters[profile]['lead_size']['size_bearing'].items():
+                self.assertEqual(settings[f'errors.size_bearing.{key}'], value, f'{profile} {key}')
+        for key, value in parameters[single[0]['profile']]['lead_size']['size_bearing'].items():
+            self.assertEqual(single[1][key], value, key)
 
 
 if __name__ == '__main__':

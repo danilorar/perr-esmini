@@ -135,10 +135,13 @@ plugin gets the result of the one before it, so the order matters. To use one ty
 | `ou` | range + a correlated error that grows with distance, plus an optional constant bias with the same distance law | `mae_pct` (5.0, mean error at `reference_range_m`), `bias_pct` (0.0, > 0 reads too far), `correlation_time_s` (0.5), `zero_range_m` (3), `reference_range_m` (100) |
 | `detection` | in lost frames: no target, or a predicted range | `miss_rate` (0), `miss_model` (`markov` or `iid`), `miss_mean_s` (0.5), `sensor_period_s` (0.05), `lost_target` (`vanish` or `predict`), `lost_target_motion` (`live` or `frozen`), `lost_target_distance` (`frozen_difference` or `frozen_object`) |
 | `fitted` | range + a bias, an OU error and white noise per 0.1 s frame, and missed frames whose lengths are drawn from the log, all with the values `fit-kradar` fitted (see below); a missed frame is handled as in `detection` | `parameters` (`pipeline/kradar/parameters.json`), `profile` (a detector in that file, such as `asf`), `condition` (`all`, `range`, `normal`, `rain`, `fog` or `snow`), `offset` (`none`; `target`: each target keeps one offset for the whole run, drawn from the log's per-car mean errors, plus the spread around them; `fixed`: every target keeps `offset_m`, for sensitivity studies), `offset_m` (0, metres, > 0 too far), `spread_scale` (1; multiplies the random part, 0 turns it off), `range_error` (true), `misses` (true), `lost_target`, `lost_target_motion`, `lost_target_distance` (as in `detection`) |
+| `classify` | nothing changes: per measured 0.1 s frame the class is right or wrong, with a probability that grows with reported length / true length (from `fit-kradar`); kept while the target is missed; logged only, as the controller gets no class | `parameters` (`pipeline/kradar/parameters.json`), `profile` (a detector in that file) |
 | `template` | range + white noise; a starting point for new plugins | `sigma_m` (0.0) |
 
-Put `identification` before `size`, and `detection` or `fitted` last, so the prediction starts from the range with all
-other errors. `fitted` replaces `ou` and `detection`; do not stack them. The docstring at the top of each file gives
+Put `identification` before `size`, and `detection` or `fitted` after every other plugin that changes the range, so the
+prediction starts from the range with all other errors. `fitted` replaces `ou` and `detection`; do not stack them. A
+size plugin with `keep` `near_end` and `classify` may follow `fitted`, as in the [perception unit](docs/UNIT.md): they
+leave the gap to the near end unchanged. The docstring at the top of each file gives
 the details.
 
 How it works: before each controller step, esmini sends the true state of every object to Python. The plugins change

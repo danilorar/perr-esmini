@@ -31,9 +31,11 @@ studies: how large a whole-run offset can be before a case crashes. spread_scale
 in every mode (0: no random part; 1, the default: as fitted).
 
 A missed frame is handled by the detection plugin's code with lost_target, lost_target_motion and
-lost_target_distance, after the range error, so the remembered range includes it. Put this plugin last, as detection,
-and do not stack it with ou or detection. range_error and misses switch the two parts on and off; each has its own
-random stream, so switching one off leaves the other unchanged.
+lost_target_distance, after the range error, so the remembered range includes it. Put this plugin after every plugin
+that changes the range, as detection, and do not stack it with ou or detection. A size plugin with keep near_end
+(size_bearing, box) and classify may come after it: they leave the gap to the near end unchanged (the perception unit,
+docs/UNIT.md). range_error and misses switch the two parts on and off; each has its own random stream, so switching one
+off leaves the other unchanged.
 """
 import hashlib
 import json
