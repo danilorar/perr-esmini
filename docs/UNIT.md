@@ -55,8 +55,17 @@ The class bins rest on 214-376 boxes above a ratio of 1.1 and 16-66 wrong lead f
   `keep` `near_end` left the brake command equal to the run without error at every 0.01 s step (to about 1e-6).
 - `classify`: it changes no value the controller gets, draws once per 0.1 s frame, keeps the last measured class while
   the target is missed, and follows the curve (tests `ClassifyTests`).
-- Closed loop: `experiments/unit_kradar.json` (2940 runs) should give every run of `fitted_profiles` (group `both`)
-  again; not run yet.
+- Closed loop (`experiments/unit_kradar.json`, 2940 runs, 2026-11-29, see `docs/EXPERIMENTS.md`): who crashes is the
+  same as in `fitted_profiles` (group `both`) in every run, but not everything is equal. HiDrive reads the box width:
+  in 5 cases it moves the first trigger by up to 0.27 s (impact speed 0.6 km/h in the one of them that crashes). In
+  `1573661`, where the lead is 7-10 degrees off the axis, the length error moves the impact speed by up to 8.7 km/h
+  (the case crashes without error, and its impact speed already spans 14-23 km/h over seeds). Two more cases move
+  by 0.7 and 1.2 km/h (`1571564`, `1568678`, not isolated). Elsewhere the minimum gap differs by millimetres. So the
+  crash counts of `fitted_profiles` hold for the unit; impact speeds and trigger times of these cases depend on the
+  size error as well.
+- Class in the closed loop: wrong in 0.24 / 0.87 / 0.29% of measured frames (ASF / PV-RCNN++ / L4DR), against
+  0.49 / 1.28 / 0.30% for the K-Radar lead. The lognormal length error gives a ratio above 1.2 in 0.7-0.8% of frames,
+  the log's in-lane Sedans in 3.5-3.9%, and that bin carries most of the wrong class.
 
 ## Choices and limits
 
@@ -73,7 +82,11 @@ The class bins rest on 214-376 boxes above a ratio of 1.1 and 16-66 wrong lead f
   `classify` ignores those frames, but size columns in `perception_applied.tsv` are measurements only where
   `classify.measured` is 1.
 - With `keep` `near_end` the centre moves along the line of sight by half the length error times |cos| of the angle
-  between the target's heading and the line of sight; for a target off to the side this is an approximation.
+  between the target's heading and the line of sight; for a target off to the side this is an approximation, and in
+  `1573661` (7-10 degrees) it does not keep what HiDrive gets equal.
+- The width error does reach HiDrive (see above); it is in the unit for now, at the K-Radar spread of about 10%.
+- The length error has a thinner tail than the log (ratio above 1.2: 0.7-0.8% against 3.5-3.9%), so the wrong class
+  is too rare for ASF and PV-RCNN++.
 - The class curve comes from Sedans ahead in the ego lane; in other lanes the class is wrong two to three times as
   often at the same ratio. Using the absolute length instead of the ratio would be wrong here: the TASC cars are 5.0 m
   long, the K-Radar Sedans 4.6 m.
