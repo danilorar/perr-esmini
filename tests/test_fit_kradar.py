@@ -155,6 +155,40 @@ class FitKradarTest(unittest.TestCase):
         self.assertAlmostEqual(fit['residual']['all']['sd_m'], 0.2, delta=0.02)
         self.assertLess(fit['tau_s'], 0.3)                                  # white noise: no correlation over time
 
+    def test_lead_size_finds_the_log_ratio_spread_and_the_part_that_stays_with_a_car(self):
+        rng = np.random.default_rng(3)
+        rows = []
+        for track in range(200):
+            car = 0.08 * rng.normal()                                       # stays with the car
+            for frame in range(60):
+                length = 4.6 * math.exp(car + 0.04 * rng.normal())
+                width = 1.8 * math.exp(0.1 * rng.normal())
+                rows.append((f'T{track}', frame, True, 4.6, 1.8, length, width, 30.0, '25-45'))
+        lead = pd.DataFrame(rows, columns=['track_id', 'frame_idx', 'hit', 'length_est', 'width_est', 'det_length',
+                                           'det_width', 'range_m', 'band'])
+        size = fit_kradar.lead_size(lead)
+        self.assertAlmostEqual(size['length']['sd_log'], math.hypot(0.08, 0.04), delta=0.01)
+        self.assertAlmostEqual(size['length']['share_between_tracks'], 0.8, delta=0.1)
+        self.assertAlmostEqual(size['width']['share_between_tracks'], 0.0, delta=0.05)
+        settings = size['size_bearing']
+        self.assertEqual(settings['length_mu'][1:], [0.0, 0.0, 0.0])
+        self.assertAlmostEqual(settings['length_sigma_ref'], size['length']['sd_log'])
+        self.assertAlmostEqual(settings['width_sigma_ref'], 0.1, delta=0.01)
+
+    def test_class_curve_counts_wrong_classes_by_length_ratio_in_the_lane_only(self):
+        rows = []
+        for ratio, wrong, n in ((0.95, 0, 100), (1.05, 1, 100), (1.15, 10, 100), (1.3, 50, 100)):
+            for k in range(n):
+                rows.append((ratio * 4.6, 'BusOrTruck' if k < wrong else 'Sedan', 0.0, k == 0))
+        for k in range(50):                                                 # other lane: left out of the curve
+            rows.append((4.6, 'BusOrTruck', 5.0, False))
+        pairs = pd.DataFrame(rows, columns=['det_length', 'det_class', 'y_est', 'lead']).assign(
+            hit=True, class_name='Sedan', length_est=4.6, x_est=20.0)
+        curve = fit_kradar.class_from_size(pairs, pairs[pairs.lead])
+        self.assertEqual(curve['boxes'], [100, 100, 100, 100])
+        self.assertEqual([round(p, 2) for p in curve['p_wrong']], [0.0, 0.01, 0.1, 0.5])
+        self.assertEqual(curve['lead_boxes'], 4)
+
 
 if __name__ == '__main__':
     unittest.main()

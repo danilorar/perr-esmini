@@ -29,6 +29,10 @@ b, the spread and the misses are fitted per cell: range band (all weather) and w
 white share come from the autocovariance of e along each lead's track (lags up to MAX_LAG frames). A constant offset
 per target and an OU with a tau of several seconds look the same over these lags, so the OU part holds both.
 Sizes: detector length and width over the reference's, per class, for every reference vehicle in the detector area.
+Lead size and class (since 2026-11-29): the lead's length and width error as ln(detector / reference), with the
+settings of the size_bearing plugin that give it (lead_size), and how often a Sedan ahead in the ego lane gets the
+wrong class by the length ratio of its box (class_from_size, read by the classify plugin). Every older value of
+parameters.json is unchanged by them.
 
 parameters.json also lists the lengths of the lead's miss runs, which the fitted error plugin draws from. A run cut off
 by the end of a track or of a block of test frames counts with the length seen, so long losses are if anything short.
@@ -126,6 +130,7 @@ def pair(ref, det, gate=GATE_M):
     ref = ref.reset_index(drop=True)
     det = det.reset_index(drop=True)
     columns = {name: np.full(len(ref), np.nan) for name in ('det_x', 'det_y', 'det_length', 'det_width')}
+    det_class = np.full(len(ref), None, dtype=object)
     det_used = np.zeros(len(det), dtype=bool)
     det_frames = det.groupby(['recording_id', 'frame_idx']).indices
     for key, rows in ref.groupby(['recording_id', 'frame_idx']).indices.items():
@@ -135,8 +140,10 @@ def pair(ref, det, gate=GATE_M):
         i, j = assign(ref.x_est.values[rows], ref.y_est.values[rows], det.x.values[boxes], det.y.values[boxes], gate)
         for name, source in (('det_x', 'x'), ('det_y', 'y'), ('det_length', 'length'), ('det_width', 'width')):
             columns[name][rows[i]] = det[source].values[boxes[j]]
+        if 'class_name' in det:
+            det_class[rows[i]] = det.class_name.values[boxes[j]]
         det_used[boxes[j]] = True
-    out = ref.assign(**columns)
+    out = ref.assign(**columns, det_class=det_class)
     out['hit'] = out.det_x.notna()
     out['error_m'] = np.hypot(out.det_x, out.det_y) - np.hypot(out.x_est, out.y_est)
     return out, det[~det_used]
@@ -305,6 +312,88 @@ def size_table(pairs):
     return pd.DataFrame(rows)
 
 
+def lead_size(lead):
+    """Length and width error of the lead (Sedan, paired frames), as the log ratio x = ln(detector / reference): mean,
+    sd, tau and OU share as for the distance error, the share of the variance that stays with a target for its whole
+    track (variance of the means of tracks with LONG_TRACK+ paired frames over the total), per range band, and the
+    correlation of the two. size_bearing: the settings of the size_bearing plugin that give the same mean and sd at
+    every distance and bearing. No distance law: the length's spread is largest in the middle band, so a law in
+    ln(1 + r / 50 m) as size_bearing has would not follow the bands. One OU with the length's tau carries the whole
+    spread (size_bearing has no white part)."""
+    hits = lead[lead.hit & (lead.det_length > 0) & (lead.det_width > 0)]
+    logs = {'length': np.log(hits.det_length / hits.length_est), 'width': np.log(hits.det_width / hits.width_est)}
+    out = {'rows': len(hits), 'tracks': int(hits.track_id.nunique()),
+           'length_width_correlation': float(np.corrcoef(logs['length'], logs['width'])[0, 1])}
+    settings = {}
+    for name, x in logs.items():
+        rows = hits.assign(x=x.values, u=(x - x.mean()).values)
+        shape = fit_time_structure(*autocovariance(rows))
+        per_track = rows.groupby('track_id').x.agg(['mean', 'size'])
+        bands = {}
+        for band, g in sorted(rows.groupby('band'), key=lambda kv: float(kv[0].split('-')[0])):
+            if '-' in band:
+                bands[f'range {band} m'] = {'rows': len(g), 'range_m': float(g.range_m.median()),
+                                            'mean_log': float(g.x.mean()), 'sd_log': float(g.x.std())}
+        out[name] = {'mean_log': float(x.mean()), 'sd_log': float(x.std()), 'tau_s': shape['tau_s'],
+                     'share_ou': shape['share_ou'],
+                     'share_between_tracks': float(per_track[per_track['size'] >= LONG_TRACK]['mean'].var() / x.var()),
+                     'bands': bands}
+        settings.update({f'{name}_mu': [float(x.mean()), 0.0, 0.0, 0.0], f'{name}_sigma_ref': float(x.std()),
+                         f'{name}_sigma_log': [0.0, 0.0, 0.0, 0.0]})
+    out['size_bearing'] = {**settings, 'correlation_time_s': out['length']['tau_s'],
+                           'length_width_correlation': out['length_width_correlation']}
+    return out
+
+
+SIZE_BINS = (1.0, 1.1, 1.2)
+
+
+def size_bin(ratio):
+    """Index of the length-ratio bin: (0, 1.0], (1.0, 1.1], (1.1, 1.2], (1.2, inf)."""
+    return np.searchsorted(SIZE_BINS, ratio, side='left')
+
+
+def class_from_size(pairs, lead):
+    """How often the detector gives a Sedan the wrong class, by the length ratio of its box (detector / reference), over
+    the Sedans ahead in the ego lane (x > 0, |y| < LANE_M) with a paired box: in other lanes the class is wrong two to
+    three times as often at the same ratio, so they would not describe a lead. Four bins, as a lead has only 16 to 66
+    wrong frames. Check: the lead's own share of wrong frames against the share this curve gives for its ratios."""
+    sedans = pairs[pairs.hit & (pairs.class_name == 'Sedan') & pairs.det_class.notna() & (pairs.x_est > 0)
+                   & (pairs.y_est.abs() < LANE_M)]
+    ratio = (sedans.det_length / sedans.length_est).values
+    wrong = (sedans.det_class != 'Sedan').values
+    index = size_bin(ratio)
+    p = [float(wrong[index == k].mean()) if np.any(index == k) else math.nan for k in range(len(SIZE_BINS) + 1)]
+    lead_hits = lead[lead.hit & lead.det_class.notna()]
+    lead_index = size_bin((lead_hits.det_length / lead_hits.length_est).values)
+    return {'ratio_edges': list(SIZE_BINS), 'p_wrong': p,
+            'boxes': [int(np.sum(index == k)) for k in range(len(SIZE_BINS) + 1)],
+            'sedan_boxes': len(sedans), 'sedan_wrong': float(wrong.mean()),
+            'lead_boxes': len(lead_hits), 'lead_wrong': float((lead_hits.det_class != 'Sedan').mean()),
+            'lead_wrong_from_curve': float(np.mean(np.array(p)[lead_index]))}
+
+
+def size_lines(size, curve):
+    """The summary's part on the lead's size error and the class curve."""
+    lines = ['### Lead: size error (size_bearing plugin) and class from size (classify plugin)', '',
+             f'x = ln(detector / reference) over {size["rows"]} paired lead frames, {size["tracks"]} tracks; '
+             f'correlation of length and width {size["length_width_correlation"]:.2f}.', '']
+    for name in ('length', 'width'):
+        d = size[name]
+        lines.append(f'- {name}: mean {d["mean_log"]:+.3f}, sd {d["sd_log"]:.3f}, tau {d["tau_s"]:.2f} s, OU share '
+                     f'{d["share_ou"]:.2f}, share that stays with the track {d["share_between_tracks"]:.2f}; by band: '
+                     + '; '.join(f'{band} mean {b["mean_log"]:+.3f} sd {b["sd_log"]:.3f}' for band, b in d['bands'].items()))
+    edges = ['0'] + [f'{e:g}' for e in curve['ratio_edges']] + ['inf']
+    lines += ['', f'size_bearing settings: {json.dumps(size["size_bearing"])}', '',
+              f'Wrong class (Sedan read as another class) by length ratio, {curve["sedan_boxes"]} paired Sedan boxes ahead in the lane '
+              f'(wrong {curve["sedan_wrong"]:.2%}): '
+              + ', '.join(f'({a}, {b}] {p:.2%} of {n}' for a, b, p, n in zip(edges[:-1], edges[1:], curve['p_wrong'],
+                                                                             curve['boxes'])) + '.', '',
+              f'Lead: wrong in {curve["lead_wrong"]:.2%} of {curve["lead_boxes"]} paired frames; the curve gives '
+              f'{curve["lead_wrong_from_curve"]:.2%} for the length ratios of the lead.', '']
+    return lines
+
+
 def ghosts(unpaired, reference, test_frames):
     """Unpaired detector boxes in the ego lane with no reference object of any class within GHOST_CLEAR_M."""
     lane = unpaired[unpaired.x.between(*AREA_X_M) & (unpaired.y.abs() < LANE_M)].reset_index(drop=True)
@@ -464,7 +553,8 @@ def fit_detector(item, lead):
             'ghosts': ghosts(item['unpaired'], item['reference'], item['test_frames']),
             'check': both, 'correlation': correlation, 'stretch': stretch, 'lead_rows': len(lead),
             'vehicle_rows': len(pairs), 'vehicle_hit': float(pairs.hit.mean()), 'duplicates': item['duplicates'],
-            'miss_runs_frames': sorted(int(n) for n in miss_stretches(lead)), 'target_offset': target_offsets(lead)}
+            'miss_runs_frames': sorted(int(n) for n in miss_stretches(lead)), 'target_offset': target_offsets(lead),
+            'lead_size': lead_size(lead), 'class_from_size': class_from_size(pairs, lead)}
 
 
 def markdown(frame, digits=3):
@@ -622,7 +712,8 @@ def run(data, meta, detectors, output, check=True):
                                 'sizes': result['sizes'].to_dict('records'), 'ghosts': result['ghosts'],
                                 'target_offset': result['target_offset'], 'duplicates_dropped': result['duplicates'],
                                 'reference_left_out': {k: suspects[k] for k in ('recordings', 'tracks')},
-                                'error_split': split.get(detector, {})}
+                                'error_split': split.get(detector, {}), 'lead_size': result['lead_size'],
+                                'class_from_size': result['class_from_size']}
         offset = result['target_offset']
         spread = ', '.join(f'{name} {cell["sd_m"]:.3f}' for name, cell in offset['residual'].items())
         halves = result['check'][['cell', 'rows_A', 'rows_B', 'b_m_A', 'b_m_B', 'sd_m_A', 'sd_m_B', 'tau_s_A', 'tau_s_B',
@@ -638,6 +729,7 @@ def run(data, meta, detectors, output, check=True):
                   f'Error around each track\'s mean: sd {spread} m; tau {offset["tau_s"]:.2f} s, '
                   f'OU share of the variance {offset["share_ou"]:.2f}.', '',
                   '### Sizes per class', '', markdown(result['sizes']), '',
+                  *size_lines(result['lead_size'], result['class_from_size']),
                   f'Unpaired boxes in the ego lane: {g["unpaired_in_lane_per_s"]:.3f} per second; with no reference '
                   f'object within 5 m: {g["nothing_within_5m_per_s"]:.3f} per second '
                   f'({g["nothing_within_5m_conf_0.5_per_s"]:.3f} with confidence >= 0.5).', '',
