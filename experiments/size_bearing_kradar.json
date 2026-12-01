@@ -1,0 +1,12 @@
+{
+  "name": "size_bearing_kradar",
+  "description": "Length and width errors at the size measured on K-Radar (ASF, Sedan: length ratio 0.99 sd 0.10, width ratio 1.01 sd 0.11), on the TASC car-car cases. radar: the size changes only the box, the near end stays (keep: near_end, range_coupling: none). camera: the range is read wrong by the width factor, as a camera that ranges from an assumed width (range_coupling: width). The correlation time is not fitted; about two thirds of the size variance is between cars, so it is bracketed at 0.5, 5 and 30 s. Per-scenario seeds, 10 per case. The size level is measured; the camera link is assumed. 5978 runs.",
+  "scenarios": ["tasc_car_*"],
+  "groups": [
+    {"name": "no_error", "set": {"errors": []}, "seeds": [1]},
+    {"name": "radar", "set": {"errors": [{"type": "size_bearing", "length_mu": [-0.0156, 0, 0, 0], "length_sigma_ref": 0.0989, "width_mu": [0.0014, 0, 0, 0], "width_sigma_ref": 0.112, "correlation_time_s": 5.0, "keep": "near_end", "range_coupling": "none", "parameter_source": "K-Radar ASF, Sedan boxes in K-Radar test frames: mean and sd of detector/reference length and width (pipeline/kradar/parameters.json 'sizes'), as lognormal log-mean and log-sd. Not fitted: distance and azimuth terms, correlation time, length-width correlation."}]},
+     "vary": {"errors.size_bearing.correlation_time_s": [0.5, 5.0, 30.0]}, "seeds": {"first": 1, "count": 10}},
+    {"name": "camera", "set": {"errors": [{"type": "size_bearing", "length_mu": [-0.0156, 0, 0, 0], "length_sigma_ref": 0.0989, "width_mu": [0.0014, 0, 0, 0], "width_sigma_ref": 0.112, "correlation_time_s": 5.0, "keep": "near_end", "range_coupling": "width", "parameter_source": "K-Radar ASF, Sedan boxes in K-Radar test frames: mean and sd of detector/reference length and width (pipeline/kradar/parameters.json 'sizes'), as lognormal log-mean and log-sd. Not fitted: distance and azimuth terms, correlation time, length-width correlation."}]},
+     "vary": {"errors.size_bearing.correlation_time_s": [0.5, 5.0, 30.0]}, "seeds": {"first": 1, "count": 10}}
+  ]
+}
