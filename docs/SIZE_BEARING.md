@@ -94,7 +94,9 @@ Outside the domain it passes through unchanged and records `outside_domain`; it 
 not hide the object or simulate field-of-view detection. By default it also passes
 through when a preceding identification plugin marks the class wrong. Set
 `only_correct_class=false` only when the experiment requires dimension errors in those
-frames. Place this plugin before detection so prediction/copying has a clear order.
+frames. Like `box` and `size`, it does not read whether detection hid the frame, so put
+it where the chain puts those plugins: before detection when detection runs last (detection
+then remembers the perceived range and size), after it when detection runs first.
 
 The default log-error limit ln(4) bounds each plugin's multiplier to [0.25,4]. Clipping
 is a declared numerical/model guard, NOT an inferred sensor property; both the raw
