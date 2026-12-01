@@ -22,6 +22,11 @@ so this file is the shared record of what was run and what it showed.
 | Grid | Question | Runs | Date run | Machine | Main result | Verdict |
 |---|---|---|---|---|---|---|
 | `smoke` | Does the pipeline work end to end? | 6 | 2026-11-08 | Windows 11, `247f6cc` | 6/6 finish; only `gidas_1554431` without error crashes | Works; same numbers before and after a fresh setup from `main` |
+| `size_bearing_smoke` | Does the physical-size plugin pass through neutrally and run with assumed distance/azimuth coefficients? | 9 | 2026-11-12 | Windows 11 x64 | 9 completed; neutral ego outputs equal all 3 references; 6 road-geometry warnings | Integration passed; coefficients uncalibrated |
+| `size_bearing_bias` | A constant width error passed to the range like a camera that ranges from an assumed size (`range_coupling: width`): where do the TASC car-car cases start to crash? | 686 | 2026-11-17 | Windows 11, `c32dac3` | Safe cases (81) that crash at width factor 0.8 / 0.9 / 0.95 / 1.05 / 1.1 / 1.2: 0 / 0 / 0 / 2 / 4 / 34; median range error at braking start −3.0 / −1.5 / −0.75 / +0.75 / +1.5 / +3.0 m. The 2 at 1.05 are `1571693` and `1620061`, the same two that crash at OU bias +5%. The 17 cases that crash without error: 16, 16, 14 avoid it at 0.8, 0.9, 0.95; all 17 crash from 1.05, median relative impact +11, +16, +23 km/h | Same direction as `ou_bias`: reading too far eats the margin, too near is safe and brakes earlier (median −0.2 s at 0.9). Per percentage the size law is harsher than the OU bias (34 against 23 of 81 at 20%), as it gives about 20% more error at braking start (3.0 against 2.5 m); at 5% the same two cases crash. Sensitivity levels, not sensor values |
+| `size_bearing_random` | Random correlated width error, passed to the range, flat or growing with distance: does the crash rate follow the spread as for OU, and does it matter where in distance the error is large? | 5978 | 2026-12-02 | Windows 11, `d602039` | Rerun with per-scenario seeds (first run, shared seeds, in `output/grids/size_bearing_random_shared_seeds/`). Safe-case runs that crash, of 810, `flat` / `growing` (bootstrap over cases): 5%: 16 = 2.0% (0.1–4.7%) / 13 = 1.6% (0.0–4.1%); 10%: 43 = 5.3% (3.0–8.3%) / 23 = 2.8% (0.9–5.6%); 20%: 92 = 11.4% (8.6–14.4%) / 61 = 7.5% (5.2–10.2%). Paired, crash only with `flat` / only with `growing`: 4 / 1 (p = 0.38), 20 / 0 (p = 2e-6), 41 / 10 (p = 2e-5). Crashes spread over all seeds | The crash rate rises steadily with the range error at braking start (about 15 m): sorted by that spread the six groups give 1.6, 2.0, 2.8, 5.3, 7.5, 11.4% from 0.5 to 3.0 m, and `growing`, smaller at braking start, crashes less. Matches OU at the same spread up to 1.5 m (`tasc_tolerance`, per-scenario seeds: 2.0% at 0.8 m, 5.1% at 1.5 m); at 3 m 11.4% against 7.9%, intervals overlapping. The first run's peak at 1.9 m and fall at 3 m came from its shared seeds. Sensitivity levels, not sensor values |
+| `size_bearing_width` | Width alone, no range change: does the controller use the perceived width? | 700 | 2026-11-17 | Windows 11, `c32dac3` | No collision outcome changes at any factor (0.5–1.5) in car-car (98), cyclist (21) or bicycle (21) cases. First trigger moves by more than 0.01 s in 4, 1, 1, 2 car cases and 1, 1, 0, 0 cyclist cases at 0.5, 0.75, 1.25, 1.5 (at most 0.06 s), in no bicycle case; minimum gap changes by at most 0.31 m | By the rule HiDrive does read the perceived width, as some trigger times move, but the effect is small: no new or avoided crash up to ±50%, and a narrower width took no bicycle out of the path. A width error matters through the range (camera size law), not by itself. Sensitivity levels, not sensor values |
+| `size_bearing_kradar` | Length and width errors at the size K-Radar measured (ASF, Sedan): does HiDrive crash more when they only change the box (radar-like) or when the width sets the range (camera-like)? | 5978 | 2026-12-02 | Windows 11, `d602039` | Safe-case runs that crash, of 810, at tau 0.5 / 5 / 30 s (bootstrap over cases): `radar` 0 / 0 / 0 (median first trigger unchanged); `camera` 54 = 6.7% (4.2–9.8%) / 60 = 7.4% (4.8–10.2%) / 43 = 5.3% (3.3–7.5%), in 30 / 33 / 27 cases, median range RMSE 1.9 / 1.7 / 1.4 m. Of the 170 runs of the 17 cases that crash without error, `camera` avoids 68 / 58 / 55 | At the size K-Radar measured, a size error that only changes the box does nothing to HiDrive. If the width set the range, as in a camera that ranges from size, the same size error crashes 5–7% of safe-case runs, about 4–5 times the `fitted` distance error alone (ASF 1.4%). A long-lasting error crashes slightly less, not more. Size level measured, camera link assumed |
 | `range_factors` | Size, identification, detection and OU errors, each alone: which matter? | 1899 | 2026-11-08 | Windows 11, `247f6cc` | Safe scenarios: target vanishing while missed 30/400 crash (95% CI 5.3–10.5%); wrong class ×1.77 at 20% 9/60 (8.1–26.1%), at 5% 1/60; size scale 1.1 1/2, 1.2 2/2; OU 0.8% and 1.4% 0/60; all other cells 0 | At these assumed values detection, identification (×1.77) and size (from +10%) can cause crashes, OU at 0.8–1.4% does not. Same as the 2026-11-01 studio sweep, run by run |
 | `detection_seeds_50_99` | Extra seeds 50–99 for the detection groups of `range_factors` | 600 | | | | |
 | `ou_size` | How large must the OU error be before safety changes? | 282 | 2026-11-08 | Windows 11, `247f6cc` | Safe scenarios: 0/60 at 5%, 5/60 at 10% (3.6–18.1%), 8/60 at 20% (6.9–24.2%). `gidas_1554431`: 17, 14, 12 of 30 crash, median impact 17.5, 19.6, 24.7 km/h (no error 10.5) | Safe scenarios start crashing between 5% and 10%; on `gidas_1554431` fewer but harder crashes as the error grows. Sizes are sensitivity levels, not sensor values. Same as the 2026-11-03 studio sweep, run by run |
@@ -153,3 +158,108 @@ so this file is the shared record of what was run and what it showed.
   proportion to the run lengths, so this one loss gives 16% of such starts a remaining miss over 4 s.
 - Scripts and full output: `rates.py` (crash shares, bootstrap over cases, crashes by miss length), `analyse_fitted.py`,
   `gen_check.py` and `analysis.txt` in `output/grids/fitted_profiles/`; `per_seed.py` with the first run.
+
+### `size_bearing_smoke`
+
+Preregistered decision rule (2026-11-12): every baseline/neutral/demo run must complete;
+the neutral controller outputs must equal the matching baseline outputs. Perception
+logs must contain applied physical dimensions, and demo dimensions must differ from
+truth. This checks integration only: current rear-end scenarios do not cover large
+azimuths, and one seed per cell cannot establish a collision probability. Assumed demo
+coefficients and model details are in SIZE_BEARING.md. Separately, the integration test
+must show that increased perceived length reaches the example AEB and changes its
+braking time while true dimensions remain unchanged.
+
+### `size_bearing_bias`, `size_bearing_random`, `size_bearing_width` (decision rules written 2026-11-17, before running)
+
+Needed first: `python -m pipeline import-tasc <folder>`, plus `--bicycle` for `size_bearing_width`. All three use
+`size_bearing` with assumed levels; `parameter_source` says so in every run. The "safe cases" are the 81 car-car cases
+that do not crash without error (`tasc_baseline`). Report the range error at braking start in metres, so the levels
+compare with `tasc_tolerance` and `ou_bias`.
+
+- `size_bearing_bias`: width factor 0.8, 0.9, 0.95, 1.05, 1.1, 1.2, `range_coupling: width`, no randomness, one run per case
+  and level. With sigma 0 this equals the `size` plugin at the same scale (tested), so it is the camera size law on the
+  TASC cases, which `tasc_tolerance` ran only with the `ou` distance law.
+  - Rule: per level, the number of safe cases that crash, and the smallest factor with a new crash on each side of 1.
+    Prediction from `ou_bias`: a too-far reading (factor > 1) crashes, a too-near one does not. If a factor of 1.05 or
+    0.95 already adds a crash, report it as more harmful than the `ou` bias of the same percentage, as the size law
+    scales with the whole range. For the 17 cases that crash without error, the change in median impact speed.
+- `size_bearing_random`: width log-ratio standard deviation 5, 10, 20% at 50 m, tau 0.5 s, `range_coupling: width`,
+  seeds 1–10 per case. `flat`: same spread at every distance. `growing`: spread × (1 + r/50) / 2, so half at 0 m, equal
+  at 50 m, double at 150 m. The noise stream depends only on seed, plugin label and target, so `flat` and `growing`
+  at the same level use the same draws and differ only in how far each draw is scaled.
+  - Rule 1: crash rate of the safe cases per law and level, with a Wilson 95% CI, beside `tasc_tolerance` OU 5/10/20%
+    (1.2, 6.8, 16.8%) and matched by the error at braking start, not by the percentage.
+  - Rule 2, paired: per level, count the case-seed pairs that crash only with `flat` and only with `growing`; the
+    distance law matters if an exact two-sided sign test on those counts gives p < 0.05. Prediction: braking starts
+    well inside 50 m, where `growing` is smaller, so `growing` crashes less. That would mean the near-range error drives
+    safety, not the error at long range.
+- `size_bearing_width`: width factor 0.5, 0.75, 1.25, 1.5 alone, no range change, no randomness, on car-car,
+  cyclist (car-sized box) and bicycle (0.6 m wide) cases.
+  - Rule: the controller uses the perceived width if, at any level, a case changes its collision outcome or its
+    first trigger time by more than 0.01 s against `no_error`. Otherwise record "no effect of width alone up to ±50%"
+    as a negative result. Car-car cases, in lane, are the control; bicycle cases are where a narrower width could take
+    an offset cyclist out of the path. `example_aeb` does use width for that; whether HiDrive does is not known (black box).
+
+Results (2026-11-17, Windows 11, `c32dac3`, no local changes, 0 of 7364 runs failed; `completed_with_warnings` is the
+known polyline road warning). 81 car-car cases are safe and 17 crash without error, as in `tasc_baseline`.
+
+- `size_bearing_bias`. Rule: new crashes start at 1.05 above 1 (2 cases) and not at all below 1 (none down to 0.8).
+  The rule's clause "a crash already at 1.05 means more harmful than the `ou` bias of the same percentage" is met, but
+  at 5% the `ou` bias crashes the same two cases, so the difference only shows at larger factors (20%: 34 against 23 of
+  81), where the size law gives more error at braking start. As in `tasc_tolerance`, the margin without error ranks the
+  cases: at 1.2, all 21 with a margin under 15% crash, 10 of 47 at 20–30% and none of 8 over 30%. The predicted
+  direction (too far crashes, too near does not) holds.
+- `size_bearing_random`. Rule 1: see the table; the crash rate rises with the spread at braking start, about as for
+  OU up to 1.5 m, and falls again at 3 m. Rule 2: the distance law matters at 10% and 20% (p < 1e-15 and 7e-4), not
+  at 5%. The prediction that `growing` crashes less held at 10% only: at 20% `growing` crashes more, because its 1.9 m
+  spread at braking start is near the peak of the curve, while `flat` at 3.0 m is past it. The common reading: what
+  counts is the error at the range where braking starts, not at long range.
+  Rerun 2026-12-02 with per-scenario seeds: see the table row; the first run's numbers above are kept for the record.
+  Caveat (found 2026-12-01): this run used shared seeds, as every grid before `407795b`, so a seed gave the same
+  draws in all 81 cases. Crashes bunch in two seeds: seeds 5 and 8 give 69 of the 82 crashes at `flat` 10%, 45 of 74 at
+  `flat` 20% and 90 of 106 at `growing` 20%. Runs are not independent, so the Wilson intervals and the sign-test
+  p-values above are too narrow, and the curve rests on few draws. The grid now uses the default per-scenario seeds;
+  `"base": {"seed_scope": "shared"}` repeats this run. `size_bearing_bias` and `size_bearing_width` have no random
+  part and are not affected.
+- `size_bearing_width`. Rule met (trigger times move by up to 0.06 s), so HiDrive uses the perceived width in some
+  way; no outcome changes, so width alone is a negative result up to ±50%. The prediction that a narrower width takes
+  an offset cyclist out of the path did not hold for these 21 bicycle cases.
+- Analysis: `output/grids/size_bearing_analysis.py` on the machine that ran the grids (not in Git), next to the results.
+
+### `size_bearing_kradar` (decision rules written 2026-12-01, before running)
+
+Size level from `pipeline/kradar/parameters.json` `sizes` (ASF, Sedan boxes in the K-Radar test frames, every Sedan in
+the detector area, not only the lead): length ratio 0.989, sd 0.098; width ratio 1.008, sd 0.113; as lognormal log-mean
+and log-sd `length_mu` −0.0156, `length_sigma_ref` 0.0989, `width_mu` 0.0014, `width_sigma_ref` 0.112. PV-RCNN++ gives
+almost the same. Not fitted: distance and azimuth terms (zero), length–width correlation (zero) and the correlation
+time: two thirds of the length variance is between cars, so the error lasts long, and tau is bracketed at 0.5, 5 and
+30 s (30 s is about a whole run). Per-scenario seeds (`seed_scope` `scenario`), seeds 1–10. The size level is measured;
+the camera link (`range_coupling: width`) is an assumption, as these detectors do not range from size.
+
+- `radar` (`keep: near_end`, `range_coupling: none`): the near end and the gap stay true, only the box size changes.
+  K-Radar agrees: the centre moves 0.29 m (ASF) per metre of length error, so the near end moves about 0.2 m per metre,
+  about 0.1 m for the 0.46 m length sd. Prediction from `size_bearing_width` (0 of 560 outcomes changed): no effect.
+  Rule: the radar-like size error is negligible for HiDrive if, at every tau, at most 2 of the 810 safe-case runs crash
+  and the median first trigger moves by under 0.1 s.
+- `camera` (`range_coupling: width`): a width log-sd of 0.112 gives a range sd of about 1.7 m at braking start (about
+  15 m). Prediction: crashes, more at long tau, where the error acts like a whole-run offset (`fitted_target_offsets` on
+  `Aron-dev`: crashes start at about 1.7 m whole-run offset). Rule: crash rate of the safe cases per tau, with a Wilson
+  95% CI and a bootstrap over cases; the camera link matters at that size if the lower CI bound exceeds the `fitted`
+  distance error alone (ASF 1.4%, `fitted_profiles`).
+
+Results (2026-12-02, Windows 11, `d602039`, no local changes, 0 of 11,956 runs failed). 81 car-car cases safe, 17 crash
+without error. Crashes are spread over the seeds (at most 17 of 92 in one seed).
+
+- `size_bearing_kradar`, `radar`: rule met. 0 of 810 safe-case runs crash at every tau and the median first trigger does
+  not move. The size error K-Radar measured, applied to the box only, is negligible for HiDrive.
+- `size_bearing_kradar`, `camera`: rule met. The lowest bootstrap bound (3.3% at 30 s) is above 1.4%, so at the measured
+  size the camera link matters. The prediction that a long tau crashes more failed: 30 s crashes least. A possible
+  reason, not tested: with a near-constant error about half the runs read too near all the way and brake early, while a
+  short tau gives every run some too-far moments.
+- `size_bearing_random` rerun: rule 1, the crash rate follows the spread at braking start and is close to OU at the same
+  spread up to 1.5 m. Rule 2, the distance law matters at 10% and 20% (p = 2e-6 and 2e-5), not at 5% (p = 0.38), and the
+  prediction that `growing` crashes less now holds. With the shared seeds the first run had `growing` crashing more at
+  20% and a fall at 3 m; neither survives. At 3 m the size error crashes more than OU (11.4% against 7.9%, overlapping
+  intervals); the lognormal error reads too far by more than too near, a possible reason, not tested.
+- Analysis: `kradar.py` and `random2.py` in `output/grids/` on the machine that ran the grids (not in Git).
