@@ -2,7 +2,7 @@
 
 Continue on `feature/esmini-perception`, using `pipeline/` for new experiments.
 The original `experiments/esmini-perception/` remains a historical implementation.
-The scenario IDs retain `gidas_`, but these are TASC data.
+The active TASC registry uses category-prefixed scenario IDs. Historical outputs use `gidas_` IDs.
 
 Migration verified on 2026-11-10: 51 tests passed, 160,000 original C++ detection flags matched,
 and all 1203 previous HiDrive main runs matched. See [the migration report](DETECTION_MIGRATION_20261110.md).
@@ -45,6 +45,10 @@ Use one sampled detection state per target and sensor frame; plotting and contro
 history input means the preceding detection result, not accumulated track age or missing duration.
 
 ## Original sensitivity design on the new pipeline
+
+The exact migration inputs and `gidas_` IDs are available at commit `0feeb56`. The current grid selects the
+three corresponding cases from the new download and writes to `output/grids/detection_baseline_100_downloaded`.
+The comparator command below reads the archived migration output.
 
 ```bash
 .venv/bin/python -m pipeline grid experiments/detection_baseline_100.json --list

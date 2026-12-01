@@ -1,0 +1,10 @@
+{
+  "esmini_name": "ALKS_R157SM_ReferenceDriver_AEB",
+  "backend": "native_aeb",
+  "sources": [],
+  "header": "",
+  "factory": "",
+  "properties": {"mode": "override", "aebTTC": "1.5", "aebDeceleration": "8.3385"},
+  "signals": {"active": "AEB_active", "acceleration": "Acceleration"},
+  "supports_dynamic_observations": true
+}

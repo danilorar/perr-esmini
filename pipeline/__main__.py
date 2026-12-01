@@ -14,6 +14,11 @@ def command_setup(args):
     build(with_controllers=not args.without_controllers, cmake=args.cmake, jobs=args.jobs)
 
 
+def command_setup_native(args):
+    from .native_aeb import build
+    build(args.engine_home)
+
+
 def command_run(args):
     from .config import validate
     from .run import run
@@ -63,6 +68,10 @@ def main():
     setup.add_argument('--jobs', type=int, help='parallel compile jobs')
     setup.add_argument('--without-controllers', action='store_true', help=argparse.SUPPRESS)
     setup.set_defaults(function=command_setup)
+
+    native = commands.add_parser('setup-native-aeb', help='build the native AEB runner using an ABI-2 esmini distribution')
+    native.add_argument('--engine-home', type=Path, help='existing v3.8.1 distribution with accsim_bridge.json; copied into runtime')
+    native.set_defaults(function=command_setup_native)
 
     run = commands.add_parser('run', help='run one simulation from a configuration file')
     run.add_argument('config')

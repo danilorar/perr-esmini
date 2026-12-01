@@ -1,0 +1,530 @@
+{
+  "reference": {
+    "rows": 114971,
+    "frames": 30687,
+    "recordings": 58,
+    "columns": {
+      "dataset": "str",
+      "reference_package": "str",
+      "recording_id": "str",
+      "frame_idx": "int64",
+      "track_id": "str",
+      "class_name": "str",
+      "x": "float64",
+      "y": "float64",
+      "z": "float64",
+      "yaw": "float64",
+      "length": "float64",
+      "width": "float64",
+      "height": "float64",
+      "vx_est": "float64",
+      "vy_est": "float64",
+      "speed_est": "float64",
+      "p_xx": "float64",
+      "p_yy": "float64",
+      "x_meas": "float64",
+      "y_meas": "float64",
+      "class_original": "str",
+      "reference_row": "int64"
+    },
+    "nulls": {
+      "dataset": 0,
+      "reference_package": 0,
+      "recording_id": 0,
+      "frame_idx": 0,
+      "track_id": 0,
+      "class_name": 0,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "length": 0,
+      "width": 0,
+      "height": 0,
+      "vx_est": 128,
+      "vy_est": 128,
+      "speed_est": 128,
+      "p_xx": 0,
+      "p_yy": 0,
+      "x_meas": 0,
+      "y_meas": 0,
+      "class_original": 0,
+      "reference_row": 0
+    },
+    "classes": {
+      "Sedan": 87361,
+      "BusOrTruck": 20153,
+      "Pedestrian": 5935,
+      "Bicycle": 978,
+      "Motorcycle": 544
+    },
+    "ids": {
+      "track_id": {
+        "unique": 1746,
+        "duplicate_same_frame": 0
+      }
+    },
+    "geometry_quantiles": {
+      "x": {
+        "0.0": -136.2790076379282,
+        "0.01": -22.33997413394268,
+        "0.5": 33.08872723990247,
+        "0.99": 109.03138020318922,
+        "1.0": 209.6228383959018
+      },
+      "y": {
+        "0.0": -79.4354124300305,
+        "0.01": -20.540318151510277,
+        "0.5": 1.1973478456356188,
+        "0.99": 33.51282045610299,
+        "1.0": 64.10567592205162
+      },
+      "z": {
+        "0.0": -6.609184371733038,
+        "0.01": -1.3001807163293988,
+        "0.5": -0.19999999747210923,
+        "0.99": 2.158239281679882,
+        "1.0": 7.507755091963341
+      },
+      "yaw": {
+        "0.0": -3.1415926535897927,
+        "0.01": -3.1394109920248003,
+        "0.5": 0.00015707963267949562,
+        "0.99": 3.141592653589793,
+        "1.0": 3.141592653589793
+      },
+      "length": {
+        "0.0": 0.4390846743295018,
+        "0.01": 0.5515945578231293,
+        "0.5": 4.627276364445856,
+        "0.99": 14.016197715502859,
+        "1.0": 21.139498370322272
+      },
+      "width": {
+        "0.0": 0.388,
+        "0.01": 0.4888195402298851,
+        "0.5": 2.212632195003753,
+        "0.99": 2.63531859892118,
+        "1.0": 2.666
+      },
+      "height": {
+        "0.0": 1.235,
+        "0.01": 1.3425308505711895,
+        "0.5": 2.001766190977887,
+        "0.99": 4.0,
+        "1.0": 4.0
+      }
+    },
+    "missing_indices_within_observed_span": 2517,
+    "track_frame_deltas": {
+      "1.0": 113010,
+      "2.0": 87,
+      "3.0": 47,
+      "4.0": 22,
+      "5.0": 18,
+      "6.0": 8,
+      "7.0": 7,
+      "8.0": 4,
+      "9.0": 6,
+      "10.0": 6,
+      "11.0": 1,
+      "12.0": 1,
+      "14.0": 2,
+      "15.0": 1,
+      "16.0": 1,
+      "17.0": 1,
+      "19.0": 2,
+      "20.0": 1
+    },
+    "eligible_reference_boxes": 75716
+  },
+  "asf": {
+    "rows": 70427,
+    "frames": 27039,
+    "recordings": 58,
+    "columns": {
+      "recording_id": "str",
+      "frame_idx": "int64",
+      "track_id": "str",
+      "source": "str",
+      "class_name": "str",
+      "x": "float64",
+      "y": "float64",
+      "z": "float64",
+      "yaw": "float64",
+      "length": "float64",
+      "width": "float64",
+      "height": "float64",
+      "confidence": "float64",
+      "visibility": "str",
+      "track_id_baseline": "str",
+      "track_id_simpletrack": "str",
+      "track_id_immortal": "str",
+      "candidate_row": "int64"
+    },
+    "nulls": {
+      "recording_id": 0,
+      "frame_idx": 0,
+      "track_id": 0,
+      "source": 0,
+      "class_name": 0,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "length": 0,
+      "width": 0,
+      "height": 0,
+      "confidence": 0,
+      "visibility": 0,
+      "track_id_baseline": 0,
+      "track_id_simpletrack": 0,
+      "track_id_immortal": 0,
+      "candidate_row": 0
+    },
+    "classes": {
+      "Sedan": 59167,
+      "BusOrTruck": 11260
+    },
+    "ids": {
+      "track_id": {
+        "unique": 70427,
+        "duplicate_same_frame": 0
+      },
+      "track_id_baseline": {
+        "unique": 5127,
+        "duplicate_same_frame": 0
+      },
+      "track_id_simpletrack": {
+        "unique": 5239,
+        "duplicate_same_frame": 0
+      },
+      "track_id_immortal": {
+        "unique": 3642,
+        "duplicate_same_frame": 0
+      }
+    },
+    "geometry_quantiles": {
+      "x": {
+        "0.0": 2.455040426,
+        "0.01": 3.3435889638,
+        "0.5": 34.653846,
+        "0.99": 73.39086680000001,
+        "1.0": 76.37522000000001
+      },
+      "y": {
+        "0.0": -16.106686,
+        "0.01": -12.030183010000002,
+        "0.5": 0.0310241,
+        "0.99": 15.024134580000005,
+        "1.0": 15.905729999999998
+      },
+      "z": {
+        "0.0": -1.4037961,
+        "0.01": -0.3726334736,
+        "0.5": 0.5869405,
+        "0.99": 2.411333566,
+        "1.0": 3.8415992
+      },
+      "yaw": {
+        "0.0": 0.7904376,
+        "0.01": 1.5108834660000001,
+        "0.5": 6.268323,
+        "0.99": 6.47895496,
+        "1.0": 7.0638237
+      },
+      "length": {
+        "0.0": 2.908361,
+        "0.01": 3.48017057,
+        "0.5": 4.56772,
+        "0.99": 13.353057540000007,
+        "1.0": 20.717384
+      },
+      "width": {
+        "0.0": 1.3281684,
+        "0.01": 1.633245162,
+        "0.5": 2.2287552,
+        "0.99": 4.356362012000003,
+        "1.0": 5.589836
+      },
+      "height": {
+        "0.0": 1.1039296,
+        "0.01": 1.34062627,
+        "0.5": 2.0896277,
+        "0.99": 5.068630260000003,
+        "1.0": 6.50809
+      }
+    },
+    "missing_indices_within_observed_span": 4265,
+    "frames_outside_reference": 0,
+    "reference_frames_without_export": 3648,
+    "score_min": 0.30002555,
+    "score_max": 0.9653854,
+    "source_values": [
+      "candidate"
+    ],
+    "visibility_values": {
+      "unknown": 70427
+    }
+  },
+  "l4dr": {
+    "rows": 98988,
+    "frames": 27460,
+    "recordings": 58,
+    "columns": {
+      "recording_id": "str",
+      "frame_idx": "int64",
+      "track_id": "str",
+      "source": "str",
+      "class_name": "str",
+      "x": "float64",
+      "y": "float64",
+      "z": "float64",
+      "yaw": "float64",
+      "length": "float64",
+      "width": "float64",
+      "height": "float64",
+      "confidence": "float64",
+      "visibility": "str",
+      "track_id_baseline": "str",
+      "track_id_simpletrack": "str",
+      "track_id_immortal": "str",
+      "candidate_row": "int64"
+    },
+    "nulls": {
+      "recording_id": 0,
+      "frame_idx": 0,
+      "track_id": 0,
+      "source": 0,
+      "class_name": 0,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "length": 0,
+      "width": 0,
+      "height": 0,
+      "confidence": 0,
+      "visibility": 0,
+      "track_id_baseline": 0,
+      "track_id_simpletrack": 0,
+      "track_id_immortal": 0,
+      "candidate_row": 0
+    },
+    "classes": {
+      "Sedan": 79969,
+      "BusOrTruck": 19019
+    },
+    "ids": {
+      "track_id": {
+        "unique": 98988,
+        "duplicate_same_frame": 0
+      },
+      "track_id_baseline": {
+        "unique": 12659,
+        "duplicate_same_frame": 0
+      },
+      "track_id_simpletrack": {
+        "unique": 12362,
+        "duplicate_same_frame": 2222
+      },
+      "track_id_immortal": {
+        "unique": 8793,
+        "duplicate_same_frame": 0
+      }
+    },
+    "geometry_quantiles": {
+      "x": {
+        "0.0": 2.1209847,
+        "0.01": 3.342576847,
+        "0.5": 35.314286499999994,
+        "0.99": 73.62587560000001,
+        "1.0": 74.97783000000001
+      },
+      "y": {
+        "0.0": -16.391026,
+        "0.01": -12.40192306,
+        "0.5": 0.03073136500000001,
+        "0.99": 15.00307137,
+        "1.0": 15.880821999999998
+      },
+      "z": {
+        "0.0": -1.5647599,
+        "0.01": -0.43107465120000005,
+        "0.5": 0.5865007,
+        "0.99": 2.4325821740000015,
+        "1.0": 4.346506
+      },
+      "yaw": {
+        "0.0": 0.7867262,
+        "0.01": 1.345259014,
+        "0.5": 6.272185800000001,
+        "0.99": 6.494895871,
+        "1.0": 7.0577974
+      },
+      "length": {
+        "0.0": 1.0079019,
+        "0.01": 3.343561218,
+        "0.5": 4.61873105,
+        "0.99": 13.119507610000012,
+        "1.0": 21.157084
+      },
+      "width": {
+        "0.0": 1.1513784,
+        "0.01": 1.605233777,
+        "0.5": 2.2363887,
+        "0.99": 4.259707188000001,
+        "1.0": 5.95144
+      },
+      "height": {
+        "0.0": 0.81376714,
+        "0.01": 1.283916503,
+        "0.5": 2.11413675,
+        "0.99": 5.014469499000003,
+        "1.0": 7.302047
+      }
+    },
+    "missing_indices_within_observed_span": 3896,
+    "frames_outside_reference": 0,
+    "reference_frames_without_export": 3227,
+    "score_min": 0.30000153,
+    "score_max": 0.9995746,
+    "source_values": [
+      "candidate"
+    ],
+    "visibility_values": {
+      "unknown": 98988
+    }
+  },
+  "pvrcnn": {
+    "rows": 71536,
+    "frames": 26613,
+    "recordings": 58,
+    "columns": {
+      "recording_id": "str",
+      "frame_idx": "int64",
+      "track_id": "str",
+      "source": "str",
+      "class_name": "str",
+      "x": "float64",
+      "y": "float64",
+      "z": "float64",
+      "yaw": "float64",
+      "length": "float64",
+      "width": "float64",
+      "height": "float64",
+      "confidence": "float64",
+      "visibility": "str",
+      "track_id_baseline": "str",
+      "track_id_simpletrack": "str",
+      "track_id_immortal": "str",
+      "yaw_deg": "float64",
+      "candidate_row": "int64"
+    },
+    "nulls": {
+      "recording_id": 0,
+      "frame_idx": 0,
+      "track_id": 0,
+      "source": 0,
+      "class_name": 0,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "length": 0,
+      "width": 0,
+      "height": 0,
+      "confidence": 0,
+      "visibility": 0,
+      "track_id_baseline": 0,
+      "track_id_simpletrack": 0,
+      "track_id_immortal": 0,
+      "yaw_deg": 0,
+      "candidate_row": 0
+    },
+    "classes": {
+      "Sedan": 60038,
+      "BusOrTruck": 11498
+    },
+    "ids": {
+      "track_id": {
+        "unique": 71536,
+        "duplicate_same_frame": 0
+      },
+      "track_id_baseline": {
+        "unique": 6515,
+        "duplicate_same_frame": 0
+      },
+      "track_id_simpletrack": {
+        "unique": 6673,
+        "duplicate_same_frame": 0
+      },
+      "track_id_immortal": {
+        "unique": 4535,
+        "duplicate_same_frame": 0
+      }
+    },
+    "geometry_quantiles": {
+      "x": {
+        "0.0": 2.093741,
+        "0.01": 3.1283458,
+        "0.5": 35.477599,
+        "0.99": 73.7415826,
+        "1.0": 75.413909
+      },
+      "y": {
+        "0.0": -16.55563,
+        "0.01": -13.00081265,
+        "0.5": -0.04442399999999999,
+        "0.99": 15.0683048,
+        "1.0": 15.906248999999999
+      },
+      "z": {
+        "0.0": -1.644632,
+        "0.01": -0.3769202,
+        "0.5": 0.600255,
+        "0.99": 2.2901677499999984,
+        "1.0": 4.116709
+      },
+      "yaw": {
+        "0.0": -1.569638,
+        "0.01": -1.38899065,
+        "0.5": 0.003925,
+        "0.99": 1.4539908999999995,
+        "1.0": 1.569711
+      },
+      "length": {
+        "0.0": 2.54893,
+        "0.01": 3.2853041000000003,
+        "0.5": 4.555863,
+        "0.99": 13.6352479,
+        "1.0": 27.30764
+      },
+      "width": {
+        "0.0": 1.379912,
+        "0.01": 1.6146405000000001,
+        "0.5": 2.2200670000000002,
+        "0.99": 4.246063999999996,
+        "1.0": 5.569586
+      },
+      "height": {
+        "0.0": 0.941794,
+        "0.01": 1.3204422,
+        "0.5": 2.035701,
+        "0.99": 4.991106899999998,
+        "1.0": 6.763166
+      }
+    },
+    "missing_indices_within_observed_span": 4714,
+    "frames_outside_reference": 0,
+    "reference_frames_without_export": 4074,
+    "score_min": 0.3,
+    "score_max": 1.0,
+    "source_values": [
+      "candidate"
+    ],
+    "visibility_values": {
+      "unknown": 71536
+    }
+  }
+}

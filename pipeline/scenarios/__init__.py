@@ -3,7 +3,7 @@
 To add one, put the .xosc and its .xodr (same name) in data/ and add a line to scenarios.json. The file needs:
 - an ego ("ego" in scenarios.json, default object_1) with an ObjectController and an ActivateControllerAction in Init;
 - a storyboard StopTrigger with a SimulationTimeCondition (rule greaterThan).
-The IDs gidas_* keep the names of earlier results; the data are TASC data.
+The active TASC cases use category-prefixed IDs. Historical outputs use gidas_* IDs.
 """
 from dataclasses import dataclass
 from functools import lru_cache

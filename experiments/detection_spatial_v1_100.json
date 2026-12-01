@@ -2,9 +2,9 @@
   "name": "detection_spatial_v1_100",
   "description": "Paired sensitivity: IID vs fixed Markov vs spatial Markov with spatial recovery.",
   "scenarios": [
-    "gidas_1549178",
-    "gidas_1554254",
-    "gidas_1554431"
+    "rear_end_car_car_1549178",
+    "rear_end_car_car_1554254",
+    "rear_end_car_car_1554431"
   ],
   "base": {
     "dt_s": 0.01
@@ -68,9 +68,9 @@
       "seeds": 100
     },
     {
-      "name": "example_aeb_iid",
+      "name": "native_aeb_iid",
       "set": {
-        "controller": "example_aeb",
+        "controller": "native_aeb",
         "errors": [
           {
             "type": "detection",
@@ -86,9 +86,9 @@
       "seeds": 100
     },
     {
-      "name": "example_aeb_markov",
+      "name": "native_aeb_markov",
       "set": {
-        "controller": "example_aeb",
+        "controller": "native_aeb",
         "errors": [
           {
             "type": "detection",
@@ -104,9 +104,9 @@
       "seeds": 100
     },
     {
-      "name": "example_aeb_spatial",
+      "name": "native_aeb_spatial",
       "set": {
-        "controller": "example_aeb",
+        "controller": "native_aeb",
         "errors": [
           {
             "type": "detection_spatial_v1",

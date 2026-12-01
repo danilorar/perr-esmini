@@ -22,7 +22,8 @@ from . import scenarios
 from .common import NO_WINDOW, OUTPUT, REPO, read_json, write_json
 from .config import validate
 
-COMPRESS = {'ego.csv', 'observations.csv', 'metrics.csv', 'perception_applied.tsv'}
+COMPRESS = {'ego.csv', 'observations.csv', 'metrics.csv', 'perception_applied.tsv',
+            'false_positive_frames.tsv', 'false_positive_observations.tsv', 'controller_input.csv', 'control.csv'}
 KEEP = {'config.json', 'summary.json', 'versions.json', 'error.log'}
 DONE = ('completed', 'completed_with_warnings')
 RESULT_FIELDS = ['status', 'collision', 'impact_speed_kph', 'relative_impact_speed_kph', 'first_trigger_time_s',

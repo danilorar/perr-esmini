@@ -6,7 +6,15 @@ the loop is closed.
 
 Error values are assumed, so results show sensitivity, not measured sensor risk.
 
-Works on Windows and macOS. The default controller is HiDrive.
+The HiDrive pipeline supports Windows and macOS; HiDrive remains the default controller.
+Current validation uses **HiDrive and esmini native AEB (`native_aeb`)**, not `example_aeb`.
+The native runner uses the original esmini 3.8.1 ReferenceDriver AEB component and has a separate
+`setup-native-aeb` build (currently macOS/Linux tooling; verified locally on macOS).
+The current publication follows the [controller test-plan scope](docs/CONTROLLER_TEST_PLAN_SCOPE.md):
+FN calibration and audit, shared controller transport, and baseline support.
+Standalone FP experiment configurations and FP-specific reports are not included.
+The shared bridge retains its existing optional object-generation compatibility and
+regression tests; this does not add FP to the current calibration/evaluation scope.
 
 ## Setup
 
@@ -16,8 +24,8 @@ You need Python 3.11 or newer, about 3 GB of disk, and a C++ compiler:
 - **macOS:** run `xcode-select --install` and `brew install cmake`.
 
 ```bash
-git clone https://github.com/danilorar/perr-esmini.git
-cd perr-esmini
+git clone --branch feature/esmini-perception https://github.com/danilorar/perception_uncertainty.git
+cd perception_uncertainty
 ```
 
 Create and activate a Python environment.
@@ -35,6 +43,11 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 ```
+
+Restore the separately supplied TASC scenario files under `pipeline/scenarios/data/`
+using the relative paths in `pipeline/scenarios/scenarios.json`. The 149-case registry
+is versioned; the `.xosc`/`.xodr` data are local and ignored by Git. Simulations and
+the full test suite require these local files. A fresh clone does not download them.
 
 Then, on both:
 
@@ -63,7 +76,7 @@ the available controllers, error plugins and scenarios.
 A configuration lists only what differs from the defaults in `pipeline/config.py`:
 
 ```json
-{"scenario": "gidas_1549178", "errors": [{"type": "ou", "mae_pct": 5.0}], "seed": 0}
+{"scenario": "rear_end_car_car_1549178", "errors": [{"type": "ou", "mae_pct": 5.0}], "seed": 0}
 ```
 
 | Result file | Content |
@@ -97,7 +110,7 @@ commit.
 ```json
 {
   "name": "my_grid",
-  "scenarios": ["gidas_1549178"],
+  "scenarios": ["rear_end_car_car_1549178"],
   "base": {"errors": [{"type": "detection", "miss_rate": 0.1}]},
   "groups": [
     {"name": "markov", "vary": {"errors.detection.miss_mean_s": [0.2, 0.5, 1.0]}, "seeds": 50},
@@ -147,6 +160,21 @@ To add an error plugin, a controller or a scenario, see [docs/EXTENDING.md](docs
 Detection development, preserved Markov/HiDrive baselines, and dropout-cone video export are documented in
 [docs/DETECTION_DEVELOPMENT.md](docs/DETECTION_DEVELOPMENT.md). Use `python -m pipeline cone --help` for the video command.
 
+## K-Radar FN calibration
+
+The [Chinese/English fit summary](docs/KRADAR_FN_FIT_SUMMARY_ZH_EN.md) records the
+2026-11-25 corrected-export audit, detector-specific parameters and recording-held-out
+validation. [Versioned result snapshots](docs/calibration/kradar_fn_corrected_20261201/)
+contain aggregate JSON evidence and figures. The current fits remain exploratory:
+free-running miss rates and miss durations are overpredicted, so simulation defaults
+have not been replaced.
+
+Install optional analysis dependencies with
+`python -m pip install -r pipeline/calibration/requirements.txt`. Restore supplied
+Parquet files in `pipeline/sensor-data/KRadar-new/` and the confirmed P3 reference in
+`pipeline/sensor-data/KRadar/reference/`; this entire data directory is ignored.
+See the [detailed protocol and commands](docs/KRADAR_FN_CALIBRATION_20261201.md).
+
 ## Files
 
 ```
@@ -159,7 +187,7 @@ pipeline/
   plots.py          plots of one run
   controllers/      one folder per controller
   errors/           error plugins
-  scenarios/        scenario files
+  scenarios/        versioned registry; local ignored scenario data
   engine/           esmini build and the perception bridge
 configs/            example configurations
 experiments/        grids
@@ -173,7 +201,8 @@ Not used by the pipeline, and left as they are on `main`: `OSC-NCAP-scenarios/`,
 
 ## Good to know
 
-- `gidas_*` are the three scenario IDs. The data are TASC data, even where a file says GIDAS.
+- Active scenario IDs use `rear_end_car_car_*`, `rear_end_car_cyclist_*` and `cut_in_*`.
+  Historical outputs may use `gidas_*`; the scenario data are TASC in either case.
 - The course does not allow a Kalman filter, so controllers get the observations directly.
 - The same seed gives the same result on the same machine. Windows and macOS may differ slightly.
 - macOS was tested on a cloud Mac with no display, so `replay` has not been tried there yet.

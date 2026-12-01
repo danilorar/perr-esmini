@@ -19,6 +19,8 @@ class Controller:
     type_enum: str     # added to esmini's Controller::Type; empty if the controller needs none
     properties: dict   # scene <Properties>; None keeps the ones already in the scenario file
     signals: dict      # LOG_VALUE names: 'active' (1 while intervening) and 'acceleration'
+    supports_dynamic_observations: bool = False  # verified consumption of added perception-only objects
+    backend: str = 'esmini'
 
     def source_metadata(self):
         """Size and modification time only."""
@@ -36,7 +38,9 @@ def all_controllers():
             key=path.parent.name, folder=path.parent, esmini_name=data['esmini_name'],
             sources=tuple(data['sources']), header=data['header'], factory=data['factory'],
             type_enum=data.get('type_enum', ''), properties=data.get('properties'),
-            signals=data.get('signals', {}))
+            signals=data.get('signals', {}),
+            supports_dynamic_observations=data.get('supports_dynamic_observations', False),
+            backend=data.get('backend', 'esmini'))
     return found
 
 

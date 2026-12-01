@@ -27,7 +27,7 @@ def longest_run(states):
 
 
 def config(entries, seed=0):
-    return validate({'scenario': 'gidas_1549178', 'errors': entries, 'seed': seed})
+    return validate({'scenario': 'rear_end_car_car_1549178', 'errors': entries, 'seed': seed})
 
 
 def message(step, gap=30.0, speed=5.0):
@@ -50,7 +50,7 @@ class ChainRun:
     def __init__(self, entries, seed=0):
         self.folder = tempfile.TemporaryDirectory()
         self.path = Path(self.folder.name) / 'applied.tsv'
-        self.chain = errors.Chain(config(entries, seed), scenarios.get('gidas_1549178'), self.path)
+        self.chain = errors.Chain(config(entries, seed), scenarios.get('rear_end_car_car_1549178'), self.path)
 
     def step(self, step, **target):
         return reply(self.chain.answer(message(step, **target)))
@@ -123,7 +123,7 @@ class OuTests(unittest.TestCase):
 
 class SettingsTests(unittest.TestCase):
     def test_registry_finds_every_plugin_and_no_helper(self):
-        self.assertEqual(set(errors.all_plugins()), {'detection', 'detection_spatial_v1', 'identification', 'ou', 'size', 'template'})
+        self.assertEqual(set(errors.all_plugins()), {'detection', 'detection_spatial_v1', 'detection_spatial_iid', 'false_positive', 'identification', 'ou', 'size', 'template'})
 
     def test_defaults_are_filled_in(self):
         entries = config([{'type': 'detection'}, {'type': 'size', 'name': 'big', 'scale': 2}])['errors']

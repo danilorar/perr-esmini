@@ -93,6 +93,10 @@ python -m pipeline grid experiments/detection_spatial_v1_100.json --workers 8
 
 ## 历史三场景结果 / Historical three-scenario results
 
+**中文。** 下表使用提交 `0feeb56` 中的三个场景版本。当前批量配置使用新下载包中同编号的场景。
+
+**English.** The table uses the scenario versions at commit `0feeb56`. The current grid selects the same case numbers from the new download.
+
 碰撞次数，每组 100 次。IID 使用 10% 漏检率，固定 Markov 使用 10% 稳态漏检率和 0.5 s 平均连续漏检时长。
 
 Collision counts per 100 runs. IID uses a 10% miss probability. Fixed Markov uses a 10% stationary miss fraction and a 0.5 s mean miss duration.

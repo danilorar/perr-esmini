@@ -28,6 +28,11 @@ A target is a dict:
     shared      class_correct (identification sets it, size reads it), predicted (set by detection)
 ego has id, name and the same fields as true; it is read only. A negative range hides the target.
 The controller sees the result for one step; esmini puts the true state back right after it.
+
+An object generator declares GENERATES_OBJECTS = True and implements generate(step, t, ego)
+instead of perceive(). It returns (complete observations, optional frame diagnostic).
+For v1, at most one generator is allowed, last in the list: truth-relative plugins never
+receive synthetic objects without a true state. FP metadata stays in separate evaluator logs.
 """
 import csv
 import importlib
@@ -95,6 +100,8 @@ def validate(entries, c):
             raise ValueError(f'{where}: used twice; give each a different "name"')
         labels.add(label(entry))
         module = plugins[entry['type']]
+        if getattr(module, 'GENERATES_OBJECTS', False) and index != len(entries) - 1:
+            raise ValueError(f'{where}: an object generator must be last; only one is supported')
         raw = {key: value for key, value in entry.items() if key not in ('type', 'name')}
         extra = set(raw) - set(module.SETTINGS)
         if extra:
@@ -104,7 +111,7 @@ def validate(entries, c):
                     for key, default in module.SETTINGS.items()}
         if hasattr(module, 'check'):
             try:
-                module.check(settings, SimpleNamespace(seed=c['seed'], dt_s=c['dt_s']))
+                module.check(settings, SimpleNamespace(seed=c['seed'], dt_s=c['dt_s'], controller=c['controller']))
             except ValueError as error:
                 raise ValueError(f'{where}: {error}') from None
         checked.append({'type': entry['type'], **({'name': entry['name']} if 'name' in entry else {}), **settings})
@@ -119,23 +126,36 @@ class Chain:
         self.dt = c['dt_s']
         self.steps = round((c['duration_s'] + MARGIN_S) / c['dt_s']) + 1
         self.ids = {item['name']: item['id'] for item in scenario.objects}
-        self.plugins, self.columns = [], []
+        self.plugins, self.generators, self.columns = [], [], []
         for entry in c['errors']:
             module = plugins[entry['type']]
             run = SimpleNamespace(seed=c['seed'], dt_s=c['dt_s'], steps=self.steps, duration_s=c['duration_s'],
                                   scenario=c['scenario'], ego=scenario.ego, targets=scenario.targets, label=label(entry))
             settings = {key: value for key, value in entry.items() if key not in ('type', 'name')}
-            self.plugins.append((label(entry), module.Error(settings, run)))
+            destination = self.generators if getattr(module, 'GENERATES_OBJECTS', False) else self.plugins
+            destination.append((label(entry), module.Error(settings, run)))
             self.columns += [f'{label(entry)}.{name}' for name in getattr(module, 'LOG', ())]
         self.log = Path(log_path).open('w', encoding='utf-8', newline='')
         self.writer = csv.writer(self.log, delimiter='\t', lineterminator='\n')
         self.writer.writerow(LOG_FIELDS + self.columns)
+        self.fp_files = []
+        if self.generators:
+            from .false_positive import FRAME_FIELDS, OBSERVATION_FIELDS
+            for suffix, fields in (('frames', FRAME_FIELDS), ('observations', OBSERVATION_FIELDS)):
+                stream = Path(log_path).with_name(f'false_positive_{suffix}.tsv').open('w', encoding='utf-8', newline='')
+                self.fp_files.append(stream)
+                writer = csv.DictWriter(stream, fieldnames=fields, delimiter='\t', lineterminator='\n')
+                writer.writeheader()
+                setattr(self, f'fp_{suffix}', writer)
 
     def describe(self):
-        return [{'plugin': name, **(plugin.describe() if hasattr(plugin, 'describe') else {})} for name, plugin in self.plugins]
+        return [{'plugin': name, **(plugin.describe() if hasattr(plugin, 'describe') else {})}
+                for name, plugin in self.plugins + self.generators]
 
     def close(self):
         self.log.close()
+        for stream in self.fp_files:
+            stream.close()
 
     def answer(self, line):
         """One request line from esmini in, one reply line out."""
@@ -170,6 +190,25 @@ class Chain:
         for target, note in zip(targets, notes):
             reply += self.encode(target)
             self.write_log(t, ego, target, note)
+        for _, generator in self.generators:
+            observations, frame_record = generator.generate(step, t, ego)
+            if frame_record is not None:
+                self.fp_frames.writerow(frame_record)
+            if observations:
+                # Preserve the original reply byte for byte whenever there are no FP objects.
+                reply += [b'FP', str(len(observations)).encode('ascii')]
+            for obj in observations:
+                if obj['id'] in self.ids.values() or obj['name'] in self.ids:
+                    raise RuntimeError('FP observation ID/name collides with a scenario object')
+                reply += [str(obj['id']).encode('ascii'),
+                          *(float(obj[key]).hex().encode('ascii') for key in STATE)]
+                self.fp_observations.writerow(dict(
+                    time_s=t, frame=obj['frame'], object_id=obj['id'], object_name=obj['name'],
+                    true_id='', is_false_positive=1, observed_class=obj['observed_class'],
+                    birth_frame=obj['birth_frame'], age_s=obj['age_s'], range_m=obj['range'],
+                    bearing_deg=obj['bearing_deg'], x_m=obj['x'], y_m=obj['y'], z_m=obj['z'],
+                    heading_rad=obj['heading'], speed_mps=obj['speed'], vx_mps=obj['vx'], vy_mps=obj['vy'],
+                    length_m=obj['length'], width_m=obj['width'], height_m=obj['height']))
         return b'\t'.join(reply) + b'\n'
 
     @staticmethod

@@ -1,6 +1,7 @@
 {
-  "name": "detection_baseline_100",
+  "name": "detection_baseline_100_downloaded",
   "description": "Original detection-only design on HiDrive: 3 ideal runs and 1200 stochastic runs. Keep other error modules off.",
+  "scenarios": ["rear_end_car_car_1549178", "rear_end_car_car_1554254", "rear_end_car_car_1554431"],
   "base": {"controller": "hidrive", "dt_s": 0.01},
   "groups": [
     {"name": "no_error", "set": {"errors": []}, "seeds": [0]},

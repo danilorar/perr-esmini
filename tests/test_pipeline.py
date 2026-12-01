@@ -49,7 +49,7 @@ class ConfigTests(unittest.TestCase):
 class ControllerTests(unittest.TestCase):
     def test_registry(self):
         found = controllers.all_controllers()
-        self.assertEqual(set(found), {'hidrive', 'example_aeb'})
+        self.assertEqual(set(found), {'hidrive', 'example_aeb', 'native_aeb'})
         self.assertEqual(found['hidrive'].esmini_name, 'HiDriveController')
         for controller in found.values():
             for name in controller.sources:  # existence only
@@ -58,12 +58,12 @@ class ControllerTests(unittest.TestCase):
 
 class ScenarioTests(unittest.TestCase):
     def test_objects_start_with_the_ego(self):
-        scenario = scenarios.get('gidas_1549178')
+        scenario = scenarios.get('rear_end_car_car_1549178')
         self.assertEqual(scenario.objects[0], {'id': 0, 'name': 'object_1'})
         self.assertEqual(scenario.targets, [{'id': 1, 'name': 'object_2'}])
 
     def scene(self, controller):
-        scenario = scenarios.get('gidas_1549178')
+        scenario = scenarios.get('rear_end_car_car_1549178')
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'scene.xosc'
             properties = scenario.write_scene(path, controllers.get(controller))
@@ -76,16 +76,16 @@ class ScenarioTests(unittest.TestCase):
         self.assertIsNotNone(root.find('./Storyboard/Init/Actions/Private[@entityRef="object_1"]//ActivateControllerAction'))
 
     def test_another_controller_replaces_name_and_properties(self):
-        _, root, properties = self.scene('example_aeb')
+        _, root, properties = self.scene('native_aeb')
         element = root.find('./Entities/ScenarioObject[@name="object_1"]/ObjectController/Controller')
-        self.assertEqual(element.get('name'), 'ExampleAEBController')
+        self.assertEqual(element.get('name'), 'ALKS_R157SM_ReferenceDriver_AEB')
         self.assertEqual(properties['mode'], 'override')
         self.assertNotIn('timeGap', properties)
 
 
 class GridTests(unittest.TestCase):
     def test_every_combination_runs(self):
-        jobs = grid.expand({'scenarios': ['gidas_1549178'], 'base': {'errors': [{'type': 'ou'}, {'type': 'detection'}]},
+        jobs = grid.expand({'scenarios': ['rear_end_car_car_1549178'], 'base': {'errors': [{'type': 'ou'}, {'type': 'detection'}]},
                             'groups': [{'name': 'a', 'set': {'errors.detection.miss_rate': 0.1},
                                         'vary': {'errors.detection.miss_mean_s': [0.2, 0.5], 'errors.ou.zero_range_m': [1.0, 2.0]},
                                         'seeds': {'first': 50, 'count': 2}}]})
@@ -93,10 +93,10 @@ class GridTests(unittest.TestCase):
         self.assertEqual({job['seed'] for job in jobs}, {50, 51})
         ou, detection = jobs[0]['config']['errors']
         self.assertEqual((detection['miss_rate'], detection['miss_mean_s'], ou['zero_range_m']), (0.1, 0.2, 1.0))
-        self.assertEqual(jobs[0]['name'], 'gidas_1549178__a__miss_mean_s=0.2__zero_range_m=1.0__seed50')
+        self.assertEqual(jobs[0]['name'], 'rear_end_car_car_1549178__a__miss_mean_s=0.2__zero_range_m=1.0__seed50')
 
     def test_entries_are_found_by_name(self):
-        jobs = grid.expand({'scenarios': ['gidas_1549178'],
+        jobs = grid.expand({'scenarios': ['rear_end_car_car_1549178'],
                             'set': {'errors': [{'type': 'template', 'name': 'a'}, {'type': 'template', 'name': 'b'}]},
                             'vary': {'errors.b.sigma_m': [1.0, 2.0]}})
         self.assertEqual([job['config']['errors'][1]['sigma_m'] for job in jobs], [1.0, 2.0])
@@ -104,7 +104,7 @@ class GridTests(unittest.TestCase):
 
     def test_short_form_and_default_scenarios(self):
         jobs = grid.expand({'set': {'errors': [{'type': 'ou'}]}, 'vary': {'errors.ou.mae_pct': [1.0, 2.0]}, 'seeds': 3})
-        self.assertEqual(len(jobs), 3 * 2 * 3)
+        self.assertEqual(len(jobs), len(scenarios.all_scenarios()) * 2 * 3)
 
     def test_mistakes_are_rejected(self):
         with self.assertRaises(ValueError):
@@ -120,7 +120,13 @@ class GridTests(unittest.TestCase):
     def test_shipped_grids_are_valid(self):
         for path in (Path(__file__).parents[1] / 'experiments').glob('*.json'):
             with self.subTest(path=path.name):
-                self.assertGreater(len(grid.expand(read_json(path))), 0)
+                specification = read_json(path)
+                if specification.get('seed_scheme') == 'sha256-scenario-replicate-v1':
+                    from pipeline.fn_ablation import jobs_for
+                    jobs = jobs_for(specification)
+                else:
+                    jobs = grid.expand(specification)
+                self.assertGreater(len(jobs), 0)
 
 
 class ParsingTests(unittest.TestCase):
@@ -225,7 +231,7 @@ class FullRunTests(unittest.TestCase):
     def test_hidrive_brakes_and_writes_outputs(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / 'run'
-            summary = run(validate({'scenario': 'gidas_1554431'}), out, plots=True)
+            summary = run(validate({'scenario': 'rear_end_car_car_1554431'}), out, plots=True)
             ego = self.table(out / 'ego.csv')
             code = read_json(out / 'versions.json')['code']
             self.assertTrue((out / 'speed.png').is_file() and (out / 'range.png').is_file())
@@ -236,7 +242,7 @@ class FullRunTests(unittest.TestCase):
         self.assertEqual(float(ego[-1]['time_s']), summary['end_time_s'])
 
     def test_zero_error_equals_no_error_and_is_logged(self):
-        base = {'scenario': 'gidas_1554254'}
+        base = {'scenario': 'rear_end_car_car_1554254'}
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
             run(validate(base), folder / 'none', plots=False)
@@ -248,7 +254,7 @@ class FullRunTests(unittest.TestCase):
         self.assertTrue(applied and all(float(row['ou.error_m']) == 0.0 for row in applied))
 
     def test_the_plugin_log_holds_the_samples(self):
-        config = validate({'scenario': 'gidas_1554254', 'errors': [{'type': 'ou', 'mae_pct': 5.0}], 'seed': 1})
+        config = validate({'scenario': 'rear_end_car_car_1554254', 'errors': [{'type': 'ou', 'mae_pct': 5.0}], 'seed': 1})
         with tempfile.TemporaryDirectory() as folder:
             run(config, Path(folder) / 'run', plots=False)
             rows = self.table(Path(folder) / 'run/observations.csv')
@@ -259,14 +265,14 @@ class FullRunTests(unittest.TestCase):
             self.assertAlmostEqual(float(row['raw_range_m']), float(row['true_range_m']) + float(row['ou.error_m']), places=9)
         self.assertEqual(len(rows), len(applied))
 
-    def test_example_controller_brakes(self):
+    def test_native_controller_brakes(self):
         with tempfile.TemporaryDirectory() as folder:
-            summary = run(validate({'controller': 'example_aeb'}), Path(folder) / 'run', plots=False)
+            summary = run(validate({'controller': 'native_aeb'}), Path(folder) / 'run', plots=False)
         self.assertIsNotNone(summary['first_brake_time_s'])
-        self.assertEqual(summary['minimum_acceleration_mps2'], -8.0)
+        self.assertAlmostEqual(summary['minimum_acceleration_mps2'], -8.3385)
 
-    def test_error_reaches_the_example_controller(self):
-        base = {'controller': 'example_aeb'}
+    def test_error_reaches_hidrive(self):
+        base = {'controller': 'hidrive'}
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
             near = run(validate(base | {'errors': [{'type': 'size', 'scale': 0.5}]}), folder / 'near', plots=False)

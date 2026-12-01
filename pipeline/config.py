@@ -4,7 +4,7 @@ import copy
 from . import controllers, errors, scenarios
 
 DEFAULT = {
-    'scenario': 'gidas_1549178',
+    'scenario': 'rear_end_car_car_1549178',
     'controller': 'hidrive',
     'errors': [],                       # error plugins in the order they run; see errors/__init__.py
     'seed': 42,
@@ -35,5 +35,8 @@ def validate(raw):
     if isinstance(c['seed'], bool) or not isinstance(c['seed'], int) or not 0 <= c['seed'] <= 2147483647:
         raise ValueError('seed: must be an integer from 0 to 2147483647')
     c['errors'] = errors.validate(c['errors'], c)
+    if controllers.get(c['controller']).backend == 'native_aeb':
+        from .native_aeb import sensor_period
+        sensor_period(c)
     c['duration_s'] = scenario.duration(c['dt_s'])
     return c

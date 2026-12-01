@@ -1,5 +1,5 @@
 {
-  "scenario": "gidas_1549178",
+  "scenario": "rear_end_car_car_1549178",
   "controller": "hidrive",
   "seed": 18,
   "dt_s": 0.01,

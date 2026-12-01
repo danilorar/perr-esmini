@@ -1,6 +1,7 @@
 {
   "name": "ou_size",
   "description": "How large must the OU error be before safety changes? Sizes are sensitivity levels, not sensor values. 282 runs.",
+  "scenarios": ["rear_end_car_car_1549178", "rear_end_car_car_1554254", "rear_end_car_car_1554431"],
   "groups": [
     {"name": "no_error", "set": {"errors": []}},
     {"name": "check_1.4", "set": {"errors": [{"type": "ou", "mae_pct": 1.4}]}, "seeds": [0, 15, 29]},

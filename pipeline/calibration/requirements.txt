@@ -1,0 +1,6 @@
+# Optional dependencies for the offline K-Radar analysis.
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.18.1
+shapely==2.2.0
