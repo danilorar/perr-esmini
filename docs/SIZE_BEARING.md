@@ -151,3 +151,62 @@ the distance-angle interaction, log-error statistics, OU and cross-dimension
 correlation, target/label stream independence, clipping, protocol SIZE flags, true
 dimension restoration and an actual controller response. Results remain sensitivity
 results until validated against representative sensor dimension estimates.
+
+## K-Radar fit (2026-12-02)
+
+`configs/size_bearing_kradar_fit.json` holds every `size_bearing` parameter fitted on K-Radar. It replaces the
+size level alone in `configs/size_bearing_kradar.json`, which took only the mean and sd from `parameters.json`.
+
+Data: the corrected K-Radar tables of 2026-11-25 (`reference/kradar_P3.parquet` and `candidates/kradar_*.parquet`;
+`tables.sha256` on `Aron-dev`, not yet on `main`). Test frames only. Reference Sedans ahead of the ego car within
+|azimuth| <= 60°, paired with detector boxes as `Aron-dev`'s `pipeline/fit_kradar.py` does (3 m gate, duplicates
+dropped); the pairing reproduces its counts (ASF 22,718 Sedan boxes, length ratio 0.990 sd 0.094, width 1.008 sd
+0.114). Fitted set (ASF): 22,326 boxes, 566 cars, 53 recordings, 3.8–73.4 m, 95% of boxes within 38.6° azimuth.
+Error = ln(detected / reference) for length and width.
+
+Method:
+
+1. Mean and log-sd as in the plugin (features 1, u, v, uv), fitted by Gaussian maximum likelihood. Three models:
+   constant, distance (1, u) and full. Each is fitted on half the recordings of every weather group and scored on the
+   other half (`fit_kradar.py`'s check split), as mean negative log-likelihood per box.
+2. The model that predicts the held-out half best is fitted on all recordings. Intervals: bootstrap over recordings.
+3. Correlation time: autocorrelation of the standardised error within each car's track, fitted with
+   `fit_time_structure` from `fit_kradar.py` (OU part plus white part).
+4. Length–width correlation: Pearson correlation of the two errors over all boxes.
+
+Held-out score (lower is better), constant / distance / full:
+
+| Detector | Length | Width |
+|---|---|---|
+| ASF | **−0.925** / −0.925 / −0.921 | **−0.798** / −0.792 / −0.796 |
+| PV-RCNN++ | −0.857 / **−0.864** / −0.861 | −0.787 / −0.793 / **−0.794** |
+
+The gains are below 0.01 per box and change sign between detectors. Distance and azimuth terms are therefore left at
+zero: the size error does not grow with distance or azimuth in these data. All models hold 90–92% of the held-out
+errors inside their 90% interval.
+
+Fitted values:
+
+| | ASF length | ASF width | PV-RCNN++ length | PV-RCNN++ width |
+|---|---|---|---|---|
+| log-mean (95% CI) | −0.014 (−0.027 to −0.0004) | 0.002 (−0.022 to 0.023) | −0.019 | 0.002 |
+| log-sd (95% CI) | 0.093 (0.077–0.107) | 0.112 (0.100–0.121) | 0.100 | 0.115 |
+| tau, OU part | 13.8 s, 0.81 | 15.1 s, 0.84 | 9.6 s, 0.74 | 11.2 s, 0.84 |
+| autocorrelation at 1 s / 3 s | 0.74 / 0.65 | 0.77 / 0.70 | 0.67 / 0.53 | 0.76 / 0.66 |
+| share of variance between cars | 0.80 | 0.82 | 0.69 | 0.89 |
+| length–width correlation | 0.47 | | 0.47 | |
+
+The config takes ASF: `length_mu` [−0.0143, 0, 0, 0], `length_sigma_ref` 0.0933, `width_mu` [0.0022, 0, 0, 0],
+`width_sigma_ref` 0.1115, `correlation_time_s` 14, `length_width_correlation` 0.47.
+
+Limits:
+
+- The plugin has no white part. The fitted 16–19% of white variance is folded into the OU part, so the run error is a
+  little more persistent than measured.
+- The length error has heavy tails (excess kurtosis 8.7): 97.4% of the length errors, not 99%, lie inside the Gaussian
+  99% interval. Width is close to Gaussian (kurtosis 0.3).
+- Only 5% of boxes are beyond 39° azimuth and none beyond 73 m. The constant model is extrapolated there.
+- The size error is measured. Whether it reaches the range (`range_coupling`) is still assumed: these detectors do not
+  range from size.
+- The fit code runs in a notebook, not in the repository: `main`'s `fit_kradar.py` refuses the corrected tables. It
+  goes into `fit_kradar.py` once `Aron-dev` is merged.

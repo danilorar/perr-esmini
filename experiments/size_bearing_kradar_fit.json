@@ -1,0 +1,84 @@
+{
+  "name": "size_bearing_kradar_fit",
+  "description": "Length and width errors with every size_bearing parameter fitted on K-Radar (ASF, Sedan, corrected tables): constant log-mean and log-sd (distance and azimuth terms gave no held-out gain), tau 14 s, length-width correlation 0.47. radar: the size changes only the box (keep: near_end, range_coupling: none). camera: the range is read wrong by the width factor (range_coupling: width), an assumed link. Per-scenario seeds, 10 per case. 2058 runs.",
+  "scenarios": [
+    "tasc_car_*"
+  ],
+  "groups": [
+    {
+      "name": "no_error",
+      "set": {
+        "errors": []
+      },
+      "seeds": [
+        1
+      ]
+    },
+    {
+      "name": "radar",
+      "set": {
+        "errors": [
+          {
+            "type": "size_bearing",
+            "length_mu": [
+              -0.0143,
+              0,
+              0,
+              0
+            ],
+            "length_sigma_ref": 0.0933,
+            "width_mu": [
+              0.0022,
+              0,
+              0,
+              0
+            ],
+            "width_sigma_ref": 0.1115,
+            "correlation_time_s": 14.0,
+            "length_width_correlation": 0.47,
+            "keep": "near_end",
+            "range_coupling": "none",
+            "parameter_source": "K-Radar ASF, Sedan boxes ahead of the ego car (|azimuth| <= 60 deg) in the K-Radar test frames, corrected tables of 2026-11-25, paired as in Aron-dev pipeline/fit_kradar.py: 22326 boxes, 566 cars, 53 recordings, 3.8-73.4 m. Gaussian maximum-likelihood fit of ln(detected/reference) length and width; distance and azimuth terms tested on held-out recordings and left at zero (no gain); tau from the within-track autocorrelation (OU part 0.81 / 0.84, white part folded into OU); length-width correlation of the errors 0.47. See docs/SIZE_BEARING.md 'K-Radar fit'."
+          }
+        ]
+      },
+      "seeds": {
+        "first": 1,
+        "count": 10
+      }
+    },
+    {
+      "name": "camera",
+      "set": {
+        "errors": [
+          {
+            "type": "size_bearing",
+            "length_mu": [
+              -0.0143,
+              0,
+              0,
+              0
+            ],
+            "length_sigma_ref": 0.0933,
+            "width_mu": [
+              0.0022,
+              0,
+              0,
+              0
+            ],
+            "width_sigma_ref": 0.1115,
+            "correlation_time_s": 14.0,
+            "length_width_correlation": 0.47,
+            "keep": "near_end",
+            "range_coupling": "width",
+            "parameter_source": "K-Radar ASF, Sedan boxes ahead of the ego car (|azimuth| <= 60 deg) in the K-Radar test frames, corrected tables of 2026-11-25, paired as in Aron-dev pipeline/fit_kradar.py: 22326 boxes, 566 cars, 53 recordings, 3.8-73.4 m. Gaussian maximum-likelihood fit of ln(detected/reference) length and width; distance and azimuth terms tested on held-out recordings and left at zero (no gain); tau from the within-track autocorrelation (OU part 0.81 / 0.84, white part folded into OU); length-width correlation of the errors 0.47. See docs/SIZE_BEARING.md 'K-Radar fit'."
+          }
+        ]
+      },
+      "seeds": {
+        "first": 1,
+        "count": 10
+      }
+    }
+  ]
+}
