@@ -51,6 +51,10 @@ class SharedKradarFilesTest(unittest.TestCase):
         for profile in ('asf', 'pvrcnn', 'l4dr'):
             fit = fitted.load({**fitted.SETTINGS, 'profile': profile, 'condition': 'range'})
             self.assertEqual(len(fit['rows']), 3)
+            self.assertEqual((fit['other'], fit['lateral'], fit['factor']), (None, None, None))
+            fit = fitted.load({**fitted.SETTINGS, 'profile': profile, 'condition': 'range', 'other_cars': 'fitted',
+                               'lateral_error': True, 'angle_factor': True})
+            self.assertEqual([len(table['rows']) for table in (fit['other'], *fit['lateral'].values())], [3, 3, 3])
 
 
 @unittest.skipIf(pd is None, 'pandas is not installed')
@@ -154,6 +158,31 @@ class FitKradarTest(unittest.TestCase):
         self.assertEqual(set(fit['residual']), {'all', 'range 0-25 m', 'range 25-45 m', 'weather normal'})
         self.assertAlmostEqual(fit['residual']['all']['sd_m'], 0.2, delta=0.02)
         self.assertLess(fit['tau_s'], 0.3)                                  # white noise: no correlation over time
+
+    def test_other_rows_leave_out_the_lead_the_edges_and_other_classes(self):
+        rows = [('Sedan', True, 20.0, 0.0), ('Sedan', False, 20.0, 5.0), ('BusOrTruck', False, 20.0, 5.0),
+                ('Sedan', False, 4.0, 1.0), ('Sedan', False, 20.0, 15.0), ('Sedan', False, 6.0, 8.0)]
+        pairs = pd.DataFrame(rows, columns=['class_name', 'lead', 'x_est', 'y_est'])
+        pairs['bearing_deg'] = np.degrees(np.arctan2(pairs.y_est, pairs.x_est))
+        self.assertEqual(fit_kradar.other_rows(pairs).index.tolist(), [1])
+        self.assertEqual(fit_kradar.other_rows(pairs, 60.0).index.tolist(), [1, 5])      # 53 degrees
+
+    def test_angle_factor_finds_the_wider_spread_beside_the_car(self):
+        rng = np.random.default_rng(5)
+        rows = []
+        for k in range(20000):
+            degrees = rng.uniform(-60, 60)
+            beside = abs(degrees) > 45
+            rows.append((f'R{k % 40}', f'T{k % 400}', True, 10.0, degrees, (1.5 if beside else 1.0) * 0.3 * rng.normal(),
+                         (2.0 if beside else 1.0) * 0.2 * rng.normal()))
+        others = pd.DataFrame(rows, columns=['recording_id', 'track_id', 'hit', 'range_m', 'bearing_deg', 'longitudinal_m',
+                                             'lateral_m'])
+        found = fit_kradar.angle_factor(others, draws=200)
+        total = np.hypot(0.45, 0.4) / np.hypot(0.3, 0.2)
+        for one, factor in ((found, total), (found['longitudinal_alone'], 1.5), (found['lateral_alone'], 2.0)):
+            self.assertAlmostEqual(one['factor'], factor, delta=0.08)
+            self.assertLess(one['low'], factor)
+            self.assertGreater(one['high'], factor)
 
     def test_lead_size_finds_the_log_ratio_spread_and_the_part_that_stays_with_a_car(self):
         rng = np.random.default_rng(3)

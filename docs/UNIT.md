@@ -95,6 +95,10 @@ The class bins rest on 214-376 boxes above a ratio of 1.1 and 16-66 wrong lead f
   values, for the same part), `size`, `identification` and `range_coupling` (the camera size law, which changes the gap),
   `box` (the same geometry as `size_bearing` with fixed scales), `lateral` and `velocity` (on `Aron`; `lateral` places
   the target by x and y, which drops the range error).
+- The unit's configuration is for the lead. `other_cars`, `lateral_error` and `angle_factor` of `fitted` (since
+  2026-12-03, off here) add the other cars and the lateral error (`docs/KRADAR.md`). `size_bearing` still moves the
+  range with them on: `fitted` hands over an angle (`bearing_error`) and the chain places the target after the last
+  plugin. A plugin that changes x and y itself, such as `lateral`, still drops the range error.
 - Open: the distance error includes the part all three detectors share (70-85% of its variance, see `docs/KRADAR.md`),
   which may be error of the reference rather than of the detector.
 

@@ -33,6 +33,17 @@ Lead size and class (since 2026-11-29): the lead's length and width error as ln(
 settings of the size_bearing plugin that give it (lead_size), and how often a Sedan ahead in the ego lane gets the
 wrong class by the length ratio of its box (class_from_size, read by the classify plugin). Every older value of
 parameters.json is unchanged by them.
+Cars other than the lead and the lateral error (since 2026-12-03, also without changing any older value). Both errors are
+along the axes of the ego car: longitudinal (forward positive) and lateral (left positive), detected centre minus true
+centre; the total position error is sqrt(longitudinal^2 + lateral^2). The lead is straight ahead, so its range error
+above is its longitudinal error (the two spreads differ by about 1 mm) and is not fitted again.
+- other_cars: the longitudinal error, fitted like the lead's range error, and the miss runs for the Sedans that are not
+  the lead, centres more than OTHER_X_M ahead, less than OTHER_Y_M to the side and within OTHER_DEG of straight ahead.
+  Nearer to the edges of the detector area most cars are missed or cut off. The misses include cars hidden behind others.
+- lateral: the lateral error, fitted in the same way for the lead and for the other cars.
+- angle_factor: spread of the total error at OTHER_DEG to SIDE_DEG over the one within OTHER_DEG, at equal distance; one
+  factor for both errors. The factors of each error alone are listed as a check.
+The detectors give no box behind the car, so nothing here describes the sides beyond SIDE_DEG or the rear.
 
 parameters.json also lists the lengths of the lead's miss runs, which the fitted error plugin draws from. A run cut off
 by the end of a track or of a block of test frames counts with the length seen, so long losses are if anything short.
@@ -78,6 +89,9 @@ LAGS = range(-10, 11)
 TIMING_MIN_FRAMES = 30
 TIMING_LAG = 2
 SUSPECT_Z = 3.5
+OTHER_X_M, OTHER_Y_M, OTHER_DEG, SIDE_DEG = 5.0, 14.0, 45.0, 60.0
+SIDE_RANGE_M = (7.0, 16.0)
+LATERAL_COLUMNS = ['cell', 'rows', 'tracks', 'recordings', 'b_m', 'sd_m', 'robust_sd_m', 'sigma_ou_m', 'sigma_white_m', 'tau_s']
 
 
 def read_split(meta):
@@ -445,12 +459,51 @@ def load(data, meta, detector):
     pairs['range_m'] = np.hypot(pairs.x_est, pairs.y_est)
     pairs['band'] = band_of(pairs.range_m)
     pairs['lead'] = mark_lead(pairs)
+    pairs['bearing_deg'] = np.degrees(np.arctan2(pairs.y_est, pairs.x_est))
+    pairs['longitudinal_m'] = pairs.det_x - pairs.x_est
+    pairs['lateral_m'] = pairs.det_y - pairs.y_est
     return {'pairs': pairs, 'unpaired': unpaired, 'reference': reference, 'test_frames': len(test), 'boxes': det,
             'duplicates': duplicates}
 
 
 def lead_rows(pairs):
     return pairs[pairs.lead & (pairs.class_name == 'Sedan')]
+
+
+def other_rows(pairs, max_deg=OTHER_DEG):
+    """Sedans that are not the lead, away from the edges of the detector area."""
+    return pairs[~pairs.lead & (pairs.class_name == 'Sedan') & (pairs.x_est > OTHER_X_M)
+                 & (pairs.y_est.abs() < OTHER_Y_M) & (pairs.bearing_deg.abs() <= max_deg)]
+
+
+def use(rows, column):
+    """The same rows with the error in `column` in place of the range error, for the functions that read error_m."""
+    return rows.assign(error_m=rows[column])
+
+
+def angle_factor(others, draws=1000):
+    """Spread of the total, longitudinal and lateral error at OTHER_DEG to SIDE_DEG over the spread within OTHER_DEG, at
+    SIDE_RANGE_M, with a 95% interval (bootstrap over recordings). others: other_rows up to SIDE_DEG."""
+    hits = others[others.hit & others.range_m.between(*SIDE_RANGE_M)]
+    arrays = [(g.bearing_deg.abs().values > OTHER_DEG, g.longitudinal_m.values, g.lateral_m.values)
+              for _, g in hits.groupby('recording_id')]
+
+    def ratios(chosen):
+        beside = np.concatenate([arrays[i][0] for i in chosen])
+        if beside.sum() < 2 or (~beside).sum() < 2:
+            return [math.nan] * 3
+        errors = [np.concatenate([arrays[i][k] for i in chosen]) for k in (1, 2)]
+        there, ahead = [[float(e[rows].std()) for e in errors] for rows in (beside, ~beside)]
+        return [math.hypot(*there) / math.hypot(*ahead), there[0] / ahead[0], there[1] / ahead[1]]
+
+    rng = np.random.default_rng(1)
+    sampled = np.array([ratios(rng.integers(0, len(arrays), len(arrays))) for _ in range(draws)])
+    low, high = np.nanquantile(sampled, [0.025, 0.975], axis=0)
+    total, longitudinal, lateral = [{'factor': v, 'low': float(a), 'high': float(b)}
+                                    for v, a, b in zip(ratios(range(len(arrays))), low, high)]
+    beyond = hits[hits.bearing_deg.abs() > OTHER_DEG]
+    return {'rows': len(beyond), 'tracks': int(beyond.track_id.nunique()), 'range_m': list(SIDE_RANGE_M), **total,
+            'longitudinal_alone': longitudinal, 'lateral_alone': lateral}
 
 
 def timing(loaded):
@@ -544,6 +597,49 @@ def error_split(leads):
                                                    if other != detector}
         out[detector]['tracks'] = len(means)
     return out
+
+
+def fit_around(lead, others):
+    """Other cars and the lateral error: the new parts of parameters.json, and the half checks for the summary.
+    others: other_rows up to SIDE_DEG, reference faults left out."""
+    ahead = others[others.bearing_deg.abs() <= OTHER_DEG]
+    longitudinal = use(ahead, 'longitudinal_m')
+    lateral = {'lead': use(lead, 'lateral_m'), 'other': use(ahead, 'lateral_m')}
+    checks = {'other cars, longitudinal error': check(longitudinal)[0], 'lead, lateral error': check(lateral['lead'])[0],
+              'other cars, lateral error': check(lateral['other'])[0]}
+    return {'other_cars': {'cells': tables(longitudinal).to_dict('records'),
+                           'miss_runs_frames': sorted(int(n) for n in miss_stretches(ahead)),
+                           'area': {'x_m_above': OTHER_X_M, 'y_m_below': OTHER_Y_M, 'bearing_deg_up_to': OTHER_DEG}},
+            'lateral': {who: tables(rows)[LATERAL_COLUMNS].to_dict('records') for who, rows in lateral.items()},
+            'angle_factor': angle_factor(others)}, checks
+
+
+def around_lines(around, checks, lead):
+    """The summary's part on the other cars and the lateral error. lead: the lead's rows, for its longitudinal spread."""
+    import pandas as pd
+    columns = ['cell', 'rows', 'tracks', 'recordings', 'b_m', 'sd_m', 'robust_sd_m', 'tau_s', 'p_miss', 't_miss_s']
+    hits = lead[lead.hit]
+    longitudinal = {'lead': float(hits.longitudinal_m.std()), 'other': around['other_cars']['cells'][0]['sd_m']}
+    lateral = {who: rows[0]['sd_m'] for who, rows in around['lateral'].items()}
+    lines = ['### Other cars (not the lead): longitudinal error and misses', '',
+             markdown(pd.DataFrame(around['other_cars']['cells'])[columns]), '']
+    for who, rows in around['lateral'].items():
+        lines += [f'### Lateral error: {"lead" if who == "lead" else "other cars"}', '', markdown(pd.DataFrame(rows)), '']
+    lines += ['Spread of the total error (root of longitudinal and lateral squared): '
+              + '; '.join(f'{name} {math.hypot(longitudinal[who], lateral[who]):.2f} m '
+                          f'({longitudinal[who]:.3f} and {lateral[who]:.3f})'
+                          for who, name in (('lead', 'lead'), ('other', 'other cars')))
+              + f'. The lead\'s range error: {float(hits.error_m.std()):.3f} m.', '']
+    f = around['angle_factor']
+    ratios = [f'{name} x{v["factor"]:.2f} ({v["low"]:.2f}-{v["high"]:.2f})'
+              for name, v in (('total error', f), ('longitudinal alone', f['longitudinal_alone']),
+                              ('lateral alone', f['lateral_alone']))]
+    halves = [f'{name} {table.B_inside_A_90pct.iloc[0]:.2f} (sd {table.sd_m_A.iloc[0]:.2f} / {table.sd_m_B.iloc[0]:.2f} m)'
+              for name, table in checks.items()]
+    return lines + [f'Spread at {OTHER_DEG:g}-{SIDE_DEG:g} deg over the spread within {OTHER_DEG:g} deg, other cars at '
+                    f'{f["range_m"][0]:g}-{f["range_m"][1]:g} m ({f["rows"]} rows of {f["tracks"]} cars beyond '
+                    f'{OTHER_DEG:g} deg): ' + '; '.join(ratios) + '.', '',
+                    'Half A against half B, share of B inside the 90% range of A: ' + '; '.join(halves) + '.', '']
 
 
 def fit_detector(item, lead):
@@ -671,6 +767,11 @@ def run(data, meta, detectors, output, check=True):
     suspects = reference_suspects({d: lead_rows(item['pairs']) for d, item in loaded.items()}, lags)
     leads = {d: drop_suspects(lead_rows(item['pairs']), suspects) for d, item in loaded.items()}
     split = error_split(leads)
+    # Other cars: the same two checks, on their longitudinal errors. Rows left out are the same for every detector.
+    others = {d: drop_suspects(other_rows(item['pairs'], SIDE_DEG), suspects) for d, item in loaded.items()}
+    faults = reference_suspects({d: use(rows[rows.bearing_deg.abs() <= OTHER_DEG], 'longitudinal_m')
+                                 for d, rows in others.items()}, lags)
+    others = {d: drop_suspects(rows, faults) for d, rows in others.items()}
     lags.to_csv(output / 'check_timing.csv', index_label='recording_id')
     off = lags.drop(index='all')
     off = off[(off.fillna(0) != 0).any(axis=1)]
@@ -687,6 +788,9 @@ def run(data, meta, detectors, output, check=True):
               + f' (offset shared by the detectors, modified z-score above {SUSPECT_Z}).', '']
     if len(suspects['table']):
         lines += [markdown(suspects['table'].reset_index(names='track_id')), '']
+    if len(faults['table']):
+        lines += ['Other cars left out by the same rule (offset shared by the detectors):', '',
+                  markdown(faults['table'].reset_index(names='track_id')), '']
     if split:
         rows = [{'detector': d, 'frames': s['frames'], **{f'{k} {c}': s.get(c, {}).get(k, math.nan) for c in ('all', 'range 0-25 m')
                                                           for k in ('sd_m', 'shared_sd_m', 'own_sd_m')}}
@@ -700,6 +804,9 @@ def run(data, meta, detectors, output, check=True):
                               for d, s in split.items()) + '.', '']
     for detector in detectors:
         result = fit_detector(loaded[detector], leads[detector])
+        around, around_checks = fit_around(leads[detector], others[detector])
+        around['other_cars']['reference_left_out'] = {'recordings': suspects['recordings'],
+                                                      'tracks': sorted({*suspects['tracks'], *faults['tracks']})}
         folder = output / detector
         folder.mkdir(exist_ok=True)
         result['table'].to_csv(folder / 'parameters.csv', index=False)
@@ -713,7 +820,7 @@ def run(data, meta, detectors, output, check=True):
                                 'target_offset': result['target_offset'], 'duplicates_dropped': result['duplicates'],
                                 'reference_left_out': {k: suspects[k] for k in ('recordings', 'tracks')},
                                 'error_split': split.get(detector, {}), 'lead_size': result['lead_size'],
-                                'class_from_size': result['class_from_size']}
+                                'class_from_size': result['class_from_size'], **around}
         offset = result['target_offset']
         spread = ', '.join(f'{name} {cell["sd_m"]:.3f}' for name, cell in offset['residual'].items())
         halves = result['check'][['cell', 'rows_A', 'rows_B', 'b_m_A', 'b_m_B', 'sd_m_A', 'sd_m_B', 'tau_s_A', 'tau_s_B',
@@ -728,7 +835,7 @@ def run(data, meta, detectors, output, check=True):
                   f'paired frames, m: ' + ', '.join(f'{v:.2f}' for v in offset['offsets_m']) + '.', '',
                   f'Error around each track\'s mean: sd {spread} m; tau {offset["tau_s"]:.2f} s, '
                   f'OU share of the variance {offset["share_ou"]:.2f}.', '',
-                  '### Sizes per class', '', markdown(result['sizes']), '',
+                  *around_lines(around, around_checks, leads[detector]), '### Sizes per class', '', markdown(result['sizes']), '',
                   *size_lines(result['lead_size'], result['class_from_size']),
                   f'Unpaired boxes in the ego lane: {g["unpaired_in_lane_per_s"]:.3f} per second; with no reference '
                   f'object within 5 m: {g["nothing_within_5m_per_s"]:.3f} per second '

@@ -24,6 +24,8 @@ A target is a dict:
     change      range        centre-to-centre distance; the target moves along the line of sight
                 x, y         centre of its box; when changed, they win over range
                 heading, speed, vx, vy, vz, ax, ay, az, length, width
+                bearing_error  radians, left positive: turns the target about the ego at the range it ends up with, so
+                             plugins that run later may still change range; ignored when x, y were changed
                 seen         False: the controller does not see the target this step
                 log          values for perception_applied.tsv, under the names in LOG
     shared      class_correct (identification sets it, size reads it), predicted (set by detection)
@@ -166,7 +168,7 @@ class Chain:
             true = dict(zip(STATE, values))
             targets.append({'id': self.ids.get(name), 'name': name, 'true': true, 'true_range': values[14],
                             'range': values[14], **true, 'seen': True, 'class_correct': True, 'predicted': False,
-                            'log': {}})
+                            'bearing_error': 0.0, 'log': {}})
         step = round(t / self.dt)
         if step >= self.steps:
             raise RuntimeError(f'The run is longer than its error samples (t={t} s).')
@@ -179,9 +181,20 @@ class Chain:
                 note.update({f'{name}.{key}': value for key, value in target['log'].items()})
         reply = [PREFIX, b'R']
         for target, note in zip(targets, notes):
+            self.turn(ego, target)
             reply += self.encode(target)
             self.write_log(t, ego, target, note)
         return b'\t'.join(reply) + b'\n'
+
+    @staticmethod
+    def turn(ego, target):
+        """Place the target at its range, turned by bearing_error about the ego."""
+        true = target['true']
+        if (target['bearing_error'] and target['seen'] and target['range'] >= 0.0
+                and target['x'] == true['x'] and target['y'] == true['y']):
+            angle = math.atan2(true['y'] - ego['y'], true['x'] - ego['x']) + target['bearing_error']
+            target['x'] = ego['x'] + target['range'] * math.cos(angle)
+            target['y'] = ego['y'] + target['range'] * math.sin(angle)
 
     @staticmethod
     def flags(target):

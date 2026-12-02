@@ -33,9 +33,10 @@ def config(entries, seed=0):
     return validate({'scenario': 'gidas_1549178', 'errors': entries, 'seed': seed})
 
 
-def message(step, gap=30.0, speed=5.0):
-    """A bridge request as esmini writes it: time, object count, the observer, then every target."""
-    target = [gap, 0.0, 0.0, 0.0, speed, speed, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, 2.0, 1.5, gap]
+def message(step, gap=30.0, speed=5.0, left=0.0):
+    """A bridge request as esmini writes it: time, object count, the observer, then every target. gap: centre distance
+    ahead of the ego, left: centre distance to its left."""
+    target = [gap, left, 0.0, 0.0, speed, speed, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, 2.0, 1.5, math.hypot(gap, left)]
     cells = [b'@@PB', b'S', (step * DT).hex().encode(), b'2', b'object_1', *(v.hex().encode() for v in EGO),
              b'object_2', *(v.hex().encode() for v in target)]
     return b'\t'.join(cells) + b'\n'
@@ -440,6 +441,128 @@ class FittedTests(unittest.TestCase):
         plain.log()
         with_block.log()
 
+    def around_entry(self, **settings):
+        """Lead: b 0.2, spread 0.5. Other cars: b -1, spread 1 (half OU), p_miss 0.2 in runs of 4. Lateral: lead b 0,
+        spread 0.1; other cars b 0.5, spread 0.2. Factor beyond 45 deg: 2."""
+        path = Path(fitted_file(self.folder.name))
+        profiles = json.loads(path.read_text(encoding='utf-8'))
+
+        def table(b, sd, p_miss=0.0):
+            return [{'cell': 'all', 'b_m': b, 'sd_m': sd, 'sigma_ou_m': sd * math.sqrt(0.5), 'tau_s': 2.0, 'p_miss': p_miss}]
+
+        profiles['test'].update(
+            other_cars={'cells': table(-1.0, 1.0, 0.2), 'miss_runs_frames': [4]},
+            lateral={'lead': table(0.0, 0.1), 'other': table(0.5, 0.2)}, angle_factor={'factor': 2.0})
+        path.write_text(json.dumps(profiles), encoding='utf-8')
+        return {'type': 'fitted', 'parameters': str(path), 'profile': 'test', **settings}
+
+    def test_other_cars_use_their_own_values_and_the_lead_keeps_its(self):
+        for left, car, bias in ((0.0, 'lead', 0.2), (1.9, 'lead', 0.2), (3.5, 'other', -1.0)):
+            plain = ChainRun([self.around_entry(misses=False)], seed=3)
+            around = ChainRun([self.around_entry(misses=False, other_cars='fitted')], seed=3)
+            for step in range(50):
+                plain.step(step, left=left)
+                around.step(step, left=left)
+            row, before = around.log()[12], plain.log()[12]
+            self.assertEqual((row['fitted.car'], float(row['fitted.bias_m'])), (car, bias))
+            self.assertEqual(row['fitted.error_m'] == before['fitted.error_m'], car == 'lead')
+            if left == 0.0:         # straight ahead the longitudinal error is the range error
+                self.assertAlmostEqual(float(row['raw_range_m']), float(before['raw_range_m']), places=9)
+        behind = ChainRun([self.around_entry(misses=False, other_cars='fitted')], seed=3)
+        behind.step(0, gap=-20.0)
+        self.assertEqual(behind.log()[0]['fitted.car'], 'other')
+
+    def test_only_the_nearest_target_ahead_is_the_lead(self):
+        targets = []
+        for k, (x, y) in enumerate(((40.0, 0.0), (25.0, 1.0), (10.0, 4.0))):
+            target = target_at(x)
+            target['name'], target['true']['y'] = f'object_{k}', y
+            targets.append(target)
+        lead, bearings = fitted.lead_and_bearings({'x': 0.0, 'y': 0.0, 'heading': 0.0}, targets)
+        self.assertEqual(lead, 'object_1')
+        self.assertAlmostEqual(bearings['object_2'], math.degrees(math.atan2(4.0, 10.0)))
+        # The ego turned left by 90 degrees: a target at +x is on its right.
+        _, bearings = fitted.lead_and_bearings({'x': 0.0, 'y': 0.0, 'heading': math.pi / 2}, targets[:1])
+        self.assertAlmostEqual(bearings['object_0'], -90.0)
+
+    def test_the_reported_centre_is_the_true_one_plus_both_errors(self):
+        for gap, left in ((30.0, 0.0), (30.0, 8.0), (5.0, -12.0), (-20.0, 3.0)):
+            run = ChainRun([self.around_entry(misses=False, other_cars='fitted', lateral_error=True)], seed=3)
+            seen = []
+            for step in range(30):
+                flags, values = run.step(step, gap=gap, left=left)
+                self.assertTrue(flags & errors.POSITION)
+                seen.append((values['x'], values['y']))
+            for (x, y), row in zip(seen, run.log()):
+                self.assertAlmostEqual(x - gap, float(row['fitted.error_m']), places=9)
+                self.assertAlmostEqual(y - left, float(row['fitted.lateral_m']), places=9)
+                self.assertAlmostEqual(math.hypot(x, y), float(row['raw_range_m']), places=9)
+
+    def test_both_errors_follow_the_heading_of_the_ego(self):
+        ego = {'x': 5.0, 'y': -2.0, 'heading': math.radians(120.0)}
+        true = {'x': 9.0, 'y': 12.0}
+        change, turn = fitted.displaced(ego, true, 0.7, -0.4)
+        dx, dy = true['x'] - ego['x'], true['y'] - ego['y']
+        angle, distance = math.atan2(dy, dx) + turn, math.hypot(dx, dy) + change
+        mx, my = distance * math.cos(angle) - dx, distance * math.sin(angle) - dy
+        c, s = math.cos(ego['heading']), math.sin(ego['heading'])
+        self.assertAlmostEqual(c * mx + s * my, 0.7, places=12)
+        self.assertAlmostEqual(c * my - s * mx, -0.4, places=12)
+
+    def test_angle_factor_acts_beyond_45_degrees_only(self):
+        for degrees, factor in ((44.0, 1.0), (46.0, 2.0), (-46.0, 2.0), (170.0, 2.0)):
+            x, y = 12.0 * math.cos(math.radians(degrees)), 12.0 * math.sin(math.radians(degrees))
+            values = {}
+            for on in (False, True):
+                run = ChainRun([self.around_entry(misses=False, other_cars='fitted', lateral_error=True, angle_factor=on)],
+                               seed=3)
+                run.step(0, gap=x, left=y)
+                row = run.log()[0]
+                values[on] = float(row['fitted.error_m']) + 1.0, float(row['fitted.lateral_m']) - 0.5
+            for k in (0, 1):
+                self.assertAlmostEqual(values[True][k], factor * values[False][k], places=9)
+
+    def test_other_cars_error_and_misses_follow_their_values(self):
+        settings = config([self.around_entry(other_cars='fitted', lateral_error=True)], 1)['errors'][0]
+        settings = {key: value for key, value in settings.items() if key != 'type'}
+        run = SimpleNamespace(seed=1, dt_s=0.05, steps=40002, duration_s=2000.0, scenario='test', ego='object_1',
+                              targets=[{'id': 1, 'name': 'object_2'}], label='fitted')
+        plugin = fitted.Error(settings, run)
+        error, lateral, missed = [], [], []
+        for frame in range(20000):
+            target = target_at(30.0)
+            target['true']['y'] = 10.0
+            plugin.perceive(2 * frame, 0.1 * frame, {'x': 0.0, 'y': 0.0, 'heading': 0.0, 'speed': 10.0, 'length': 4.0}, [target])
+            error.append(target['log']['error_m'])
+            missed.append(not target['seen'])
+            lateral.append(target['log']['lateral_m'])
+        self.assertAlmostEqual(statistics.mean(error), -1.0, delta=0.1)
+        self.assertAlmostEqual(statistics.stdev(error), 1.0, delta=0.06)
+        self.assertAlmostEqual(statistics.mean(lateral), 0.5, delta=0.03)
+        self.assertAlmostEqual(statistics.stdev(lateral), 0.2, delta=0.02)
+        self.assertAlmostEqual(sum(missed) / len(missed), 0.2, delta=0.02)
+
+    def test_a_missed_frame_keeps_the_last_angle_error(self):
+        run = ChainRun([self.around_entry(other_cars='fitted', lateral_error=True, lost_target='predict')], seed=2)
+        angles = [(lambda seen: math.atan2(seen['y'], seen['x']))(run.step(step, left=8.0)[1]) for step in range(600)]
+        missed = [row['fitted.missed'] == '1' for row in run.log()]
+        start = missed.index(False)
+        held = [step for step in range(start + 1, 600) if missed[step]]
+        self.assertTrue(held)
+        for step in held:
+            self.assertAlmostEqual(angles[step], angles[step - 1], places=12)
+
+    def test_around_settings_are_off_by_default_and_rejected_without_their_values(self):
+        run = ChainRun([self.around_entry()], seed=3)
+        flags = [run.step(step, left=8.0)[0] for step in range(30)]
+        self.assertFalse(any(flag & errors.POSITION for flag in flags))
+        self.assertEqual({row['fitted.car'] + row['fitted.lateral_m'] for row in run.log()}, {''})
+        for bad in ({'other_cars': 'fitted'}, {'lateral_error': True}, {'angle_factor': True}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                config([self.entry(**bad)])
+        with self.assertRaises(ValueError):
+            config([self.around_entry(other_cars='fitted', offset='fixed')])
+
     def test_rejects_missing_file_profile_or_row(self):
         for bad in ({'parameters': str(Path(self.folder.name) / 'none.json')}, {'profile': 'other'},
                     {'condition': 'fog'}, {'condition': 'dry'}, {'lost_target_motion': 'frozen'},
@@ -528,6 +651,24 @@ class UnitTests(unittest.TestCase):
             alone.log()
         self.assertGreater(len(lengths), 100)      # the size error is on
         self.assertGreater(predicted, 0)           # and missed frames are predicted
+
+    def test_size_still_moves_the_range_when_the_target_is_turned(self):
+        """size_bearing runs after fitted and changes the range; the lateral error must not drop that."""
+        entries = json.loads((REPO / 'configs' / 'unit_kradar.json').read_text(encoding='utf-8'))['errors']
+        entries[0].update(other_cars='fitted', lateral_error=True, angle_factor=True, misses=False)
+        whole, alone = ChainRun(entries, 1), ChainRun(entries[:1], 1)
+        shifts = set()
+        for step in range(300):
+            place = {'gap': 45.0 - 0.1 * step, 'left': 0.5}
+            (_, seen), (_, seen_alone) = whole.step(step, **place), alone.step(step, **place)
+            moved = math.hypot(seen['x'], seen['y']) - math.hypot(seen_alone['x'], seen_alone['y'])
+            along = place['gap'] / math.hypot(place['gap'], place['left'])
+            self.assertAlmostEqual(moved, (seen['length'] - 4.0) / 2.0 * along, places=9)
+            self.assertAlmostEqual(math.atan2(seen['y'], seen['x']), math.atan2(seen_alone['y'], seen_alone['x']), places=12)
+            shifts.add(round(moved, 6))
+        whole.log()
+        alone.log()
+        self.assertGreater(len(shifts), 100)
 
     def test_unit_files_use_the_fitted_size_settings(self):
         parameters = json.loads((REPO / 'pipeline' / 'kradar' / 'parameters.json').read_text(encoding='utf-8'))

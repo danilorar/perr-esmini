@@ -194,10 +194,72 @@ Details: [EXPERIMENTS.md](EXPERIMENTS.md).
   per-car mean errors of the log, plus the spread around them.
 - The other settings are in the README's error plugin table. Ready-made grid: `experiments/fitted_profiles.json`.
 
+## All cars around the ego
+
+Everything above is about the lead. Since 2026-12-03 `fit-kradar` also fits three more things, and `fitted` can use them.
+They are off by default; off, `fitted` gives exactly what it gave before, and no older value of `parameters.json` changed.
+
+The position error of a car has two parts, along the axes of the ego car:
+
+- **Longitudinal error**: forward positive. The lead is straight ahead, so the distance error fitted above is its
+  longitudinal error (the spreads differ by about 1 mm) and stays as it is.
+- **Lateral error**: left positive.
+- **Total error** = √(longitudinal² + lateral²).
+
+The settings:
+
+- `other_cars` `fitted`: the Sedans that are not the lead get their own bias, spread, tau and misses.
+- `lateral_error` `true`: adds the lateral error.
+- `angle_factor` `true`: both spreads are multiplied by one fitted factor when a car is more than 45° off straight ahead.
+
+`z₁` and `z₂` are OU processes plus white noise, as before, and independent of each other; `k` is 1 up to 45°:
+
+```
+longitudinal error = b(d)   + k(angle) · σ(d)   · z₁(t)
+lateral error      = b_l(d) + k(angle) · σ_l(d) · z₂(t)
+```
+
+**Which rows.** K-Radar test frames, the same three drives left out. Other cars: Sedans more than 5 m ahead, less than
+14 m to the side and at most 45° off straight ahead, 18,919 frames of 522 cars. Closer to the edges of the detector area
+most cars are missed (80–87% when the centre is less than 3 m ahead), and that is the area, not the detector. The rule
+that leaves out reference faults (a car that every detector reads off the same way) leaves out six more cars here, for
+example kradar_050 T0006: +1.96, +1.95 and +1.93 m.
+
+| | ASF | PV-RCNN++ | L4DR |
+|---|---|---|---|
+| Longitudinal error, spread: lead / other cars | 0.27 / 0.32 m | 0.25 / 0.34 m | 0.24 / 0.31 m |
+| Lateral error, spread: lead / other cars | 0.21 / 0.22 m | 0.19 / 0.22 m | 0.20 / 0.21 m |
+| **Total error, spread: lead / other cars** | **0.35 / 0.39 m** | **0.31 / 0.41 m** | **0.31 / 0.37 m** |
+| Longitudinal error, tau: lead / other cars | 4.2 / 4.0 s | 5.5 / 3.7 s | 4.1 / 4.0 s |
+| Lateral error, tau: lead / other cars | 2.7 / 1.7 s | 2.5 / 1.8 s | 2.3 / 2.3 s |
+| Frames missed: lead / other cars | 5.7 / 21.3% | 8.2 / 18.9% | 4.9 / 16.5% |
+| Factor at 45–60° (95%) | 1.74 (1.42–2.15) | 1.78 (1.27–2.39) | 1.18 (0.86–1.56) |
+| Longitudinal alone / lateral alone | 1.74 / 1.74 | 1.73 / 1.95 | 1.17 / 1.19 |
+
+The two errors hardly go together (correlation 0.02–0.04 for the other cars, 0.09–0.13 for the lead), so they are drawn
+independently. The factor compares the total error of cars at 45–60° with cars within 45° at the same distance (7–16 m),
+from about 300 frames of 140–155 cars. L4DR's interval includes 1. Fitted on half of the drives, the 90% range holds
+94–98% of the other half's errors, so it is a little wide.
+
+**Use.** `configs/fitted_around.json` switches all three on. With any of them on, the reported centre of every target is
+its true centre plus the two errors. The lead is the nearest target ahead with its centre less than 2 m to the side,
+decided from the true positions at every step. The plugin hands the position over as a range and an angle
+(`bearing_error`), and the chain places the target after the last plugin, so a size plugin that changes the range after
+`fitted` still works (`docs/UNIT.md`). A missed frame keeps the last angle. No closed-loop run has used these settings
+yet. Every scenario in the pipeline holds one car besides the ego, so errors of several cars at once need new scenarios.
+
+**Limits of this part.**
+
+- The detectors give no box beside (beyond about 60°) or behind the car. There the plugin uses the values of the other
+  cars ahead and the 45–60° factor. That is an assumption, not a measurement.
+- The misses of other cars include cars hidden behind other cars, so for a car in plain view they are an upper bound. The
+  `detection_spatial_v1` plugin (Zhuo) describes the same thing; use one of the two, with `misses` `false` for the other.
+- The angle is measured from the centre of the ego's box in the simulation, from the origin of K-Radar's frame in the log.
+
 ## Limits
 
 - One research car and one dataset; ASF, PV-RCNN++ and L4DR are research detectors, not a production sensor.
-- Lead car only, Sedan only, up to 72 m.
+- Sedan only, up to 72 m. The results above are for the lead; for other cars see the section before this one.
 - The errors are measured against the reference, which has its own error; 70–85% of the variance is shared by all
   three detectors (see "Checks on the data").
 - The values per weather and the per-band tau change between the two halves of the drives, so we do not use them.
