@@ -94,7 +94,9 @@ Outside the domain it passes through unchanged and records `outside_domain`; it 
 not hide the object or simulate field-of-view detection. By default it also passes
 through when a preceding identification plugin marks the class wrong. Set
 `only_correct_class=false` only when the experiment requires dimension errors in those
-frames. Place this plugin before detection so prediction/copying has a clear order.
+frames. Like `box` and `size`, it does not read whether detection hid the frame, so put
+it where the chain puts those plugins: before detection when detection runs last (detection
+then remembers the perceived range and size), after it when detection runs first.
 
 The default log-error limit ln(4) bounds each plugin's multiplier to [0.25,4]. Clipping
 is a declared numerical/model guard, NOT an inferred sensor property; both the raw
@@ -149,3 +151,70 @@ the distance-angle interaction, log-error statistics, OU and cross-dimension
 correlation, target/label stream independence, clipping, protocol SIZE flags, true
 dimension restoration and an actual controller response. Results remain sensitivity
 results until validated against representative sensor dimension estimates.
+
+## K-Radar fit (2026-12-03)
+
+Three detectors (ASF, PV-RCNN++, L4DR) on the corrected K-Radar tables of 2026-11-25, with the pairing, test frames and
+reference checks of `Aron-dev`'s `pipeline/fit_kradar.py` (commit `befd07f`): boxes paired to reference boxes within 3 m,
+nearest first; recordings `kradar_003`, `kradar_041`, `kradar_052` and one lead track that `fit_kradar` flags as reference
+faults left out. Error = ln(detected / reference) for length and width. Two samples:
+
+- **lead**: the nearest reference Sedan ahead in the ego lane, as `fit_kradar.lead_size`. This reproduces Aron's
+  `lead_size` exactly (ASF length sd 0.07826, width 0.10392) and is what the perception unit (`docs/UNIT.md` on
+  `Aron-dev`) uses. ASF / PV-RCNN++ / L4DR: 5,283 / 5,143 / 5,331 boxes, 93 / 93 / 99 cars, 43–45 recordings.
+- **all**: every Sedan ahead within |azimuth| <= 60°. 21,821 / 22,278 / 22,771 boxes, 553–566 cars, 48–50 recordings.
+
+Method:
+
+1. Gaussian maximum likelihood of the mean and log-sd with four feature sets: constant; distance (1, u); hump
+   (1, u, u²), to test Aron's finding that the lead's length spread is largest at 25–45 m; and full (1, u, v, uv).
+2. Held-out score (mean negative log-likelihood per box) on two splits of whole recordings: Aron's halves per weather
+   group (`fit_kradar` check) and Zhuo Ma's split (`docs/calibration/kradar_fn_corrected_20261201/split.json`): fit on
+   her training and validation recordings, score on her test recordings. A term is kept only if it wins on both.
+3. Final values on all recordings; 95% intervals from a bootstrap over recordings (500).
+4. Tau and OU share from the within-track autocovariance with `fit_kradar.fit_time_structure`; share between cars as in
+   `lead_size` (variance of the means of tracks with 20+ frames over the total).
+
+Values (log-mean, log-sd with 95% interval; tau; length–width correlation):
+
+| Detector | Sample | Length | Width | Tau L / W | Corr. |
+|---|---|---|---|---|---|
+| ASF | lead | −0.003, 0.078 (0.061–0.095) | +0.015, 0.104 (0.086–0.117) | 12.0 / 14.1 s | 0.57 |
+| PV-RCNN++ | lead | −0.007, 0.082 (0.064–0.098) | +0.017, 0.106 (0.084–0.124) | 11.0 / 9.6 s | 0.48 |
+| L4DR | lead | +0.009, 0.074 (0.052–0.093) | +0.020, 0.098 (0.078–0.116) | 8.7 / 10.7 s | 0.58 |
+| ASF | all | −0.015, 0.094 (0.077–0.107) | +0.002, 0.112 (0.099–0.120) | 14.1 / 15.1 s | 0.47 |
+| PV-RCNN++ | all | −0.019, 0.101 (0.085–0.115) | +0.002, 0.115 (0.103–0.127) | 10.0 / 11.2 s | 0.46 |
+| L4DR | all | +0.003, 0.096 (0.079–0.110) | +0.008, 0.113 (0.099–0.125) | 9.4 / 9.6 s | 0.50 |
+
+OU share 0.72–0.88; share between cars 0.65–0.96. The length error has heavy tails (excess kurtosis 3.5–13; 96–97% of
+boxes inside the Gaussian 99% interval); the width is close to Gaussian (0.3–1.5).
+
+What the held-out comparison shows:
+
+- **Lead width grows with distance.** The distance model wins on both splits for PV-RCNN++ and L4DR; for ASF it ties on
+  Aron's halves and wins on Zhuo Ma's split. Per band, the lead's width sd is 0.06–0.075 at 0–25 m, 0.09–0.10 at
+  25–45 m and 0.11–0.12 at 45–72 m for all three detectors. Fitted law (plugin form, `width_sigma_log` [0, b, 0, 0]):
+  sd 0.078 / 0.069 / 0.072 at 15 m and 0.121 / 0.129 / 0.115 at 60 m (ASF / PV-RCNN++ / L4DR). Beyond 72 m it is
+  extrapolated (PV-RCNN++ 0.26 at 150 m).
+- **Lead length: no law.** The middle band is largest, as Aron found, but the band intervals overlap, and the hump
+  model wins on both splits only for PV-RCNN++. Length stays constant.
+- **All cars:** a distance term for the length wins on both splits for all three detectors, but by 0.001–0.009 per
+  box (sd about 0.09 at 15 m, 0.10–0.11 at 60 m). The width is nearly flat (band sd 0.11–0.12), unlike the lead's.
+- **Azimuth:** for same-direction cars in clear view the width sd rises from 0.10–0.11 at 0–5° to 0.11–0.13 beyond
+  15°, with overlapping intervals; the full model is not consistently better. No azimuth term; the TASC car-car
+  cases are close to 0°.
+- **Lead against all:** the lead's spread is smaller. Heading and occlusion explain little of it: same-direction cars
+  in clear view still give length 0.091–0.094 and width 0.110–0.114. Configurations for the car ahead use the lead.
+
+`configs/size_bearing_kradar_fit.json` holds ASF's lead values (the same as the unit's `size_bearing` for ASF).
+`experiments/size_bearing_kradar_fit.json` asks what the camera link does with each detector's lead values, with the
+width spread constant and growing with distance: at braking start (about 15 m) the fitted law gives a width spread of
+0.07–0.08 instead of 0.10–0.11.
+
+Limits:
+
+- `size_bearing` has no white part; the 12–28% of white variance is folded into the OU part, with the length's tau for
+  both dimensions (as `lead_size`).
+- The detectors do not range from size: the size error is measured, the camera link is assumed.
+- The fit runs in a notebook on the teacher's tables, which stay out of Git; the code goes into `fit_kradar.py` once
+  `Aron-dev` is merged.

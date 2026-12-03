@@ -42,21 +42,21 @@
     0.0
    ],
    "width_mu": [
-    0.01710359605464916,
-    0.0,
-    0.0,
-    0.0
+    -0.01792,
+    0.05771,
+    0,
+    0
    ],
-   "width_sigma_ref": 0.10561710634255134,
+   "width_sigma_ref": 0.05047,
    "width_sigma_log": [
-    0.0,
-    0.0,
-    0.0,
-    0.0
+    0,
+    1.18806,
+    0,
+    0
    ],
    "correlation_time_s": 10.978793832202644,
    "length_width_correlation": 0.47674044760455253,
-   "parameter_source": "fitted: K-Radar lead Sedans, lead_size.size_bearing of profile pvrcnn in pipeline/kradar/parameters.json"
+   "parameter_source": "fitted: K-Radar lead Sedans. Length, correlation time and length-width correlation: lead_size.size_bearing of profile pvrcnn in pipeline/kradar/parameters.json. Width mean and spread growing with distance: Yecheng Wang's fit (docs/calibration/size_bearing_lead_20261203.json, docs/SIZE_BEARING.md 'K-Radar fit')."
   },
   {
    "type": "classify",

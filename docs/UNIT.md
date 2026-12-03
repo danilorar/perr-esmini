@@ -13,7 +13,7 @@ The figure is drawn by `docs/figures/perception_unit.py`.
 |---|---|---|---|
 | Detection | `detection_spatial_v1` (Zhuo Ma's plugin and fit) | which frames are missed: a two-state chain whose miss share grows with distance and angle, fitted on every car and truck in the detector area | the target, or nothing / a predicted target while missed |
 | Distance error | `fitted` (range error) | bias, OU and white spread per range band, lead Sedans, test frames | the gap, with the error |
-| Size | `size_bearing` (yecheng-wang's plugin), `keep` `near_end` | length and width error of the lead box (`lead_size`), lead Sedans, test frames | the box; its near end stays where the distance error put it, so the gap is unchanged |
+| Size | `size_bearing` (yecheng-wang's plugin and fit), `keep` `near_end` | length and width error of the lead box, lead Sedans, test frames: length as `lead_size`, width growing with distance as Yecheng Wang fitted it (since 2026-12-03, [SIZE_BEARING.md](SIZE_BEARING.md) 'K-Radar fit') | the box; its near end stays where the distance error put it, so the gap is unchanged |
 | Identification | `classify` | how often a Sedan ahead in the lane is given another class, by the length ratio of its box (`class_from_size`), test frames | nothing: the bridge carries no class; logged only |
 
 In a configuration the order is `detection_spatial_v1`, `fitted`, `size_bearing`, `classify`
@@ -124,10 +124,12 @@ The class bins rest on 214-376 boxes above a ratio of 1.1 and 16-66 wrong lead f
 
 - Car targets only. Distance, size and class are fitted to lead Sedans, detection to cars and trucks, and the detectors
   give only Sedan or BusOrTruck, so the unit does not describe the TASC bicycle and cyclist cases.
-- Size has no distance law: the length's spread is largest at 25-45 m (0-25 / 25-45 / 45-72 m: ASF 6.1 / 9.6 / 6.8%),
-  which `size_bearing`'s law in ln(1 + r / 50 m) cannot follow, so mean and spread are the same at every distance.
-  The width's spread does grow with distance (ASF 7.5 / 10.2 / 11.6%); this is not modelled, and width alone changed no
-  outcome up to ±50% in `size_bearing_width`.
+- The length has no distance law: its spread is largest at 25-45 m (0-25 / 25-45 / 45-72 m: ASF 6.1 / 9.6 / 6.8%), and
+  in Yecheng Wang's held-out comparison no law beats a constant on both splits, so its mean and spread are the same at
+  every distance. The width's spread grows with distance (ASF 7.5 / 10.2 / 11.6%); since 2026-12-03 the unit uses his
+  fitted law in ln(1 + r / 50 m) (`docs/calibration/size_bearing_lead_20261203.json`, copied from his branch at
+  `b44f430`): spread 0.078 / 0.069 / 0.072 at 15 m and 0.121 / 0.129 / 0.115 at 60 m (ASF / PV-RCNN++ / L4DR),
+  extrapolated beyond 72 m. Length, correlation time and length-width correlation are `lead_size`'s, which he reproduced.
 - Size time structure: in the log most of the length error stays with a car (65-89%). `size_bearing` has one OU, here
   with the length's tau (9-12 s), which gives about that within a 10 s run; the log's small frame-to-frame part is
   carried by the same OU.
@@ -137,7 +139,7 @@ The class bins rest on 214-376 boxes above a ratio of 1.1 and 16-66 wrong lead f
 - With `keep` `near_end` the centre moves along the line of sight by half the length error times |cos| of the angle
   between the target's heading and the line of sight; for a target off to the side this is an approximation, and in
   `1573661` (7-10 degrees) it does not keep what HiDrive gets equal.
-- The width error does reach HiDrive (see above); it is in the unit for now, at the K-Radar spread of about 10%.
+- The width error does reach HiDrive (see above); it is in the unit, with the spread growing with distance as fitted.
 - The length error has a thinner tail than the log (ratio above 1.2: 0.7-0.8% against 3.5-3.9%), so the wrong class
   is too rare for ASF and PV-RCNN++.
 - The class curve comes from Sedans ahead in the ego lane; in other lanes the class is wrong two to three times as

@@ -709,6 +709,9 @@ class ClassifyTests(unittest.TestCase):
                 config([{**self.entry(), **bad}])
 
 
+WIDTH_LAW = ('width_mu', 'width_sigma_ref', 'width_sigma_log')
+
+
 class UnitTests(unittest.TestCase):
     """The perception unit (docs/UNIT.md): detection_spatial_v1, fitted, then size_bearing with keep near_end, then
     classify."""
@@ -764,8 +767,12 @@ class UnitTests(unittest.TestCase):
             for key, value in parameters[profile]['lead_size']['size_bearing'].items():
                 self.assertEqual(settings[f'errors.size_bearing.{key}'], value, f'{profile} {key}')
         unit = {entry['type']: entry for entry in single}
+        width = json.loads((REPO / 'docs' / 'calibration' / 'size_bearing_lead_20261203.json')
+                           .read_text(encoding='utf-8'))['lead'][unit['fitted']['profile']]
         for key, value in parameters[unit['fitted']['profile']]['lead_size']['size_bearing'].items():
-            self.assertEqual(unit['size_bearing'][key], value, key)
+            # since 2026-12-03 the width follows Yecheng Wang's fit, which grows with distance
+            expected = width[key] if key in WIDTH_LAW else value
+            self.assertEqual(unit['size_bearing'][key], expected, key)
 
     def test_unit_detection_is_the_spatial_markov_fit_of_the_same_detector(self):
         """Zhuo Ma's K-Radar fit (docs/KRADAR_FN_FIT_SUMMARY_ZH_EN.md), copied from feature/esmini-perception."""
@@ -782,8 +789,8 @@ class UnitTests(unittest.TestCase):
                 self.assertEqual({key: value for key, value in unit['detection_spatial_v1'].items() if key != 'type'}, values)
 
     def test_spatial_unit_grid_is_the_unit_of_each_detector(self):
-        """experiments/unit_kradar_spatial.json: per detector her detection values, the fitted size settings and the
-        same profile in every part; its pvrcnn group is configs/unit_kradar.json."""
+        """experiments/unit_kradar_spatial.json (the run of 2026-12-03 morning): per detector her detection values, the
+        fitted size settings of lead_size and the same profile in every part."""
         from pipeline import grid as grids
         parameters = json.loads((REPO / 'pipeline' / 'kradar' / 'parameters.json').read_text(encoding='utf-8'))
         grid = json.loads((REPO / 'experiments' / 'unit_kradar_spatial.json').read_text(encoding='utf-8'))
@@ -808,9 +815,29 @@ class UnitTests(unittest.TestCase):
             self.assertEqual((unit['fitted']['misses_from'], unit['fitted']['misses']), ('earlier_plugin', True))
             for key, value in parameters[job['group']]['lead_size']['size_bearing'].items():
                 self.assertEqual(unit['size_bearing'][key], value, f'{job["group"]} {key}')
-            if job['group'] == 'pvrcnn':
-                self.assertEqual(entries, config(single)['errors'])
         self.assertEqual(seen, {'asf', 'pvrcnn', 'l4dr'})
+
+    def test_width_unit_grid_is_the_spatial_unit_with_the_width_law(self):
+        """experiments/unit_kradar_width.json: unit_kradar_spatial with the width of Yecheng Wang's lead fit
+        (docs/calibration/size_bearing_lead_20261203.json); its pvrcnn group is configs/unit_kradar.json."""
+        from pipeline import grid as grids
+        spatial = json.loads((REPO / 'experiments' / 'unit_kradar_spatial.json').read_text(encoding='utf-8'))
+        width = json.loads((REPO / 'experiments' / 'unit_kradar_width.json').read_text(encoding='utf-8'))
+        law = json.loads((REPO / 'docs' / 'calibration' / 'size_bearing_lead_20261203.json')
+                         .read_text(encoding='utf-8'))['lead']
+        single = json.loads((REPO / 'configs' / 'unit_kradar.json').read_text(encoding='utf-8'))['errors']
+        self.assertEqual(width['base'], spatial['base'])
+        self.assertEqual([g['name'] for g in width['groups']], [g['name'] for g in spatial['groups']])
+        for old, new in zip(spatial['groups'], width['groups']):
+            changed = {key for key in new['set'] if new['set'][key] != old['set'].get(key)}
+            if new['name'] == 'no_error':
+                self.assertEqual(changed, set())
+                continue
+            self.assertEqual(changed, {f'errors.size_bearing.{key}' for key in WIDTH_LAW + ('parameter_source',)})
+            for key in WIDTH_LAW:
+                self.assertEqual(new['set'][f'errors.size_bearing.{key}'], law[new['name']][key])
+        job = next(job for job in grids.expand({**width, 'scenarios': ['gidas_1549178']}) if job['group'] == 'pvrcnn')
+        self.assertEqual(job['config']['errors'], config(single)['errors'])
 
     def test_spatial_detection_gives_its_base_rate_near_and_more_far_away(self):
         values = json.loads((REPO / 'docs' / 'calibration' / 'kradar_fn_corrected_20261201' / 'fit' / 'pvrcnn_fit.json')
