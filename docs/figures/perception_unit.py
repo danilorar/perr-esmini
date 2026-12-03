@@ -66,7 +66,7 @@ def arrow(a, b, label=None, colour='#555555', dashed=False):
 
 
 gt = box(X1, 11.25, 'esmini\nground truth\n(true gap, speed, size)', 'blue', h=1.4)
-det = box(X1, 9.3, 'Detection\nseen / missed', 'red', plugin='fitted: misses')
+det = box(X1, 9.3, 'Detection\nseen / missed', 'red', plugin='detection_spatial_v1 (Zhuo Ma)')
 dist = box(X1, 6.85, 'Distance error\nmy sub-model, fitted to K-Radar\nerror on the gap\n(ego front to lead rear)',
            'orange', h=1.8, lw=3.0, plugin='fitted: range error')
 ctrl = box(X1, 3.9, 'AEB controller\nHiDrive', 'blue')

@@ -279,7 +279,8 @@ yet. Every scenario in the pipeline holds one car besides the ego, so errors of 
   ahead and the 45–60° factor. That is an assumption, not a measurement.
 - The values are for cars in clear view, and only labelled objects count as cover. The plugin does not hide a car behind
   another; behind a labelled object the log has 21–30% missed frames for cars going the same way. The
-  `detection_spatial_v1` plugin (Zhuo) describes misses by place; use one of the two, with `misses` `false` for the other.
+  `detection_spatial_v1` plugin (Zhuo Ma) describes misses by distance and angle, fitted on all cars in the area; the
+  perception unit uses it in place of these misses (`misses_from` `earlier_plugin`, `docs/UNIT.md`).
 - The angle is measured from the centre of the ego's box in the simulation, from the origin of K-Radar's frame in the log.
 
 ## Limits

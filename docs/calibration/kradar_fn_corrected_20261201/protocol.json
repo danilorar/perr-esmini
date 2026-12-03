@@ -1,0 +1,49 @@
+{
+  "corrected_set": "2026-11-25",
+  "reference": "P3",
+  "scope": "detection/FN only",
+  "period_s": 0.1,
+  "roi": {
+    "x": [
+      0.0,
+      72.0
+    ],
+    "y": [
+      -16.0,
+      16.0
+    ],
+    "z": [
+      -2.0,
+      7.6
+    ]
+  },
+  "classes": [
+    "Sedan",
+    "BusOrTruck"
+  ],
+  "roi_status": "analysis choice, actual detector ROIs unavailable",
+  "roi_source": "https://github.com/kaist-avelab/K-Radar/blob/main/docs/detection.md",
+  "frame_policy": "reference-present frames; absent candidate rows = zero exported boxes per README",
+  "frame_completeness": "no independent per-frame inference manifest",
+  "tracking": "P3 reference track_id only; gaps/ROI exits break segments",
+  "matching": "same class; BEV IoU >= 0.5; maximum cardinality then IoU",
+  "confidence": 0.3,
+  "sensitivity_iou": [
+    0.3,
+    0.7
+  ],
+  "sensitivity_confidence": [
+    0.5,
+    0.7
+  ],
+  "z_policy": "no shifts in primary BEV; PV-RCNN++ only -0.70 m diagnostic",
+  "split_seed": 20261201,
+  "split_unit": "recording",
+  "detector_training_overlap": "unknown",
+  "reference_independence": "unknown",
+  "model_hinges": {
+    "range_start_m": 20.0,
+    "angle_start_deg": 5.0
+  },
+  "simulation_parameters_replaced": false
+}

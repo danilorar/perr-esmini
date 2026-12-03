@@ -55,6 +55,11 @@ assumption.
 The position goes out as range and bearing_error (errors/__init__.py), so plugins after this one may still change the
 range. While a frame is missed, the last seen bearing_error is kept.
 
+misses_from "earlier_plugin": the missed frames are not drawn here. A target that a plugin earlier in the chain has
+hidden (detection_spatial_v1, with Zhuo Ma's K-Radar fit, in the perception unit) counts as missed in that step, and
+lost_target decides what the controller gets, as for this plugin's own misses. p_miss and the miss runs of the file are
+then not used. "fitted", the default: the misses above.
+
 A missed frame is handled by the detection plugin's code with lost_target, lost_target_motion and
 lost_target_distance, after the range error, so the remembered range includes it. Put this plugin after every plugin
 that changes the range, as detection, and do not stack it with ou or detection. A size plugin with keep near_end
@@ -72,14 +77,15 @@ from . import detection
 
 ROOT = Path(__file__).resolve().parents[2]
 SETTINGS = {'parameters': 'pipeline/kradar/parameters.json', 'profile': '', 'condition': 'all', 'offset': 'none',
-            'offset_m': 0.0, 'spread_scale': 1.0, 'range_error': True, 'misses': True, 'other_cars': 'as_lead',
+            'offset_m': 0.0, 'spread_scale': 1.0, 'range_error': True, 'misses': True, 'misses_from': 'fitted',
+            'other_cars': 'as_lead',
             'lateral_error': False, 'angle_factor': False, 'lost_target': 'vanish', 'lost_target_motion': 'live',
             'lost_target_distance': 'frozen_difference'}
 LOST = ('lost_target', 'lost_target_motion', 'lost_target_distance')
 LANE_M, MIN_TRACKS = 2.0, 50
 KINDS = ('same_way', 'oncoming', 'across')
 CHOICES = {'condition': ('all', 'range', 'normal', 'rain', 'fog', 'snow'), 'offset': ('none', 'target', 'fixed'),
-           'other_cars': ('as_lead', 'fitted'),
+           'other_cars': ('as_lead', 'fitted'), 'misses_from': ('fitted', 'earlier_plugin'),
            **{key: detection.CHOICES[key] for key in LOST}}
 RANGES = {'offset_m': (-20.0, 20.0), 'spread_scale': (0.0, 10.0)}
 LOG = ('bias_m', 'offset_m', 'sigma_ou_m', 'sigma_white_m', 'z', 'w', 'error_m', 'missed', 'car', 'bearing_deg',
@@ -210,6 +216,8 @@ def detection_settings(settings):
 
 
 def check(settings, run):
+    if settings['misses_from'] == 'earlier_plugin' and not settings['misses']:
+        raise ValueError('misses_from "earlier_plugin" needs misses true; with misses false a hidden target stays hidden')
     fit = load(settings)
     ratio = fit['period_s'] / run.dt_s
     if abs(ratio - round(ratio)) > 1e-9:
@@ -364,16 +372,22 @@ class Error:
                     target['range'] += error
                 target['log'].update(bias_m=row['b_m'], offset_m=offset, sigma_ou_m=row['sigma_ou_m'],
                                      sigma_white_m=row['sigma_white_m'], z=z, w=w, error_m=error)
-            state = self.miss[name]
+            missed = False
             if self.detection is not None:
-                self.advance(state, frame, row, kind)
+                if self.settings['misses_from'] == 'earlier_plugin':
+                    # Hidden by a plugin before this one: a missed step; the detection code decides what is shown.
+                    missed, target['seen'] = not target['seen'], True
+                else:
+                    state = self.miss[name]
+                    self.advance(state, frame, row, kind)
+                    missed = state['left'] > 0
                 # The detection code reads its missed flag per step from this list.
-                self.detection.missed[name][step] = state['left'] > 0
+                self.detection.missed[name][step] = missed
             if self.around:
                 lateral = self.lateral_error(target, car, frame, factor)
                 change, turn = displaced(ego, target['true'], longitudinal, lateral)
                 target['range'] += change
-                if state['left'] == 0:
+                if not missed:
                     self.held[name] = turn
                 target['bearing_error'] = self.held[name]
         if self.detection is not None:

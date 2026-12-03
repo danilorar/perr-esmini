@@ -150,7 +150,7 @@ class OuTests(unittest.TestCase):
 
 class SettingsTests(unittest.TestCase):
     def test_registry_finds_every_plugin_and_no_helper(self):
-        self.assertEqual(set(errors.all_plugins()), {'box', 'classify', 'detection', 'fitted', 'identification', 'ou',
+        self.assertEqual(set(errors.all_plugins()), {'box', 'classify', 'detection', 'detection_spatial_v1', 'fitted', 'identification', 'ou',
                                                          'size', 'size_bearing', 'template'})
 
     def test_defaults_are_filled_in(self):
@@ -613,6 +613,37 @@ class FittedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             config([self.around_entry(other_cars='fitted', offset='fixed')])
 
+    def test_frames_hidden_by_an_earlier_plugin_are_the_missed_frames(self):
+        """detection_spatial_v1 before fitted with misses_from earlier_plugin: its missed frames, and none of the
+        file's (p_miss 0.4), are what lost_target handles."""
+        spatial = {'type': 'detection_spatial_v1', 'base_miss_rate': 0.3, 'miss_mean_s': 0.5, 'sensor_period_s': 0.1}
+        for lost, seed in (('vanish', 4), ('predict', 4), ('vanish', 5), ('predict', 5)):
+            entry = self.entry(file={'p_miss': 0.4}, misses_from='earlier_plugin', lost_target=lost)
+            both, alone = ChainRun([spatial, entry], seed=seed), ChainRun([spatial], seed=seed)
+            flags = []
+            for step in range(1000):
+                flags.append(both.step(step, gap=15.0)[0] & errors.SEEN)
+                alone.step(step, gap=15.0)
+            rows = both.log()
+            hidden = [row['detection_spatial_v1.missed'] == '1' for row in alone.log()]
+            self.assertEqual([row['detection_spatial_v1.missed'] == '1' for row in rows], hidden)
+            self.assertEqual([row['fitted.missed'] == '1' for row in rows], hidden)
+            self.assertGreater(sum(hidden), 50)
+            self.assertLess(sum(hidden), 700)
+            first_seen = hidden.index(False)
+            for step in range(first_seen, 1000):
+                if lost == 'vanish':
+                    self.assertEqual(bool(flags[step]), not hidden[step])
+                else:
+                    self.assertTrue(flags[step])
+                    self.assertEqual(rows[step]['predicted'] == '1', hidden[step])
+
+    def test_misses_from_an_earlier_plugin_need_misses_on(self):
+        with self.assertRaises(ValueError):
+            config([self.entry(misses_from='earlier_plugin', misses=False)])
+        with self.assertRaises(ValueError):
+            config([self.entry(misses_from='later_plugin')])
+
     def test_rejects_missing_file_profile_or_row(self):
         for bad in ({'parameters': str(Path(self.folder.name) / 'none.json')}, {'profile': 'other'},
                     {'condition': 'fog'}, {'condition': 'dry'}, {'lost_target_motion': 'frozen'},
@@ -679,14 +710,15 @@ class ClassifyTests(unittest.TestCase):
 
 
 class UnitTests(unittest.TestCase):
-    """The perception unit (docs/UNIT.md): fitted, then size_bearing with keep near_end, then classify."""
+    """The perception unit (docs/UNIT.md): detection_spatial_v1, fitted, then size_bearing with keep near_end, then
+    classify."""
 
-    def test_size_and_class_leave_the_gap_of_fitted_alone(self):
+    def test_size_and_class_leave_the_gap_of_detection_and_fitted_alone(self):
         entries = json.loads((REPO / 'configs' / 'unit_kradar.json').read_text(encoding='utf-8'))['errors']
-        self.assertEqual([entry['type'] for entry in entries], ['fitted', 'size_bearing', 'classify'])
+        self.assertEqual([entry['type'] for entry in entries], ['detection_spatial_v1', 'fitted', 'size_bearing', 'classify'])
         lengths, predicted = set(), 0
         for seed in (1, 2, 3):
-            whole, alone = ChainRun(entries, seed), ChainRun(entries[:1], seed)
+            whole, alone = ChainRun(entries, seed), ChainRun(entries[:2], seed)
             for step in range(800):
                 gap = 45.0 - 0.05 * step
                 flags_whole, seen_whole = whole.step(step, gap=gap)
@@ -705,7 +737,8 @@ class UnitTests(unittest.TestCase):
     def test_size_still_moves_the_range_when_the_target_is_turned(self):
         """size_bearing runs after fitted and changes the range; the lateral error must not drop that."""
         entries = json.loads((REPO / 'configs' / 'unit_kradar.json').read_text(encoding='utf-8'))['errors']
-        entries[0].update(other_cars='fitted', lateral_error=True, angle_factor=True, misses=False)
+        entries = entries[1:]           # without the detection plugin: every frame is seen
+        entries[0].update(other_cars='fitted', lateral_error=True, angle_factor=True, misses=False, misses_from='fitted')
         whole, alone = ChainRun(entries, 1), ChainRun(entries[:1], 1)
         shifts = set()
         for step in range(300):
@@ -730,8 +763,39 @@ class UnitTests(unittest.TestCase):
             self.assertEqual((settings['errors.fitted.profile'], settings['errors.classify.profile']), (profile, profile))
             for key, value in parameters[profile]['lead_size']['size_bearing'].items():
                 self.assertEqual(settings[f'errors.size_bearing.{key}'], value, f'{profile} {key}')
-        for key, value in parameters[single[0]['profile']]['lead_size']['size_bearing'].items():
-            self.assertEqual(single[1][key], value, key)
+        unit = {entry['type']: entry for entry in single}
+        for key, value in parameters[unit['fitted']['profile']]['lead_size']['size_bearing'].items():
+            self.assertEqual(unit['size_bearing'][key], value, key)
+
+    def test_unit_detection_is_the_spatial_markov_fit_of_the_same_detector(self):
+        """Zhuo Ma's K-Radar fit (docs/KRADAR_FN_FIT_SUMMARY_ZH_EN.md), copied from feature/esmini-perception."""
+        single = json.loads((REPO / 'configs' / 'unit_kradar.json').read_text(encoding='utf-8'))['errors']
+        unit = {entry['type']: entry for entry in single}
+        self.assertEqual((unit['fitted']['misses_from'], unit['fitted'].get('misses', True)), ('earlier_plugin', True))
+        folder = REPO / 'docs' / 'calibration' / 'kradar_fn_corrected_20261201' / 'fit'
+        for profile in ('asf', 'pvrcnn', 'l4dr'):
+            fit = json.loads((folder / f'{profile}_fit.json').read_text(encoding='utf-8'))
+            self.assertEqual(fit['selected_by_validation'], 'spatial_markov')
+            values = fit['fits']['spatial_markov']['parameters']
+            config([{'type': 'detection_spatial_v1', **values}])            # every fitted value is a valid setting
+            if profile == unit['fitted']['profile']:
+                self.assertEqual({key: value for key, value in unit['detection_spatial_v1'].items() if key != 'type'}, values)
+
+    def test_spatial_detection_gives_its_base_rate_near_and_more_far_away(self):
+        values = json.loads((REPO / 'docs' / 'calibration' / 'kradar_fn_corrected_20261201' / 'fit' / 'pvrcnn_fit.json')
+                            .read_text(encoding='utf-8'))['fits']['spatial_markov']['parameters']
+        from pipeline.errors import detection_spatial_v1
+        ego = {'x': 0.0, 'y': 0.0, 'heading': 0.0}
+        for gap, share in ((15.0, values['base_miss_rate']), (50.0, values['base_miss_rate'] + 30.0 * values['range_slope_per_m'])):
+            plugin = detection_spatial_v1.Error(values, SimpleNamespace(seed=6, dt_s=0.05))
+            missed = []
+            for frame in range(40000):
+                target = target_at(gap)
+                plugin.perceive(2 * frame, 0.1 * frame, ego, [target])
+                missed.append(not target['seen'])
+            self.assertAlmostEqual(sum(missed) / len(missed), share, delta=0.02)
+            runs = [len(part) for part in ''.join('m' if m else ' ' for m in missed).split()]
+            self.assertAlmostEqual(0.1 * sum(runs) / len(runs), values['miss_mean_s'], delta=0.12)
 
 
 if __name__ == '__main__':
