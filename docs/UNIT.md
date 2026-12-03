@@ -69,9 +69,15 @@ log was missed:
 - Her own check: run freely, the model misses 3.9–5.0 points more frames than her test drives, and its miss runs last
   about 0.55 s against 0.27–0.31 s. She calls the values offline candidates.
 
-No closed-loop run has used the unit with this detection part yet. The `unit_kradar` grid below ran on 2026-11-29 with
-the unit as it was then (`fitted`'s own misses, commit `c415a48`); `experiments/unit_kradar.json` still describes that
-run.
+In the closed loop (`experiments/unit_kradar_spatial.json`, 3038 runs, 2026-12-03, see `docs/EXPERIMENTS.md`) each run
+pairs with the `unit_kradar` run of 2026-11-29 of the same case, detector and seed, which used the unit as it was then
+(`fitted`'s own misses, commit `c415a48`; `experiments/unit_kradar.json` still describes that run). Distance and size
+samples are the same in every pair, only the missed frames differ. Of the 810 runs of the 81 cases that are safe
+without error, 46 / 59 / 20 crash (ASF / PV-RCNN++ / L4DR) against 20 / 39 / 9 with the lead's own misses, in
+31 / 40 / 12 cases against 12 / 25 / 3. The extra crashes come with the long losses: runs whose longest loss stays
+under 0.5 s crash in 2 of 333 (ASF), runs with a loss of 2 s or more in 8 of 30, and her fit gives 36 / 42 / 13
+losses of 1 s or more per 100 runs against 5 / 15 / 3. Because her fit overstates the misses of the car ahead (above),
+these shares are an upper case for it.
 
 ## Values of the other parts
 

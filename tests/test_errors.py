@@ -781,6 +781,37 @@ class UnitTests(unittest.TestCase):
             if profile == unit['fitted']['profile']:
                 self.assertEqual({key: value for key, value in unit['detection_spatial_v1'].items() if key != 'type'}, values)
 
+    def test_spatial_unit_grid_is_the_unit_of_each_detector(self):
+        """experiments/unit_kradar_spatial.json: per detector her detection values, the fitted size settings and the
+        same profile in every part; its pvrcnn group is configs/unit_kradar.json."""
+        from pipeline import grid as grids
+        parameters = json.loads((REPO / 'pipeline' / 'kradar' / 'parameters.json').read_text(encoding='utf-8'))
+        grid = json.loads((REPO / 'experiments' / 'unit_kradar_spatial.json').read_text(encoding='utf-8'))
+        single = json.loads((REPO / 'configs' / 'unit_kradar.json').read_text(encoding='utf-8'))['errors']
+        folder = REPO / 'docs' / 'calibration' / 'kradar_fn_corrected_20261201' / 'fit'
+        self.assertEqual([group['name'] for group in grid['groups']], ['no_error', 'asf', 'pvrcnn', 'l4dr'])
+        seen = set()
+        for job in grids.expand({**grid, 'scenarios': ['gidas_1549178']}):
+            entries = job['config']['errors']
+            if job['group'] == 'no_error':
+                self.assertEqual(entries, [])
+                continue
+            if job['group'] in seen:
+                continue
+            seen.add(job['group'])
+            unit = {entry['type']: entry for entry in entries}
+            self.assertEqual(list(unit), ['detection_spatial_v1', 'fitted', 'size_bearing', 'classify'])
+            values = json.loads((folder / f'{job["group"]}_fit.json').read_text(encoding='utf-8'))
+            for key, value in values['fits']['spatial_markov']['parameters'].items():
+                self.assertEqual(unit['detection_spatial_v1'][key], value, f'{job["group"]} {key}')
+            self.assertEqual((unit['fitted']['profile'], unit['classify']['profile']), (job['group'], job['group']))
+            self.assertEqual((unit['fitted']['misses_from'], unit['fitted']['misses']), ('earlier_plugin', True))
+            for key, value in parameters[job['group']]['lead_size']['size_bearing'].items():
+                self.assertEqual(unit['size_bearing'][key], value, f'{job["group"]} {key}')
+            if job['group'] == 'pvrcnn':
+                self.assertEqual(entries, config(single)['errors'])
+        self.assertEqual(seen, {'asf', 'pvrcnn', 'l4dr'})
+
     def test_spatial_detection_gives_its_base_rate_near_and_more_far_away(self):
         values = json.loads((REPO / 'docs' / 'calibration' / 'kradar_fn_corrected_20261201' / 'fit' / 'pvrcnn_fit.json')
                             .read_text(encoding='utf-8'))['fits']['spatial_markov']['parameters']
