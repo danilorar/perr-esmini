@@ -154,6 +154,8 @@ results until validated against representative sensor dimension estimates.
 
 ## K-Radar fit (2026-12-03)
 
+Short bilingual summary: [SIZE_FIT_SUMMARY_ZH_EN.md](SIZE_FIT_SUMMARY_ZH_EN.md).
+
 Three detectors (ASF, PV-RCNN++, L4DR) on the corrected K-Radar tables of 2026-11-25, with the pairing, test frames and
 reference checks of `Aron-dev`'s `pipeline/fit_kradar.py` (commit `befd07f`): boxes paired to reference boxes within 3 m,
 nearest first; recordings `kradar_003`, `kradar_041`, `kradar_052` and one lead track that `fit_kradar` flags as reference
