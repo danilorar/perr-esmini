@@ -33,10 +33,10 @@ def config(entries, seed=0):
     return validate({'scenario': 'gidas_1549178', 'errors': entries, 'seed': seed})
 
 
-def message(step, gap=30.0, speed=5.0, left=0.0):
+def message(step, gap=30.0, speed=5.0, left=0.0, heading=0.0):
     """A bridge request as esmini writes it: time, object count, the observer, then every target. gap: centre distance
-    ahead of the ego, left: centre distance to its left."""
-    target = [gap, left, 0.0, 0.0, speed, speed, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, 2.0, 1.5, math.hypot(gap, left)]
+    ahead of the ego, left: centre distance to its left, heading: of the target, radians."""
+    target = [gap, left, 0.0, heading, speed, speed, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, 2.0, 1.5, math.hypot(gap, left)]
     cells = [b'@@PB', b'S', (step * DT).hex().encode(), b'2', b'object_1', *(v.hex().encode() for v in EGO),
              b'object_2', *(v.hex().encode() for v in target)]
     return b'\t'.join(cells) + b'\n'
@@ -441,23 +441,30 @@ class FittedTests(unittest.TestCase):
         plain.log()
         with_block.log()
 
-    def around_entry(self, **settings):
-        """Lead: b 0.2, spread 0.5. Other cars: b -1, spread 1 (half OU), p_miss 0.2 in runs of 4. Lateral: lead b 0,
-        spread 0.1; other cars b 0.5, spread 0.2. Factor beyond 45 deg: 2."""
-        path = Path(fitted_file(self.folder.name))
+    def around_entry(self, cells=None, **settings):
+        """Lead: b 0.2, spread 0.5. Other cars going the same way: b -1, spread 1 (half OU), p_miss 0.2 in runs of 4;
+        oncoming: b -2, spread 1.5; across: b 0.3, spread 2. Lateral: lead b 0, spread 0.1; same way b 0.5, spread 0.2;
+        oncoming b 0.6, spread 0.3; across b 0.7, spread 0.4. Factor from 60 deg on: 2."""
+        path = Path(fitted_file(self.folder.name, **settings.pop('file', {})))
         profiles = json.loads(path.read_text(encoding='utf-8'))
+        cells = cells or {}
 
         def table(b, sd, p_miss=0.0):
             return [{'cell': 'all', 'b_m': b, 'sd_m': sd, 'sigma_ou_m': sd * math.sqrt(0.5), 'tau_s': 2.0, 'p_miss': p_miss}]
 
+        longitudinal = {'same_way': (-1.0, 1.0), 'oncoming': (-2.0, 1.5), 'across': (0.3, 2.0)}
+        lateral = {'lead': (0.0, 0.1), 'same_way': (0.5, 0.2), 'oncoming': (0.6, 0.3), 'across': (0.7, 0.4)}
+        classes = {kind: {'cells': table(b, sd, 0.2) + list(cells.get(kind, ())), 'miss_runs_frames': [4]}
+                   for kind, (b, sd) in longitudinal.items()}
         profiles['test'].update(
-            other_cars={'cells': table(-1.0, 1.0, 0.2), 'miss_runs_frames': [4]},
-            lateral={'lead': table(0.0, 0.1), 'other': table(0.5, 0.2)}, angle_factor={'factor': 2.0})
+            other_cars={'classes': classes, 'heading_cos_above': 0.7},
+            lateral={kind: table(b, sd) for kind, (b, sd) in lateral.items()},
+            angle_factor={'factor': 2.0, 'from_deg': 45.0, 'to_deg': 60.0})
         path.write_text(json.dumps(profiles), encoding='utf-8')
         return {'type': 'fitted', 'parameters': str(path), 'profile': 'test', **settings}
 
     def test_other_cars_use_their_own_values_and_the_lead_keeps_its(self):
-        for left, car, bias in ((0.0, 'lead', 0.2), (1.9, 'lead', 0.2), (3.5, 'other', -1.0)):
+        for left, car, bias in ((0.0, 'lead', 0.2), (1.9, 'lead', 0.2), (3.5, 'same_way', -1.0)):
             plain = ChainRun([self.around_entry(misses=False)], seed=3)
             around = ChainRun([self.around_entry(misses=False, other_cars='fitted')], seed=3)
             for step in range(50):
@@ -470,7 +477,42 @@ class FittedTests(unittest.TestCase):
                 self.assertAlmostEqual(float(row['raw_range_m']), float(before['raw_range_m']), places=9)
         behind = ChainRun([self.around_entry(misses=False, other_cars='fitted')], seed=3)
         behind.step(0, gap=-20.0)
-        self.assertEqual(behind.log()[0]['fitted.car'], 'other')
+        self.assertEqual(behind.log()[0]['fitted.car'], 'same_way')
+
+    def test_other_cars_get_the_values_of_their_heading_class(self):
+        cases = ((0.0, 'same_way', -1.0), (math.radians(44.0), 'same_way', -1.0), (math.radians(46.0), 'across', 0.3),
+                 (math.pi / 2, 'across', 0.3), (-math.pi / 2, 'across', 0.3), (math.radians(136.0), 'oncoming', -2.0),
+                 (math.pi, 'oncoming', -2.0))
+        for heading, car, bias in cases:
+            run = ChainRun([self.around_entry(misses=False, other_cars='fitted', lateral_error=True)], seed=3)
+            run.step(0, left=3.5, heading=heading)
+            row = run.log()[0]
+            self.assertEqual((row['fitted.car'], float(row['fitted.bias_m'])), (car, bias))
+        # In the ego's lane the nearest target is the lead whatever its heading, as in the fit.
+        run = ChainRun([self.around_entry(misses=False, other_cars='fitted')], seed=3)
+        run.step(0, left=0.5, heading=math.pi)
+        self.assertEqual(run.log()[0]['fitted.car'], 'lead')
+        # Without other_cars "fitted" every target has the lead's values.
+        run = ChainRun([self.around_entry(misses=False, lateral_error=True)], seed=3)
+        run.step(0, left=3.5, heading=math.pi)
+        row = run.log()[0]
+        self.assertEqual((row['fitted.car'], float(row['fitted.bias_m'])), ('lead', 0.2))
+
+    def test_a_class_row_from_few_cars_gives_way_to_the_row_over_all_frames(self):
+        def band(low, high, b, tracks):
+            return {'cell': f'range {low}-{high} m', 'b_m': b, 'sd_m': 1.0, 'sigma_ou_m': 0.5, 'tau_s': 2.0, 'p_miss': 0.1,
+                    'tracks': tracks}
+
+        lead_rows = [{'cell': f'range {low}-{high} m', 'b_m': 0.2, 'sd_m': 0.5, 'p_miss': 0.1}
+                     for low, high in ((0, 25), (25, 72))]
+        cells = {kind: [band(0, 25, 5.0, fitted.MIN_TRACKS), band(25, 72, 7.0, fitted.MIN_TRACKS - 1)]
+                 for kind in fitted.KINDS}
+        entry = self.around_entry(cells=cells, file={'rows': lead_rows}, misses=False, other_cars='fitted',
+                                  condition='range')
+        for gap, bias in ((10.0, 5.0), (40.0, -1.0)):
+            run = ChainRun([entry], seed=3)
+            run.step(0, gap=gap, left=3.5)
+            self.assertEqual(float(run.log()[0]['fitted.bias_m']), bias)
 
     def test_only_the_nearest_target_ahead_is_the_lead(self):
         targets = []
@@ -509,8 +551,8 @@ class FittedTests(unittest.TestCase):
         self.assertAlmostEqual(c * mx + s * my, 0.7, places=12)
         self.assertAlmostEqual(c * my - s * mx, -0.4, places=12)
 
-    def test_angle_factor_acts_beyond_45_degrees_only(self):
-        for degrees, factor in ((44.0, 1.0), (46.0, 2.0), (-46.0, 2.0), (170.0, 2.0)):
+    def test_angle_factor_rises_from_45_to_60_degrees_and_stays(self):
+        for degrees, factor in ((44.0, 1.0), (45.0, 1.0), (48.0, 1.2), (-52.5, 1.5), (60.0, 2.0), (170.0, 2.0)):
             x, y = 12.0 * math.cos(math.radians(degrees)), 12.0 * math.sin(math.radians(degrees))
             values = {}
             for on in (False, True):
@@ -560,6 +602,14 @@ class FittedTests(unittest.TestCase):
         for bad in ({'other_cars': 'fitted'}, {'lateral_error': True}, {'angle_factor': True}):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 config([self.entry(**bad)])
+        # A file from before the heading classes: one set of values for all other cars.
+        old = self.around_entry(other_cars='fitted')
+        profiles = json.loads(Path(old['parameters']).read_text(encoding='utf-8'))
+        profiles['test']['other_cars'] = {'cells': profiles['test']['other_cars']['classes']['same_way']['cells'],
+                                          'miss_runs_frames': [4]}
+        Path(old['parameters']).write_text(json.dumps(profiles), encoding='utf-8')
+        with self.assertRaises(ValueError):
+            config([old])
         with self.assertRaises(ValueError):
             config([self.around_entry(other_cars='fitted', offset='fixed')])
 

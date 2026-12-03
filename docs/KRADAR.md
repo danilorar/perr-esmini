@@ -208,52 +208,78 @@ The position error of a car has two parts, along the axes of the ego car:
 
 The settings:
 
-- `other_cars` `fitted`: the Sedans that are not the lead get their own bias, spread, tau and misses.
+- `other_cars` `fitted`: a car that is not the lead gets the bias, spread, tau and misses of its class. The class is
+  the car's heading against the ego's: **same way** (less than 45° between the two headings), **oncoming** (more than
+  135°) or **across** (the rest).
 - `lateral_error` `true`: adds the lateral error.
-- `angle_factor` `true`: both spreads are multiplied by one fitted factor when a car is more than 45° off straight ahead.
+- `angle_factor` `true`: both spreads are multiplied by a factor `k` that is 1 up to 45° off straight ahead, rises in a
+  straight line to the fitted value at 60° and stays there.
 
-`z₁` and `z₂` are OU processes plus white noise, as before, and independent of each other; `k` is 1 up to 45°:
+`z₁` and `z₂` are OU processes plus white noise, as before, and independent of each other:
 
 ```
-longitudinal error = b(d)   + k(angle) · σ(d)   · z₁(t)
-lateral error      = b_l(d) + k(angle) · σ_l(d) · z₂(t)
+longitudinal error = b(class, d)   + k(angle) · σ(class, d)   · z₁(t)
+lateral error      = b_l(class, d) + k(angle) · σ_l(class, d) · z₂(t)
 ```
 
 **Which rows.** K-Radar test frames, the same three drives left out. Other cars: Sedans more than 5 m ahead, less than
-14 m to the side and at most 45° off straight ahead, 18,919 frames of 522 cars. Closer to the edges of the detector area
-most cars are missed (80–87% when the centre is less than 3 m ahead), and that is the area, not the detector. The rule
-that leaves out reference faults (a car that every detector reads off the same way) leaves out six more cars here, for
-example kradar_050 T0006: +1.96, +1.95 and +1.93 m.
+14 m to the side and at most 45° off straight ahead. Closer to the edges of the detector area most cars are missed
+(80–87% when the centre is less than 3 m ahead), and that is the area, not the detector. The rule that leaves out
+reference faults (a car that every detector reads off the same way) leaves out six more cars here, for example
+kradar_050 T0006: +1.96, +1.95 and +1.93 m. Only cars in clear view count: less than 20% of the car's width, seen from
+the ego, is behind one nearer labelled object. That leaves 13,457 frames.
+
+**Why classes.** Pooled, the other cars look worse than the lead (longitudinal spread 0.31–0.34 m against 0.24–0.27 m,
+17–21% of frames missed against 5–8%). That is the mix of traffic, not the place beside the lead: a car going the same
+way has the lead's values, and the rest comes from oncoming and crossing cars and from cars behind other cars.
 
 | | ASF | PV-RCNN++ | L4DR |
 |---|---|---|---|
-| Longitudinal error, spread: lead / other cars | 0.27 / 0.32 m | 0.25 / 0.34 m | 0.24 / 0.31 m |
-| Lateral error, spread: lead / other cars | 0.21 / 0.22 m | 0.19 / 0.22 m | 0.20 / 0.21 m |
-| **Total error, spread: lead / other cars** | **0.35 / 0.39 m** | **0.31 / 0.41 m** | **0.31 / 0.37 m** |
-| Longitudinal error, tau: lead / other cars | 4.2 / 4.0 s | 5.5 / 3.7 s | 4.1 / 4.0 s |
-| Lateral error, tau: lead / other cars | 2.7 / 1.7 s | 2.5 / 1.8 s | 2.3 / 2.3 s |
-| Frames missed: lead / other cars | 5.7 / 21.3% | 8.2 / 18.9% | 4.9 / 16.5% |
-| Factor at 45–60° (95%) | 1.74 (1.42–2.15) | 1.78 (1.27–2.39) | 1.18 (0.86–1.56) |
-| Longitudinal alone / lateral alone | 1.74 / 1.74 | 1.73 / 1.95 | 1.17 / 1.19 |
+| Frames, cars: lead / same way / oncoming / across | 5,603, 106 / 8,040, 171 / 4,512, 262 / 905, 42 | same | same |
+| Longitudinal error, spread: lead / same way / oncoming / across | 0.27 / 0.27 / 0.36 / 0.31 m | 0.25 / 0.26 / 0.37 / 0.35 m | 0.24 / 0.26 / 0.36 / 0.31 m |
+| Lateral error, spread: lead / same way / oncoming / across | 0.21 / 0.17 / 0.19 / 0.57 m | 0.19 / 0.15 / 0.18 / 0.55 m | 0.20 / 0.16 / 0.19 / 0.47 m |
+| **Total error, spread: lead / same way / oncoming / across** | **0.35 / 0.32 / 0.41 / 0.65 m** | **0.31 / 0.30 / 0.41 / 0.65 m** | **0.31 / 0.31 / 0.41 / 0.56 m** |
+| Longitudinal error, tau: lead / same way / oncoming / across | 4.2 / 4.8 / 2.2 / 1.3 s | 5.5 / 4.4 / 3.3 / 0.6 s | 4.1 / 5.2 / 2.7 / 18.6 s |
+| Lateral error, tau: lead / same way / oncoming / across | 2.7 / 1.7 / 1.8 / 0.7 s | 2.5 / 1.6 / 2.4 / 0.8 s | 2.3 / 1.7 / 2.6 / 4.0 s |
+| Frames missed: lead / same way / oncoming / across | 5.7 / 9.0 / 20.1 / 46.7% | 8.2 / 10.6 / 19.7 / 38.0% | 4.9 / 7.1 / 15.3 / 39.8% |
+| Factor at 45–60° (95%) | 1.59 (1.17–2.07) | 1.82 (1.23–2.54) | 1.24 (0.85–1.77) |
+| Longitudinal alone / lateral alone | 1.66 / 1.54 | 1.85 / 1.59 | 1.20 / 1.33 |
 
-The two errors hardly go together (correlation 0.02–0.04 for the other cars, 0.09–0.13 for the lead), so they are drawn
-independently. The factor compares the total error of cars at 45–60° with cars within 45° at the same distance (7–16 m),
-from about 300 frames of 140–155 cars. L4DR's interval includes 1. Fitted on half of the drives, the 90% range holds
-94–98% of the other half's errors, so it is a little wide.
+The two errors hardly go together (correlation 0.02–0.04 over the other cars, 0.09–0.13 for the lead), so they are drawn
+independently; so are the errors of two cars in the same frame (0.01–0.15). The factor compares cars at 45–60° with cars
+within 45° at the same distance (7–16 m), inside each class, so that more oncoming cars beside the ego do not count as an
+effect of the angle. It rests on about 300 frames of 130–144 cars, two frames per car, and L4DR's interval includes 1.
+
+**How much to trust each class.**
+
+- Same way and oncoming: fitted on half of the drives, the 90% range holds 85–96% of the other half's errors.
+- Across: 42 cars. The two halves disagree (lateral spread 0.3–0.5 m in one, 0.7–0.9 m in the other), and its range
+  bands hold 5–37 cars. `fitted` therefore uses a class's row over all frames wherever a range band or weather group of
+  that class rests on fewer than 50 cars; for the crossing cars that is every band.
+- Large errors are rarer in the model than in the log. The longitudinal error of a car going the same way is beyond
+  0.75 m in 1.5–2.1% of frames; one normal spread gives 0.4–0.6%. A whole-run offset per car, as `offset` `target` does
+  for the lead, would give 0.7–1.5%, and nothing for the oncoming and crossing cars, most of which are seen for less
+  than 2 s. It is not built for the other cars.
+- Inside a class the errors still grow with the car's speed against the ego: going the same way, the longitudinal spread
+  is 0.18–0.23 m below 1.5 m/s and 0.28–0.29 m above; oncoming cars that stand still against the ego (12 cars, at a
+  stop) have 0.12–0.15 m and 2–4% missed frames. The model does not use that speed, so each class describes the traffic
+  K-Radar met.
 
 **Use.** `configs/fitted_around.json` switches all three on. With any of them on, the reported centre of every target is
 its true centre plus the two errors. The lead is the nearest target ahead with its centre less than 2 m to the side,
-decided from the true positions at every step. The plugin hands the position over as a range and an angle
+whatever its heading, decided from the true positions at every step, as in the fit; the class of every other target
+comes from its true heading at every step. The plugin hands the position over as a range and an angle
 (`bearing_error`), and the chain places the target after the last plugin, so a size plugin that changes the range after
 `fitted` still works (`docs/UNIT.md`). A missed frame keeps the last angle. No closed-loop run has used these settings
 yet. Every scenario in the pipeline holds one car besides the ego, so errors of several cars at once need new scenarios.
 
 **Limits of this part.**
 
-- The detectors give no box beside (beyond about 60°) or behind the car. There the plugin uses the values of the other
-  cars ahead and the 45–60° factor. That is an assumption, not a measurement.
-- The misses of other cars include cars hidden behind other cars, so for a car in plain view they are an upper bound. The
-  `detection_spatial_v1` plugin (Zhuo) describes the same thing; use one of the two, with `misses` `false` for the other.
+- The detectors give no box beside (beyond about 60°) or behind the car. There the plugin uses the values of the cars
+  ahead and the 45–60° factor. That is an assumption, not a measurement.
+- The values are for cars in clear view, and only labelled objects count as cover. The plugin does not hide a car behind
+  another; behind a labelled object the log has 21–30% missed frames for cars going the same way. The
+  `detection_spatial_v1` plugin (Zhuo) describes misses by place; use one of the two, with `misses` `false` for the other.
 - The angle is measured from the centre of the ego's box in the simulation, from the origin of K-Radar's frame in the log.
 
 ## Limits

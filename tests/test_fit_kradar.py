@@ -54,7 +54,14 @@ class SharedKradarFilesTest(unittest.TestCase):
             self.assertEqual((fit['other'], fit['lateral'], fit['factor']), (None, None, None))
             fit = fitted.load({**fitted.SETTINGS, 'profile': profile, 'condition': 'range', 'other_cars': 'fitted',
                                'lateral_error': True, 'angle_factor': True})
-            self.assertEqual([len(table['rows']) for table in (fit['other'], *fit['lateral'].values())], [3, 3, 3])
+            self.assertEqual(set(fit['other']), set(fitted.KINDS))
+            self.assertEqual(set(fit['lateral']), {'lead', *fitted.KINDS})
+            for table in (*fit['other'].values(), *fit['lateral'].values()):
+                self.assertEqual(len(table['rows']), 3)
+            # Too few crossing cars for a row per range band: the row over all frames stands in.
+            self.assertEqual({row['cell'] for _, _, row in fit['other']['across']['rows']}, {'all'})
+            self.assertEqual(len({row['cell'] for _, _, row in fit['other']['same_way']['rows']}), 3)
+            self.assertEqual(fit['heading_cos'], fit_kradar.HEADING_COS)
 
 
 @unittest.skipIf(pd is None, 'pandas is not installed')
@@ -167,22 +174,45 @@ class FitKradarTest(unittest.TestCase):
         self.assertEqual(fit_kradar.other_rows(pairs).index.tolist(), [1])
         self.assertEqual(fit_kradar.other_rows(pairs, 60.0).index.tolist(), [1, 5])      # 53 degrees
 
-    def test_angle_factor_finds_the_wider_spread_beside_the_car(self):
+    def test_angle_factor_finds_the_wider_spread_beside_the_car_inside_each_class(self):
+        """Oncoming cars have three times the spread and are most of the cars beside the ego: pooled over the classes
+        that alone would look like an effect of the angle."""
         rng = np.random.default_rng(5)
         rows = []
-        for k in range(20000):
+        for k in range(40000):
             degrees = rng.uniform(-60, 60)
             beside = abs(degrees) > 45
-            rows.append((f'R{k % 40}', f'T{k % 400}', True, 10.0, degrees, (1.5 if beside else 1.0) * 0.3 * rng.normal(),
-                         (2.0 if beside else 1.0) * 0.2 * rng.normal()))
-        others = pd.DataFrame(rows, columns=['recording_id', 'track_id', 'hit', 'range_m', 'bearing_deg', 'longitudinal_m',
-                                             'lateral_m'])
+            oncoming = rng.random() < (0.8 if beside else 0.2)
+            wide = 3.0 if oncoming else 1.0
+            rows.append((f'R{k % 40}', f'T{k % 400}', True, 10.0, degrees, 'oncoming' if oncoming else 'same_way',
+                         wide * (1.5 if beside else 1.0) * 0.3 * rng.normal(),
+                         wide * (2.0 if beside else 1.0) * 0.2 * rng.normal()))
+        others = pd.DataFrame(rows, columns=['recording_id', 'track_id', 'hit', 'range_m', 'bearing_deg', 'heading',
+                                             'longitudinal_m', 'lateral_m'])
         found = fit_kradar.angle_factor(others, draws=200)
+        self.assertEqual((found['from_deg'], found['to_deg']), (45.0, 60.0))
+        self.assertEqual(set(found['rows_by_class']), set(fit_kradar.KINDS))
         total = np.hypot(0.45, 0.4) / np.hypot(0.3, 0.2)
         for one, factor in ((found, total), (found['longitudinal_alone'], 1.5), (found['lateral_alone'], 2.0)):
             self.assertAlmostEqual(one['factor'], factor, delta=0.08)
             self.assertLess(one['low'], factor)
             self.assertGreater(one['high'], factor)
+
+    def test_heading_kind_splits_at_45_degrees_between_the_headings(self):
+        yaw = np.radians([0.0, 44.0, -44.0, 46.0, 90.0, -90.0, 134.0, 136.0, 180.0, -180.0])
+        self.assertEqual(fit_kradar.heading_kind(yaw).tolist(), ['same_way'] * 3 + ['across'] * 4 + ['oncoming'] * 3)
+
+    def test_covered_is_the_share_of_the_width_behind_a_nearer_object(self):
+        # Seen from the ego: a car at 20 m, one straight behind it at 40 m, one at 40 m half behind it, one beside,
+        # and the first car again in another frame, alone.
+        rows = [('R', 0, 20.0, 0.0), ('R', 0, 40.0, 0.0), ('R', 0, 40.0, 2.0), ('R', 0, 40.0, 10.0), ('R', 1, 40.0, 0.0)]
+        reference = pd.DataFrame(rows, columns=['recording_id', 'frame_idx', 'x_est', 'y_est'])
+        reference = reference.assign(yaw_est=0.0, length_est=4.0, width_est=2.0)
+        found = fit_kradar.covered(reference)
+        self.assertEqual(found[0], 0.0)
+        self.assertAlmostEqual(found[1], 1.0)
+        self.assertAlmostEqual(found[2], 0.5, delta=0.02)
+        self.assertEqual((found[3], found[4]), (0.0, 0.0))
 
     def test_lead_size_finds_the_log_ratio_spread_and_the_part_that_stays_with_a_car(self):
         rng = np.random.default_rng(3)

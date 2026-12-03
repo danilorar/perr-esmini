@@ -36,16 +36,21 @@ error above, which for the lead straight ahead is the same thing) and lateral (l
 true centre plus the two; the total error is the root of both squared.
 
 other_cars "fitted": a target that is not the lead of this step (the nearest target ahead with its centre less than
-LANE_M to the side, as in the fit) uses the values fitted on the other cars (b, spread, tau, p_miss and miss runs).
-"as_lead": every target uses the lead's values. Both OU processes use the same random numbers, so a target that
-becomes the lead keeps about the same error. The log's misses of other cars include cars hidden behind others, so they
-are an upper bound for a car in plain view. Not with offset "target" or "fixed".
+LANE_M to the side, whatever its heading, as in the fit) uses the values of its class (b, spread, tau, p_miss and miss
+runs). The class comes from the target's true heading against the ego's, every step: same_way, oncoming or across, with
+the limit of the fit (cos of the angle between the headings, heading_cos_above in the file). A row of a class that rests
+on fewer than MIN_TRACKS cars (a range band or a weather group) is replaced by the class's row over all its frames.
+"as_lead": every target uses the lead's values. All classes use the same random numbers, so a target that changes class
+or becomes the lead keeps about the same error. The values are for cars in clear view; this plugin does not hide a car
+behind another. Not with offset "target" or "fixed".
 
-lateral_error: the lateral error, fitted and drawn like the longitudinal one (b + OU + white, own random stream).
+lateral_error: the lateral error, fitted and drawn like the longitudinal one (b + OU + white, own random stream), with
+the lead's values or, with other_cars "fitted", those of the class.
 
-angle_factor: more than SIDE_DEG off straight ahead both spreads are multiplied by one fitted factor, from cars at 45 to
-60 degrees. Beyond 60 degrees, beside and behind the ego, the log has no usable boxes: there the factor, and all other
-values, are an assumption.
+angle_factor: both spreads are multiplied by a factor that rises in a straight line from 1 at from_deg (45) to the fitted
+value at to_deg (60) off straight ahead and stays there. The fit has it from cars at 45 to 60 degrees only. Beyond 60
+degrees, beside and behind the ego, the log has no usable boxes: there the factor, and all other values, are an
+assumption.
 
 The position goes out as range and bearing_error (errors/__init__.py), so plugins after this one may still change the
 range. While a frame is missed, the last seen bearing_error is kept.
@@ -71,7 +76,8 @@ SETTINGS = {'parameters': 'pipeline/kradar/parameters.json', 'profile': '', 'con
             'lateral_error': False, 'angle_factor': False, 'lost_target': 'vanish', 'lost_target_motion': 'live',
             'lost_target_distance': 'frozen_difference'}
 LOST = ('lost_target', 'lost_target_motion', 'lost_target_distance')
-LANE_M, SIDE_DEG = 2.0, 45.0
+LANE_M, MIN_TRACKS = 2.0, 50
+KINDS = ('same_way', 'oncoming', 'across')
 CHOICES = {'condition': ('all', 'range', 'normal', 'rain', 'fog', 'snow'), 'offset': ('none', 'target', 'fixed'),
            'other_cars': ('as_lead', 'fitted'),
            **{key: detection.CHOICES[key] for key in LOST}}
@@ -106,18 +112,26 @@ def around(settings, profile, path):
     for key, on in wanted.items():
         if on and not profile.get(key):
             raise ValueError(f'{path}: profile {settings["profile"]} has no {key}; rerun fit-kradar')
+    classes = (profile.get('other_cars') or {}).get('classes')
+    if wanted['other_cars'] and (not classes or any(kind not in classes for kind in KINDS)):
+        raise ValueError(f'{path}: profile {settings["profile"]} has no other_cars by heading class; rerun fit-kradar')
     if wanted['other_cars'] and settings['offset'] != 'none':
         raise ValueError('other_cars "fitted" needs offset "none"; the offsets are those of lead cars')
 
-    def table(cells, runs=None):
+    def table(cells, runs=None, min_tracks=0):
         cells = {cell['cell']: cell for cell in cells}
         shape, rows = cells['all'], []
         share = (shape['sigma_ou_m'] / shape['sd_m']) ** 2
+        keys = ('b_m', 'sd_m', 'p_miss') if runs else ('b_m', 'sd_m')
         for low, high, cell in choose(cells, settings['condition']):
-            keys = ('b_m', 'sd_m', 'p_miss') if runs else ('b_m', 'sd_m')
-            if cell is None or any(not math.isfinite(cell[key]) for key in keys):
+            complete = cell is not None and all(math.isfinite(cell[key]) for key in keys)
+            if min_tracks and not (complete and cell.get('tracks', min_tracks) >= min_tracks):
+                cell = shape
+            elif not complete:
                 raise ValueError(f'{path}: profile {settings["profile"]} has no complete row for condition '
-                                 f'{settings["condition"]} of the other cars or the lateral error')
+                                 f'{settings["condition"]} of the lateral error')
+            if any(not math.isfinite(cell[key]) for key in keys):
+                raise ValueError(f'{path}: profile {settings["profile"]} has an incomplete row over all frames')
             sd = cell['sd_m'] * settings['spread_scale']
             row = {'cell': cell['cell'], 'b_m': cell['b_m'], 'sigma_ou_m': sd * math.sqrt(share),
                    'sigma_white_m': sd * math.sqrt(1.0 - share)}
@@ -129,14 +143,17 @@ def around(settings, profile, path):
             rows.append((low, high, row))
         return {'rows': rows, 'tau_s': shape['tau_s'], 'share_ou': share, **({'runs': runs} if runs else {})}
 
-    out = {'other': None, 'lateral': None, 'factor': None}
+    out = {'other': None, 'lateral': None, 'factor': None, 'heading_cos': None}
     if wanted['other_cars']:
-        out['other'] = table(profile['other_cars']['cells'], profile['other_cars']['miss_runs_frames'])
+        out['other'] = {kind: table(classes[kind]['cells'], classes[kind]['miss_runs_frames'], MIN_TRACKS) for kind in KINDS}
+        out['heading_cos'] = profile['other_cars']['heading_cos_above']
     if wanted['lateral']:
         lead = table(profile['lateral']['lead'])
-        out['lateral'] = {'lead': lead, 'other': table(profile['lateral']['other']) if wanted['other_cars'] else lead}
+        out['lateral'] = {'lead': lead, **{kind: table(profile['lateral'][kind], None, MIN_TRACKS) if wanted['other_cars']
+                                           else lead for kind in KINDS}}
     if wanted['angle_factor']:
-        out['factor'] = profile['angle_factor']['factor']
+        factor = profile['angle_factor']
+        out['factor'] = {key: factor[key] for key in ('factor', 'from_deg', 'to_deg')}
     return out
 
 
@@ -214,6 +231,19 @@ def lead_and_bearings(ego, targets):
     return lead, bearings
 
 
+def heading_kind(ego, true, limit):
+    """Class of a target by its true heading against the ego's: same_way, oncoming or across (limit: cos of the angle
+    between the two headings above which a car goes the same way, below minus which it comes the other way)."""
+    c = math.cos(true['heading'] - ego['heading'])
+    return 'same_way' if c > limit else 'oncoming' if c < -limit else 'across'
+
+
+def spread_factor(bearing_deg, factor):
+    """1 up to from_deg off straight ahead, the fitted factor from to_deg on, a straight line between."""
+    share = (abs(bearing_deg) - factor['from_deg']) / (factor['to_deg'] - factor['from_deg'])
+    return 1.0 + min(1.0, max(0.0, share)) * (factor['factor'] - 1.0)
+
+
 def displaced(ego, true, longitudinal, lateral):
     """Change of the centre distance (m) and of the bearing (radians, left positive) when the target's true centre is
     moved by these errors along the ego's axes."""
@@ -245,11 +275,11 @@ class Error:
         self.fit = load(settings)
         self.per_frame = round(self.fit['period_s'] / run.dt_s)
         frames = run.steps // self.per_frame + 1
-        period, other, lateral = self.fit['period_s'], self.fit['other'], self.fit['lateral']
+        other, lateral = self.fit['other'], self.fit['lateral']
         self.around = bool(other or lateral or self.fit['factor'])
-        # One entry per kind of car; "other" is the lead's unless other_cars is "fitted".
+        # One entry per kind of car; the heading classes are the lead's unless other_cars is "fitted".
         self.kinds = {'lead': {'rows': self.fit['rows'], 'runs': self.fit['runs'], 'tau_s': self.fit['tau_s']}}
-        self.kinds['other'] = other or self.kinds['lead']
+        self.kinds.update({name: other[name] if other else self.kinds['lead'] for name in KINDS})
         for kind in self.kinds.values():
             kind['residual'] = left_over(kind['runs'])
         self.z, self.w, self.miss, self.offset, self.lateral, self.held = {}, {}, {}, {}, {}, {}
@@ -259,17 +289,25 @@ class Error:
                 self.offset[target['name']] = draw.choice(self.fit['offsets'])
             stream = random.Random(f'{run.seed}:{run.label}:{target["id"]}:range')
             draws = [stream.gauss(0.0, 1.0) for _ in range(frames)]
-            self.z[target['name']] = {name: ou(kind['tau_s'], period, draws) for name, kind in self.kinds.items()}
+            self.z[target['name']] = self.series({name: kind['tau_s'] for name, kind in self.kinds.items()}, draws)
             self.w[target['name']] = [stream.gauss(0.0, 1.0) for _ in range(frames)]
             self.held[target['name']] = 0.0
             if lateral:
                 stream = random.Random(f'{run.seed}:{run.label}:{target["id"]}:lateral')
                 draws = [stream.gauss(0.0, 1.0) for _ in range(frames)]
-                self.lateral[target['name']] = {'z': {name: ou(lateral[name]['tau_s'], period, draws) for name in lateral},
+                self.lateral[target['name']] = {'z': self.series({name: lateral[name]['tau_s'] for name in lateral}, draws),
                                                 'w': [stream.gauss(0.0, 1.0) for _ in range(frames)]}
             self.miss[target['name']] = {'random': random.Random(f'{run.seed}:{run.label}:{target["id"]}:miss'),
                                          'frame': -1, 'left': 0}
         self.detection = detection.Error(detection_settings(settings), run) if settings['misses'] else None
+
+    def series(self, taus, draws):
+        """{kind: unit OU samples}: one series per correlation time, all from the same draws."""
+        made = {}
+        for tau in taus.values():
+            if tau not in made:
+                made[tau] = ou(tau, self.fit['period_s'], draws)
+        return {name: made[tau] for name, tau in taus.items()}
 
     def row(self, true_range, rows=None):
         rows = rows or self.fit['rows']
@@ -306,13 +344,15 @@ class Error:
         lead, bearings = lead_and_bearings(ego, targets) if self.around else (None, {})
         for target in targets:
             name = target['name']
-            car = 'lead' if name == lead or not self.around else 'other'
+            car = 'lead'
+            if self.fit['other'] and name != lead:
+                car = heading_kind(ego, target['true'], self.fit['heading_cos'])
             kind = self.kinds[car]
             row = self.row(target['true_range'], kind['rows'])
             factor, longitudinal = 1.0, 0.0
             if self.around:
-                if self.fit['factor'] and abs(bearings[name]) > SIDE_DEG:
-                    factor = self.fit['factor']
+                if self.fit['factor']:
+                    factor = spread_factor(bearings[name], self.fit['factor'])
                 target['log'].update(car=car, bearing_deg=bearings[name], factor=factor)
             if self.settings['range_error']:
                 z, w = self.z[name][car][frame], self.w[name][frame]
@@ -346,13 +386,15 @@ class Error:
                 'target_offsets_m': {name: offset for name, offset in self.offset.items()},
                 'mean_miss_run_frames': self.fit['mean_run'], 'frame_period_s': self.fit['period_s'],
                 'rows': self.plain(self.fit['rows']),
-                **({'other_cars_rows': self.plain(self.fit['other']['rows']), 'other_cars_tau_s': self.fit['other']['tau_s'],
-                    'other_cars_mean_miss_run_frames': sum(self.fit['other']['runs']) / len(self.fit['other']['runs'])}
-                   if self.fit['other'] else {}),
+                **({'other_cars_rows': {kind: self.plain(table['rows']) for kind, table in self.fit['other'].items()},
+                    'other_cars_tau_s': {kind: table['tau_s'] for kind, table in self.fit['other'].items()},
+                    'other_cars_mean_miss_run_frames': {kind: sum(table['runs']) / len(table['runs'])
+                                                        for kind, table in self.fit['other'].items()},
+                    'other_cars_heading_cos_above': self.fit['heading_cos']} if self.fit['other'] else {}),
                 **({'lateral_rows': {car: self.plain(table['rows']) for car, table in self.fit['lateral'].items()},
                     'lateral_tau_s': {car: table['tau_s'] for car, table in self.fit['lateral'].items()}}
                    if self.fit['lateral'] else {}),
-                **({'spread_factor_beyond_45_deg': self.fit['factor']} if self.fit['factor'] else {}),
+                **({'spread_factor': self.fit['factor']} if self.fit['factor'] else {}),
                 **self.settings}
 
     @staticmethod

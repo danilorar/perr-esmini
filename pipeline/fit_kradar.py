@@ -37,12 +37,19 @@ Cars other than the lead and the lateral error (since 2026-12-03, also without c
 along the axes of the ego car: longitudinal (forward positive) and lateral (left positive), detected centre minus true
 centre; the total position error is sqrt(longitudinal^2 + lateral^2). The lead is straight ahead, so its range error
 above is its longitudinal error (the two spreads differ by about 1 mm) and is not fitted again.
-- other_cars: the longitudinal error, fitted like the lead's range error, and the miss runs for the Sedans that are not
-  the lead, centres more than OTHER_X_M ahead, less than OTHER_Y_M to the side and within OTHER_DEG of straight ahead.
-  Nearer to the edges of the detector area most cars are missed or cut off. The misses include cars hidden behind others.
-- lateral: the lateral error, fitted in the same way for the lead and for the other cars.
-- angle_factor: spread of the total error at OTHER_DEG to SIDE_DEG over the one within OTHER_DEG, at equal distance; one
-  factor for both errors. The factors of each error alone are listed as a check.
+- other_cars: the Sedans that are not the lead, centres more than OTHER_X_M ahead, less than OTHER_Y_M to the side and
+  within OTHER_DEG of straight ahead (nearer to the edges of the detector area most cars are missed or cut off), in
+  three classes by the heading of the car against the ego's (yaw_est of the reference): same_way (cos above
+  HEADING_COS), oncoming (cos below -HEADING_COS) and across (the rest). Pooled, the other cars look worse than the
+  lead only because of the oncoming and crossing cars among them. Per class: the longitudinal error, fitted like the
+  lead's range error, and the miss runs. Only rows in clear view count: less than CLEAR_BELOW of the car's angular
+  width, seen from the ego, is covered by one nearer labelled object (function covered). The rows left out are listed
+  in the summary as a check.
+- lateral: the lateral error, fitted in the same way for the lead and for each class.
+- angle_factor: spread of the total error at OTHER_DEG to SIDE_DEG over the one within OTHER_DEG, at equal distance,
+  taken inside each class and averaged with the rows beside the car as weights, so that a different mix of traffic
+  beside the car does not count as an effect of the angle. One factor for both errors; the factors of each error alone
+  are listed as a check.
 The detectors give no box behind the car, so nothing here describes the sides beyond SIDE_DEG or the rear.
 
 parameters.json also lists the lengths of the lead's miss runs, which the fitted error plugin draws from. A run cut off
@@ -91,6 +98,9 @@ TIMING_LAG = 2
 SUSPECT_Z = 3.5
 OTHER_X_M, OTHER_Y_M, OTHER_DEG, SIDE_DEG = 5.0, 14.0, 45.0, 60.0
 SIDE_RANGE_M = (7.0, 16.0)
+HEADING_COS, CLEAR_BELOW = 0.7, 0.2
+KINDS = ('same_way', 'oncoming', 'across')
+SLOW_M_S = 1.5
 LATERAL_COLUMNS = ['cell', 'rows', 'tracks', 'recordings', 'b_m', 'sd_m', 'robust_sd_m', 'sigma_ou_m', 'sigma_white_m', 'tau_s']
 
 
@@ -454,7 +464,10 @@ def load(data, meta, detector):
     det, duplicates = drop_duplicates(det.merge(test, on=['recording_id', 'frame_idx']))
     vehicles = reference[reference.class_name.isin(CLASSES) & reference.x_est.between(*AREA_X_M)
                          & (reference.y_est.abs() < AREA_Y_M)]
+    hidden = covered(reference)
     pairs, unpaired = pair(vehicles, det)
+    pairs['covered'] = hidden[vehicles.index.values]
+    pairs['heading'] = heading_kind(pairs.yaw_est.values)
     pairs['group'] = pairs.recording_id.map(read_weather(meta))
     pairs['range_m'] = np.hypot(pairs.x_est, pairs.y_est)
     pairs['band'] = band_of(pairs.range_m)
@@ -464,6 +477,33 @@ def load(data, meta, detector):
     pairs['lateral_m'] = pairs.det_y - pairs.y_est
     return {'pairs': pairs, 'unpaired': unpaired, 'reference': reference, 'test_frames': len(test), 'boxes': det,
             'duplicates': duplicates}
+
+
+def covered(reference):
+    """Per reference row: the largest share of the object's angular width, seen from the ego, that one labelled object
+    of the same frame covers which is more than 1 m nearer. Objects without a label (walls, parked trucks outside the
+    labels) are not known, so 0 means: not covered by a labelled object."""
+    distance = np.hypot(reference.x_est.values, reference.y_est.values)
+    bearing = np.arctan2(reference.y_est.values, reference.x_est.values)
+    turned = reference.yaw_est.values - bearing
+    half = np.arctan2(0.5 * (np.abs(reference.length_est.values * np.sin(turned))
+                             + np.abs(reference.width_est.values * np.cos(turned))), distance)
+    out = np.zeros(len(reference))
+    for rows in reference.reset_index(drop=True).groupby(['recording_id', 'frame_idx']).indices.values():
+        if len(rows) < 2:
+            continue
+        low, high, d = bearing[rows] - half[rows], bearing[rows] + half[rows], distance[rows]
+        shared = np.clip(np.minimum(high[:, None], high[None, :]) - np.maximum(low[:, None], low[None, :]), 0.0, None)
+        shared = shared / np.maximum(high - low, 1e-12)[:, None]
+        shared[~(d[None, :] < d[:, None] - 1.0)] = 0.0
+        out[rows] = shared.max(axis=1)
+    return out
+
+
+def heading_kind(yaw):
+    """Class of a car by its heading against the ego's: same_way, oncoming or across."""
+    c = np.cos(yaw)
+    return np.where(c > HEADING_COS, 'same_way', np.where(c < -HEADING_COS, 'oncoming', 'across'))
 
 
 def lead_rows(pairs):
@@ -483,26 +523,35 @@ def use(rows, column):
 
 def angle_factor(others, draws=1000):
     """Spread of the total, longitudinal and lateral error at OTHER_DEG to SIDE_DEG over the spread within OTHER_DEG, at
-    SIDE_RANGE_M, with a 95% interval (bootstrap over recordings). others: other_rows up to SIDE_DEG."""
+    SIDE_RANGE_M, with a 95% interval (bootstrap over recordings). The ratio of the variances is taken inside each
+    heading class and averaged with the rows beside the car as weights. others: other_rows up to SIDE_DEG."""
     hits = others[others.hit & others.range_m.between(*SIDE_RANGE_M)]
-    arrays = [(g.bearing_deg.abs().values > OTHER_DEG, g.longitudinal_m.values, g.lateral_m.values)
+    arrays = [(g.bearing_deg.abs().values > OTHER_DEG, g.heading.values, g.longitudinal_m.values, g.lateral_m.values)
               for _, g in hits.groupby('recording_id')]
 
     def ratios(chosen):
-        beside = np.concatenate([arrays[i][0] for i in chosen])
-        if beside.sum() < 2 or (~beside).sum() < 2:
-            return [math.nan] * 3
-        errors = [np.concatenate([arrays[i][k] for i in chosen]) for k in (1, 2)]
-        there, ahead = [[float(e[rows].std()) for e in errors] for rows in (beside, ~beside)]
-        return [math.hypot(*there) / math.hypot(*ahead), there[0] / ahead[0], there[1] / ahead[1]]
+        beside, kind, longitudinal, lateral = (np.concatenate([arrays[i][k] for i in chosen]) for k in range(4))
+        total, weight = np.zeros(3), 0
+        for name in KINDS:
+            there, ahead = beside & (kind == name), ~beside & (kind == name)
+            if there.sum() < 2 or ahead.sum() < 2:
+                continue
+            (a, b), (c, d) = [(e[there].var(), e[ahead].var()) for e in (longitudinal, lateral)]
+            if b <= 0 or d <= 0:
+                continue
+            total += there.sum() * np.array([(a + c) / (b + d), a / b, c / d])
+            weight += there.sum()
+        return list(np.sqrt(total / weight)) if weight else [math.nan] * 3
 
     rng = np.random.default_rng(1)
     sampled = np.array([ratios(rng.integers(0, len(arrays), len(arrays))) for _ in range(draws)])
     low, high = np.nanquantile(sampled, [0.025, 0.975], axis=0)
-    total, longitudinal, lateral = [{'factor': v, 'low': float(a), 'high': float(b)}
+    total, longitudinal, lateral = [{'factor': float(v), 'low': float(a), 'high': float(b)}
                                     for v, a, b in zip(ratios(range(len(arrays))), low, high)]
     beyond = hits[hits.bearing_deg.abs() > OTHER_DEG]
-    return {'rows': len(beyond), 'tracks': int(beyond.track_id.nunique()), 'range_m': list(SIDE_RANGE_M), **total,
+    return {'rows': len(beyond), 'tracks': int(beyond.track_id.nunique()), 'range_m': list(SIDE_RANGE_M),
+            'from_deg': OTHER_DEG, 'to_deg': SIDE_DEG,
+            'rows_by_class': {name: int((beyond.heading == name).sum()) for name in KINDS}, **total,
             'longitudinal_alone': longitudinal, 'lateral_alone': lateral}
 
 
@@ -600,45 +649,75 @@ def error_split(leads):
 
 
 def fit_around(lead, others):
-    """Other cars and the lateral error: the new parts of parameters.json, and the half checks for the summary.
+    """Other cars by heading class and the lateral error: the new parts of parameters.json, and checks for the summary.
     others: other_rows up to SIDE_DEG, reference faults left out."""
-    ahead = others[others.bearing_deg.abs() <= OTHER_DEG]
-    longitudinal = use(ahead, 'longitudinal_m')
-    lateral = {'lead': use(lead, 'lateral_m'), 'other': use(ahead, 'lateral_m')}
-    checks = {'other cars, longitudinal error': check(longitudinal)[0], 'lead, lateral error': check(lateral['lead'])[0],
-              'other cars, lateral error': check(lateral['other'])[0]}
-    return {'other_cars': {'cells': tables(longitudinal).to_dict('records'),
-                           'miss_runs_frames': sorted(int(n) for n in miss_stretches(ahead)),
+    clear = others[others.covered < CLEAR_BELOW]
+    ahead = clear[clear.bearing_deg.abs() <= OTHER_DEG]
+    hidden = others[(others.covered >= CLEAR_BELOW) & (others.bearing_deg.abs() <= OTHER_DEG)]
+    classes = {}
+    lateral = {'lead': tables(use(lead, 'lateral_m'))[LATERAL_COLUMNS].to_dict('records')}
+    checks = {'halves': {'lead, lateral': check(use(lead, 'lateral_m'))[0]}, 'covered': [], 'speed': []}
+    for kind in KINDS:
+        rows = ahead[ahead.heading == kind]
+        classes[kind] = {'cells': tables(use(rows, 'longitudinal_m')).to_dict('records'),
+                         'miss_runs_frames': sorted(int(n) for n in miss_stretches(rows))}
+        lateral[kind] = tables(use(rows, 'lateral_m'))[LATERAL_COLUMNS].to_dict('records')
+        for name, column in (('longitudinal', 'longitudinal_m'), ('lateral', 'lateral_m')):
+            checks['halves'][f'{kind}, {name}'] = check(use(rows, column))[0]
+        covered_rows = hidden[hidden.heading == kind]
+        for view, part in (('clear', rows), ('covered', covered_rows)):
+            hits = part[part.hit]
+            checks['covered'].append({'class': kind, 'view': view, 'rows': len(part), 'tracks': part.track_id.nunique(),
+                                      'p_miss': float((~part.hit).mean()) if len(part) else math.nan,
+                                      'longitudinal_sd_m': float(hits.longitudinal_m.std()),
+                                      'lateral_sd_m': float(hits.lateral_m.std())})
+        slow = rows.vx_est.abs() < SLOW_M_S
+        for speed, part in ((f'under {SLOW_M_S:g} m/s', rows[slow]), (f'{SLOW_M_S:g} m/s and more', rows[~slow & rows.vx_est.notna()])):
+            hits = part[part.hit]
+            checks['speed'].append({'class': kind, 'speed against the ego': speed, 'rows': len(part),
+                                    'tracks': part.track_id.nunique(),
+                                    'p_miss': float((~part.hit).mean()) if len(part) else math.nan,
+                                    'longitudinal_sd_m': float(hits.longitudinal_m.std()),
+                                    'lateral_sd_m': float(hits.lateral_m.std())})
+    return {'other_cars': {'classes': classes, 'heading_cos_above': HEADING_COS, 'clear_view_covered_below': CLEAR_BELOW,
                            'area': {'x_m_above': OTHER_X_M, 'y_m_below': OTHER_Y_M, 'bearing_deg_up_to': OTHER_DEG}},
-            'lateral': {who: tables(rows)[LATERAL_COLUMNS].to_dict('records') for who, rows in lateral.items()},
-            'angle_factor': angle_factor(others)}, checks
+            'lateral': lateral, 'angle_factor': angle_factor(clear)}, checks
 
 
 def around_lines(around, checks, lead):
     """The summary's part on the other cars and the lateral error. lead: the lead's rows, for its longitudinal spread."""
     import pandas as pd
-    columns = ['cell', 'rows', 'tracks', 'recordings', 'b_m', 'sd_m', 'robust_sd_m', 'tau_s', 'p_miss', 't_miss_s']
+    columns = ['class', 'cell', 'rows', 'tracks', 'recordings', 'b_m', 'sd_m', 'robust_sd_m', 'tau_s', 'p_miss', 't_miss_s']
+    keep = lambda cells: [c for c in cells if not c['cell'].startswith('weather')]
     hits = lead[lead.hit]
-    longitudinal = {'lead': float(hits.longitudinal_m.std()), 'other': around['other_cars']['cells'][0]['sd_m']}
+    longitudinal = {'lead': float(hits.longitudinal_m.std()),
+                    **{kind: one['cells'][0]['sd_m'] for kind, one in around['other_cars']['classes'].items()}}
     lateral = {who: rows[0]['sd_m'] for who, rows in around['lateral'].items()}
-    lines = ['### Other cars (not the lead): longitudinal error and misses', '',
-             markdown(pd.DataFrame(around['other_cars']['cells'])[columns]), '']
-    for who, rows in around['lateral'].items():
-        lines += [f'### Lateral error: {"lead" if who == "lead" else "other cars"}', '', markdown(pd.DataFrame(rows)), '']
-    lines += ['Spread of the total error (root of longitudinal and lateral squared): '
-              + '; '.join(f'{name} {math.hypot(longitudinal[who], lateral[who]):.2f} m '
-                          f'({longitudinal[who]:.3f} and {lateral[who]:.3f})'
-                          for who, name in (('lead', 'lead'), ('other', 'other cars')))
-              + f'. The lead\'s range error: {float(hits.error_m.std()):.3f} m.', '']
+    rows = [{'class': kind, **c} for kind, one in around['other_cars']['classes'].items() for c in keep(one['cells'])]
+    lines = ['### Other cars (not the lead) by heading, clear view: longitudinal error and misses', '',
+             f'same_way: cos of the heading against the ego above {HEADING_COS:g}; oncoming: below {-HEADING_COS:g}; '
+             f'across: the rest. Clear view: under {100 * CLEAR_BELOW:g}% of the car\'s angular width covered by one '
+             'nearer labelled object.', '', markdown(pd.DataFrame(rows)[columns]), '',
+             '### Lateral error: lead and other cars by heading', '',
+             markdown(pd.DataFrame([{'class': who, **c} for who, cells in around['lateral'].items() for c in keep(cells)])
+                      [['class', *LATERAL_COLUMNS]]), '',
+             'Spread of the total error (root of longitudinal and lateral squared): '
+             + '; '.join(f'{who} {math.hypot(longitudinal[who], lateral[who]):.2f} m '
+                         f'({longitudinal[who]:.3f} and {lateral[who]:.3f})' for who in longitudinal)
+             + f'. The lead\'s range error: {float(hits.error_m.std()):.3f} m.', '',
+             'Check, rows left out of the fit because the car is covered:', '', markdown(pd.DataFrame(checks['covered'])), '',
+             'Check, by the car\'s speed against the ego along the road (not a condition of the model):', '',
+             markdown(pd.DataFrame(checks['speed'])), '']
     f = around['angle_factor']
     ratios = [f'{name} x{v["factor"]:.2f} ({v["low"]:.2f}-{v["high"]:.2f})'
               for name, v in (('total error', f), ('longitudinal alone', f['longitudinal_alone']),
                               ('lateral alone', f['lateral_alone']))]
     halves = [f'{name} {table.B_inside_A_90pct.iloc[0]:.2f} (sd {table.sd_m_A.iloc[0]:.2f} / {table.sd_m_B.iloc[0]:.2f} m)'
-              for name, table in checks.items()]
-    return lines + [f'Spread at {OTHER_DEG:g}-{SIDE_DEG:g} deg over the spread within {OTHER_DEG:g} deg, other cars at '
-                    f'{f["range_m"][0]:g}-{f["range_m"][1]:g} m ({f["rows"]} rows of {f["tracks"]} cars beyond '
-                    f'{OTHER_DEG:g} deg): ' + '; '.join(ratios) + '.', '',
+              for name, table in checks['halves'].items()]
+    return lines + [f'Spread at {OTHER_DEG:g}-{SIDE_DEG:g} deg over the spread within {OTHER_DEG:g} deg, inside each '
+                    f'heading class, clear view, {f["range_m"][0]:g}-{f["range_m"][1]:g} m ({f["rows"]} rows of '
+                    f'{f["tracks"]} cars beyond {OTHER_DEG:g} deg: '
+                    + ', '.join(f'{name} {n}' for name, n in f['rows_by_class'].items()) + '): ' + '; '.join(ratios) + '.', '',
                     'Half A against half B, share of B inside the 90% range of A: ' + '; '.join(halves) + '.', '']
 
 
