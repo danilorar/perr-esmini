@@ -1,0 +1,90 @@
+{
+ "name": "unit_kradar_spatial_nosize",
+ "description": "Check of page 5 of the unit talk with Zhuo Ma's detection: the unit of unit_kradar_spatial with size_bearing and classify taken out (detection_spatial_v1 with her K-Radar fit, then fitted with misses_from earlier_plugin, lost target predicted with the object speed held). Question: do size and class leave who crashes unchanged with her detection, as they did with the lead's own misses (unit_kradar against fitted_profiles, 2026-11-29)? Each run is compared with the unit_kradar_spatial run of 2026-12-03 of the same case, detector and seed. Precondition: the missed frames and fitted's z and w match that run until the two runs part; if not, the pairing does not hold. Rule, written before running: size and class leave who crashes unchanged if the collision outcome is the same in every one of the 2940 pairs; differences in impact speed (> 0.5 km/h), first trigger (> 0.01 s) and minimum gap (> 1 cm) are counted and listed by case. no_error (98 runs) must equal unit_kradar_spatial no_error. 98 car-car cases, 3 detectors, seeds 1-10: 2940 runs, 3038 with no_error.",
+ "scenarios": [
+  "tasc_car_*"
+ ],
+ "base": {
+  "errors": [
+   {
+    "type": "detection_spatial_v1"
+   },
+   {
+    "type": "fitted",
+    "condition": "range",
+    "misses_from": "earlier_plugin",
+    "lost_target": "predict",
+    "lost_target_motion": "frozen",
+    "lost_target_distance": "frozen_object"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "name": "no_error",
+   "set": {
+    "errors": []
+   },
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "name": "asf",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.08540501808651012,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.00465199499186547,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.008052240445106499,
+    "errors.detection_spatial_v1.miss_mean_s": 0.5889766804209456,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.0,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.006137608433953138,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "asf"
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   }
+  },
+  {
+   "name": "pvrcnn",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.11938328340223534,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.003867842559973531,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.005910360518847222,
+    "errors.detection_spatial_v1.miss_mean_s": 0.5692952361496483,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.0,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.0038053652951717744,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "pvrcnn"
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   }
+  },
+  {
+   "name": "l4dr",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.018406505606466513,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.00524369743951695,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.00697540952967755,
+    "errors.detection_spatial_v1.miss_mean_s": 0.61369124110571,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.0,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.002354191679369256,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "l4dr"
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   }
+  }
+ ]
+}
