@@ -91,8 +91,8 @@ ax.text((lane + X1 + 2.1) / 2, 4.1, 'box sent; gap unchanged (near end kept)', h
 
 ax.text(X2, 5.9, 'side branch: outputs only,\ndoes not change the gap', ha='center', va='top', fontsize=10.5,
         color=GREY, style='italic')
-ax.text(6.1, 2.75, 'Car targets only. Every part is fitted to the lead Sedans of one K-Radar detector per run\n'
-                   '(ASF, PV-RCNN++ or L4DR), so all four parts describe the same sensor.',
+ax.text(6.1, 2.75, 'Car targets only. Every part is fitted to one K-Radar detector per run: detection on all cars in the area,\n'
+                   'the other parts on lead Sedans (ASF, PV-RCNN++ or L4DR), so all four parts describe the same sensor.',
         ha='center', va='center', fontsize=10, color='#555555')
 
 fig.savefig(out, bbox_inches='tight', facecolor='white')
