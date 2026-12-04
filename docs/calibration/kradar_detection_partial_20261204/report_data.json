@@ -1,0 +1,179 @@
+{
+  "asf": {
+    "partitions": {
+      "train": {
+        "rows": 50670,
+        "recordings": 35,
+        "segments": 904,
+        "observations": [
+          39496,
+          1135,
+          10039
+        ]
+      },
+      "validation": {
+        "rows": 11393,
+        "recordings": 11,
+        "segments": 159,
+        "observations": [
+          10219,
+          265,
+          909
+        ]
+      },
+      "test": {
+        "rows": 13653,
+        "recordings": 12,
+        "segments": 253,
+        "observations": [
+          11169,
+          263,
+          2221
+        ]
+      }
+    },
+    "model_inference_not_truth": {
+      "overall": 0.1644090460436599,
+      "unknown_mean": 0.8922452524241731,
+      "unknown_fraction_above_095": 0.7888338586222422,
+      "observable_bounds": [
+        0.01926316560462902,
+        0.18193803559657218
+      ]
+    },
+    "test_nll_contrasts": {
+      "fixed_markov_context": {
+        "selected_minus_baseline_nll": -0.0033568285328808094,
+        "paired_recording_95": [
+          -0.006043399524339736,
+          -0.0004747426915869076
+        ]
+      },
+      "spatial_markov_constant": {
+        "selected_minus_baseline_nll": -0.011865941639896682,
+        "paired_recording_95": [
+          -0.02389483228101465,
+          -0.0005945586769283221
+        ]
+      }
+    }
+  },
+  "pvrcnn": {
+    "partitions": {
+      "train": {
+        "rows": 50670,
+        "recordings": 35,
+        "segments": 904,
+        "observations": [
+          39587,
+          1665,
+          9418
+        ]
+      },
+      "validation": {
+        "rows": 11393,
+        "recordings": 11,
+        "segments": 159,
+        "observations": [
+          10333,
+          289,
+          771
+        ]
+      },
+      "test": {
+        "rows": 13653,
+        "recordings": 12,
+        "segments": 253,
+        "observations": [
+          11119,
+          518,
+          2016
+        ]
+      }
+    },
+    "model_inference_not_truth": {
+      "overall": 0.16524585903044406,
+      "unknown_mean": 0.8621536276501253,
+      "unknown_fraction_above_095": 0.7306547619047619,
+      "observable_bounds": [
+        0.037940379403794036,
+        0.18560023438072218
+      ]
+    },
+    "test_nll_contrasts": {
+      "fixed_markov_context": {
+        "selected_minus_baseline_nll": -0.002467744167901864,
+        "paired_recording_95": [
+          -0.004056418014696056,
+          -0.0008339555620065598
+        ]
+      },
+      "spatial_markov_constant": {
+        "selected_minus_baseline_nll": -0.013348715836931653,
+        "paired_recording_95": [
+          -0.023537348987394447,
+          -0.0009335978030623224
+        ]
+      }
+    }
+  },
+  "l4dr": {
+    "partitions": {
+      "train": {
+        "rows": 50670,
+        "recordings": 35,
+        "segments": 904,
+        "observations": [
+          42948,
+          763,
+          6959
+        ]
+      },
+      "validation": {
+        "rows": 11393,
+        "recordings": 11,
+        "segments": 159,
+        "observations": [
+          10589,
+          104,
+          700
+        ]
+      },
+      "test": {
+        "rows": 13653,
+        "recordings": 12,
+        "segments": 253,
+        "observations": [
+          11808,
+          186,
+          1659
+        ]
+      }
+    },
+    "model_inference_not_truth": {
+      "overall": 0.11765050621739451,
+      "unknown_mean": 0.8561075113840187,
+      "unknown_fraction_above_095": 0.7317661241711875,
+      "observable_bounds": [
+        0.013623379477038013,
+        0.13513513513513514
+      ]
+    },
+    "test_nll_contrasts": {
+      "fixed_markov_context": {
+        "selected_minus_baseline_nll": -0.0028858265715635597,
+        "paired_recording_95": [
+          -0.005281048130699446,
+          -0.000549162018280363
+        ]
+      },
+      "spatial_markov_constant": {
+        "selected_minus_baseline_nll": -0.014896991811050812,
+        "paired_recording_95": [
+          -0.028350175014662037,
+          -0.004980512302327673
+        ]
+      }
+    }
+  }
+}

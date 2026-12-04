@@ -1,0 +1,21 @@
+{
+  "asf": {
+    "recovered_rows_checked": 81,
+    "one_to_one": true,
+    "anchors_and_continuity_checked": true,
+    "unresolved_not_binary": true
+  },
+  "l4dr": {
+    "recovered_rows_checked": 6,
+    "one_to_one": true,
+    "anchors_and_continuity_checked": true,
+    "unresolved_not_binary": true
+  },
+  "pvrcnn": {
+    "recovered_rows_checked": 120,
+    "one_to_one": true,
+    "anchors_and_continuity_checked": true,
+    "unresolved_not_binary": true
+  },
+  "inputs_and_analysis_code_unchanged": true
+}

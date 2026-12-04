@@ -239,6 +239,9 @@ def match(r, d, split, detector, thresholds=(.3, .5, .7), score_thresholds=(.3, 
 def segments(rows, nonempty_only=False):
     """Break at reference gaps, ROI exits and optionally unknown-output frames."""
     d = rows[rows.eligible].copy()
+    if d.missed.isna().any():
+        raise ValueError('Unresolved object associations cannot be used as binary FN labels; '
+                         'do not silently drop them or convert them to misses.')
     if nonempty_only:
         d = d[d.export_nonempty].copy()
     d = d.sort_values(['recording_id', 'track_id', 'frame_idx']).reset_index(drop=True)

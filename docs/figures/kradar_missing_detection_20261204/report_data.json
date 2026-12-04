@@ -1,0 +1,355 @@
+{
+  "date": "2026-12-04",
+  "population": "All 58 recordings; 75716 object-frames per detector",
+  "historical_label_definition": "same-class BEV IoU >= 0.5",
+  "current_rate_definition": "unassigned after class-agnostic geometry and conservative track recovery; not pure FN",
+  "derived": {
+    "asf": {
+      "current_spatial_bins": {
+        "range_m": [
+          {
+            "bin": "[0, 20)",
+            "n": 21967,
+            "unmatched_percent": 25.324350161606045,
+            "no_export_percent": 2.230618655255611,
+            "unresolved_percent": 23.093731506350434
+          },
+          {
+            "bin": "[20, 40)",
+            "n": 23589,
+            "unmatched_percent": 16.7450930518462,
+            "no_export_percent": 3.014116749332316,
+            "unresolved_percent": 13.730976302513884
+          },
+          {
+            "bin": "[40, 60)",
+            "n": 20656,
+            "unmatched_percent": 16.019558481797056,
+            "no_export_percent": 1.4233152594887684,
+            "unresolved_percent": 14.596243222308289
+          },
+          {
+            "bin": "[60, 80)",
+            "n": 9504,
+            "unmatched_percent": 21.148989898989896,
+            "no_export_percent": 1.7676767676767675,
+            "unresolved_percent": 19.38131313131313
+          }
+        ],
+        "bearing_deg": [
+          {
+            "bin": "[0, 5)",
+            "n": 26889,
+            "unmatched_percent": 10.840864293949199,
+            "no_export_percent": 1.3276804641303135,
+            "unresolved_percent": 9.513183829818885
+          },
+          {
+            "bin": "[5, 15)",
+            "n": 25309,
+            "unmatched_percent": 18.858903947212454,
+            "no_export_percent": 2.3746493342289305,
+            "unresolved_percent": 16.484254612983523
+          },
+          {
+            "bin": "[15, 30)",
+            "n": 11790,
+            "unmatched_percent": 19.31297709923664,
+            "no_export_percent": 1.8914334181509753,
+            "unresolved_percent": 17.421543681085666
+          },
+          {
+            "bin": "[30, 90)",
+            "n": 11728,
+            "unmatched_percent": 41.498976807639835,
+            "no_export_percent": 4.109822646657571,
+            "unresolved_percent": 37.389154160982265
+          }
+        ]
+      },
+      "current_reference_class": [
+        {
+          "reference_class": "BusOrTruck",
+          "n": 13274,
+          "unmatched_percent": 20.61925568781076
+        },
+        {
+          "reference_class": "Sedan",
+          "n": 62442,
+          "unmatched_percent": 19.36997533711284
+        }
+      ],
+      "historical_known_onset_survival": [
+        1.0,
+        0.5704891080969996,
+        0.39248938638186714,
+        0.31639941945139477,
+        0.26366618287616234,
+        0.23006725244485873,
+        0.20762166684048228,
+        0.18819899478121135,
+        0.1712904913438369,
+        0.15911344219617077,
+        0.15046597251159627,
+        0.14392397370674426,
+        0.137842679043079,
+        0.12909076291335972,
+        0.1243965533528739,
+        0.11685736830118458,
+        0.11142214186857134,
+        0.10570818587531126,
+        0.0995801750999309,
+        0.09460116634493436,
+        0.09460116634493436,
+        0.0928162386780488,
+        0.08910358913092685,
+        0.0871235093724618,
+        0.08276733390383871,
+        0.08276733390383871,
+        0.07816914868695878,
+        0.07816914868695878,
+        0.0734316245241128,
+        0.0710628624426898,
+        0.0710628624426898
+      ]
+    },
+    "pvrcnn": {
+      "current_spatial_bins": {
+        "range_m": [
+          {
+            "bin": "[0, 20)",
+            "n": 21967,
+            "unmatched_percent": 25.75681704374744,
+            "no_export_percent": 3.523467018709883,
+            "unresolved_percent": 22.233350025037556
+          },
+          {
+            "bin": "[20, 40)",
+            "n": 23589,
+            "unmatched_percent": 16.155835346983764,
+            "no_export_percent": 3.2642333290940693,
+            "unresolved_percent": 12.891602017889694
+          },
+          {
+            "bin": "[40, 60)",
+            "n": 20656,
+            "unmatched_percent": 15.574167312161116,
+            "no_export_percent": 2.5852052672347017,
+            "unresolved_percent": 12.988962044926414
+          },
+          {
+            "bin": "[60, 80)",
+            "n": 9504,
+            "unmatched_percent": 20.949074074074073,
+            "no_export_percent": 4.145622895622895,
+            "unresolved_percent": 16.80345117845118
+          }
+        ],
+        "bearing_deg": [
+          {
+            "bin": "[0, 5)",
+            "n": 26889,
+            "unmatched_percent": 12.964409237978355,
+            "no_export_percent": 3.176019933801926,
+            "unresolved_percent": 9.788389304176428
+          },
+          {
+            "bin": "[5, 15)",
+            "n": 25309,
+            "unmatched_percent": 18.179303804970566,
+            "no_export_percent": 3.255758820972777,
+            "unresolved_percent": 14.923544983997788
+          },
+          {
+            "bin": "[15, 30)",
+            "n": 11790,
+            "unmatched_percent": 20.44105173876166,
+            "no_export_percent": 2.4342663273960983,
+            "unresolved_percent": 18.006785411365563
+          },
+          {
+            "bin": "[30, 90)",
+            "n": 11728,
+            "unmatched_percent": 35.64120054570259,
+            "no_export_percent": 4.322987721691678,
+            "unresolved_percent": 31.318212824010917
+          }
+        ]
+      },
+      "current_reference_class": [
+        {
+          "reference_class": "BusOrTruck",
+          "n": 13274,
+          "unmatched_percent": 17.168901612174174
+        },
+        {
+          "reference_class": "Sedan",
+          "n": 62442,
+          "unmatched_percent": 19.855225649402648
+        }
+      ],
+      "historical_known_onset_survival": [
+        1.0,
+        0.5183383233532934,
+        0.3496052391703713,
+        0.2641558196709133,
+        0.21865973825131838,
+        0.18960360186206662,
+        0.17201718081978798,
+        0.14927592640632448,
+        0.13887555448457237,
+        0.12691498041413074,
+        0.11911573580767577,
+        0.11377079894451084,
+        0.10717539031004644,
+        0.09766789600834877,
+        0.0931462341561104,
+        0.08844187889570078,
+        0.0835824350003326,
+        0.08161578947091301,
+        0.07952307692037677,
+        0.07843371970228942,
+        0.07731323799225671,
+        0.0737989999016996,
+        0.07141838700164477,
+        0.07014305866232969,
+        0.07014305866232969,
+        0.06739235047949323,
+        0.06452459088462117,
+        0.062988291101654,
+        0.061413583824112654,
+        0.05818128993863304,
+        0.05651896736895781
+      ]
+    },
+    "l4dr": {
+      "current_spatial_bins": {
+        "range_m": [
+          {
+            "bin": "[0, 20)",
+            "n": 21967,
+            "unmatched_percent": 17.002776892611646,
+            "no_export_percent": 1.7389720945053946,
+            "unresolved_percent": 15.26380479810625
+          },
+          {
+            "bin": "[20, 40)",
+            "n": 23589,
+            "unmatched_percent": 11.819068209758786,
+            "no_export_percent": 1.3353681800839374,
+            "unresolved_percent": 10.483700029674848
+          },
+          {
+            "bin": "[40, 60)",
+            "n": 20656,
+            "unmatched_percent": 11.865801704105344,
+            "no_export_percent": 1.040859798605732,
+            "unresolved_percent": 10.824941905499614
+          },
+          {
+            "bin": "[60, 80)",
+            "n": 9504,
+            "unmatched_percent": 14.699074074074073,
+            "no_export_percent": 1.4835858585858586,
+            "unresolved_percent": 13.215488215488216
+          }
+        ],
+        "bearing_deg": [
+          {
+            "bin": "[0, 5)",
+            "n": 26889,
+            "unmatched_percent": 8.125999479340996,
+            "no_export_percent": 0.8999962810071033,
+            "unresolved_percent": 7.226003198333891
+          },
+          {
+            "bin": "[5, 15)",
+            "n": 25309,
+            "unmatched_percent": 12.825477103006836,
+            "no_export_percent": 1.2051049033940495,
+            "unresolved_percent": 11.620372199612786
+          },
+          {
+            "bin": "[15, 30)",
+            "n": 11790,
+            "unmatched_percent": 12.442748091603054,
+            "no_export_percent": 1.0093299406276506,
+            "unresolved_percent": 11.433418150975402
+          },
+          {
+            "bin": "[30, 90)",
+            "n": 11728,
+            "unmatched_percent": 29.612892223738065,
+            "no_export_percent": 3.299795361527967,
+            "unresolved_percent": 26.313096862210095
+          }
+        ]
+      },
+      "current_reference_class": [
+        {
+          "reference_class": "BusOrTruck",
+          "n": 13274,
+          "unmatched_percent": 12.73918939279795
+        },
+        {
+          "reference_class": "Sedan",
+          "n": 62442,
+          "unmatched_percent": 13.900900035232697
+        }
+      ],
+      "historical_known_onset_survival": [
+        1.0,
+        0.5726351351351351,
+        0.4176410272106761,
+        0.3335225164297272,
+        0.2809517838658684,
+        0.2448572838553228,
+        0.21605054457822598,
+        0.1884161725972901,
+        0.17585509442413744,
+        0.1637271568776452,
+        0.14767547483081722,
+        0.14428063632895935,
+        0.13887011246662337,
+        0.13511686618374166,
+        0.12739590240181356,
+        0.12151609152172985,
+        0.10956368907696953,
+        0.09960335370633594,
+        0.09310748281244446,
+        0.08856565438256912,
+        0.07721108330788078,
+        0.07721108330788078,
+        0.07222972309446912,
+        0.0670704571591499,
+        0.0644908241914903,
+        0.06180370651684487,
+        0.06180370651684487,
+        0.056429471167554014,
+        0.056429471167554014,
+        0.056429471167554014,
+        0.056429471167554014
+      ]
+    }
+  },
+  "checks": {
+    "asf": {
+      "historical_counts_and_metrics_recounted": true,
+      "complete_spells_independently_recounted": true,
+      "current_statuses_recounted": true,
+      "class_agnostic_baseline_identical": true
+    },
+    "pvrcnn": {
+      "historical_counts_and_metrics_recounted": true,
+      "complete_spells_independently_recounted": true,
+      "current_statuses_recounted": true,
+      "class_agnostic_baseline_identical": true
+    },
+    "l4dr": {
+      "historical_counts_and_metrics_recounted": true,
+      "complete_spells_independently_recounted": true,
+      "current_statuses_recounted": true,
+      "class_agnostic_baseline_identical": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "pipeline/sensor-data/KRadar/reference/kradar_P3.parquet": "6e56ec8a48457978a932874b3ceb482f9b96e5240da3035ff5394185e21ae5ea",
+  "pipeline/sensor-data/KRadar-new/kradar_asf.parquet": "5bee683e6647d2417035d1fd15f47408aee3126742051c4cfe229b1eac1213dc",
+  "pipeline/sensor-data/KRadar-new/kradar_l4dr.parquet": "68bea8e34e7cda0420c5bcf62f91c409b307a2e4f40d6d0a994c4046861d1238",
+  "pipeline/sensor-data/KRadar-new/kradar_pvrcnn.parquet": "d56903b2db46c45591912ec7e0542a82cc545541917f3fc1996cb3f571625a04",
+  "pipeline/sensor-data/KRadar-new/README.md": "1915359ef5a1f3e12a9dcc2f3571f226ad3a422c5a7fa19540675c934a41a27e",
+  "pipeline/sensor-data/KRadar-new/_files.json": "9221f80d3b4bb96e9e92c9e239db406ad1d0ab66c6cc8310e7df607f9458ee38",
+  "pipeline/sensor-data/KRadar/reference/kradar_P3.md": "f4185242ac3016717c8321e3d4b5d728b76e564a92ccb7a26a5706aa4908eabb",
+  "pipeline/calibration/identity.py": "0719b744de80450d3720a7c35eca59136e3fea2251383074f1d577d1e3e90afa",
+  "pipeline/calibration/kradar.py": "19eaeb4a722bd97c209bb53b447cce0a05a600bebc761c40e04d158960d85507",
+  "tools/audit_kradar_identity.py": "90f27546fdc05b955a8cf8aec2b685275559e7bc299d76410b05d6c432c0793f"
+}

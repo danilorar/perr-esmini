@@ -1,0 +1,74 @@
+[
+  {
+    "detector": "pvrcnn",
+    "reference_row": 65457,
+    "candidate_row": 39389,
+    "recording_id": "kradar_021",
+    "frame_idx": 9,
+    "role": "Anchor",
+    "iou": 0.7079727360694601,
+    "center_error_m": 0.6185361010458335,
+    "length_error_m": 0.2912454526836159,
+    "width_error_m": 0.13665253892253548
+  },
+  {
+    "detector": "pvrcnn",
+    "reference_row": 65479,
+    "candidate_row": 39402,
+    "recording_id": "kradar_021",
+    "frame_idx": 11,
+    "role": "Recovered observation",
+    "iou": 0.20746281071340333,
+    "center_error_m": 2.961025256166265,
+    "length_error_m": -0.27661654731638396,
+    "width_error_m": 0.08796453892253564
+  },
+  {
+    "detector": "pvrcnn",
+    "reference_row": 65490,
+    "candidate_row": 39404,
+    "recording_id": "kradar_021",
+    "frame_idx": 12,
+    "role": "Anchor",
+    "iou": 0.7425060592039395,
+    "center_error_m": 0.5463824136094731,
+    "length_error_m": 0.24968145268361575,
+    "width_error_m": 0.1615985389225354
+  },
+  {
+    "detector": "asf",
+    "reference_row": 14337,
+    "candidate_row": 9254,
+    "recording_id": "kradar_009",
+    "frame_idx": 336,
+    "role": "Anchor",
+    "iou": 0.7211419306694441,
+    "center_error_m": 0.34011869089238655,
+    "length_error_m": -0.6684946369065203,
+    "width_error_m": -0.3510637989211802
+  },
+  {
+    "detector": "asf",
+    "reference_row": 14353,
+    "candidate_row": 9276,
+    "recording_id": "kradar_009",
+    "frame_idx": 340,
+    "role": "Recovered observation",
+    "iou": 0.46334408120638537,
+    "center_error_m": 0.5395620804439596,
+    "length_error_m": -1.4686791369065202,
+    "width_error_m": -0.93269789892118
+  },
+  {
+    "detector": "asf",
+    "reference_row": 14362,
+    "candidate_row": 9289,
+    "recording_id": "kradar_009",
+    "frame_idx": 342,
+    "role": "Anchor",
+    "iou": 0.7060437239027835,
+    "center_error_m": 0.31385422119765694,
+    "length_error_m": -0.5436816369065207,
+    "width_error_m": -0.5491826989211801
+  }
+]

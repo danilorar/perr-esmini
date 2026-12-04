@@ -1,0 +1,24 @@
+{
+  "asf": {
+    "matrix_likelihood_max_log_difference": 1.6653345369377348e-14,
+    "runtime_profile_equals_fit": true,
+    "bootstrap_count_checked": true,
+    "simulation_observation_consistency": true,
+    "known_anchors_preserved": true
+  },
+  "pvrcnn": {
+    "matrix_likelihood_max_log_difference": 9.769962616701378e-15,
+    "runtime_profile_equals_fit": true,
+    "bootstrap_count_checked": true,
+    "simulation_observation_consistency": true,
+    "known_anchors_preserved": true
+  },
+  "l4dr": {
+    "matrix_likelihood_max_log_difference": 1.509903313490213e-14,
+    "runtime_profile_equals_fit": true,
+    "bootstrap_count_checked": true,
+    "simulation_observation_consistency": true,
+    "known_anchors_preserved": true
+  },
+  "raw_inputs_labels_and_fitting_sources_unchanged": true
+}
