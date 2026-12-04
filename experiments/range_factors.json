@@ -1,6 +1,7 @@
 {
   "name": "range_factors",
   "description": "Size, Identification, Detection and OU, each alone. 1899 runs. Values are assumed, not measured.",
+  "scenarios": ["rear_end_car_car_1549178", "rear_end_car_car_1554254", "rear_end_car_car_1554431"],
   "groups": [
     {"name": "no_error", "set": {"errors": []}},
     {"name": "size_scale", "set": {"errors": [{"type": "size"}]},

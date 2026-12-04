@@ -1,0 +1,70 @@
+{
+  "raw_hashes_unchanged": true,
+  "detectors": {
+    "asf": {
+      "matched_supported_reference_boxes": 59997,
+      "eligible_rows": 75716,
+      "test_rows": 13653,
+      "primary_iou_recomputed": true,
+      "one_to_one": true,
+      "split_disjoint": true,
+      "metrics_recomputed": true,
+      "monte_carlo_agrees_with_probability_recursion": true
+    },
+    "l4dr": {
+      "matched_supported_reference_boxes": 64881,
+      "eligible_rows": 75716,
+      "test_rows": 13653,
+      "primary_iou_recomputed": true,
+      "one_to_one": true,
+      "split_disjoint": true,
+      "metrics_recomputed": true,
+      "monte_carlo_agrees_with_probability_recursion": true
+    },
+    "pvrcnn": {
+      "matched_supported_reference_boxes": 59950,
+      "eligible_rows": 75716,
+      "test_rows": 13653,
+      "primary_iou_recomputed": true,
+      "one_to_one": true,
+      "split_disjoint": true,
+      "metrics_recomputed": true,
+      "monte_carlo_agrees_with_probability_recursion": true
+    }
+  },
+  "tests": {
+    "command": "python -m unittest discover tests",
+    "environment": ".venv",
+    "run": 113,
+    "failures": 0,
+    "errors": 0,
+    "status": "passed",
+    "elapsed_s": 5.8
+  },
+  "legacy_markov_parity": {
+    "baseline_commit": "484675b927a704b8b23d4dcc3ec8d87c8770fc9b",
+    "reference": "Actual compiled original C++ DetectionDropout / MarkovDropout",
+    "public_source_sha256": {
+      "src/perception.cpp": "02eabd2f2915fb403dc3e8c9e75618e32ddd5a9aca0665d2211cb6fc670905cf",
+      "include/accsim/perception.hpp": "c6def76443ded0af4f18c9f64240f7de63ecec9b1a60a51bbd0476911ab0a4d7",
+      "include/accsim/types.hpp": "b44343c535cda76092fe3728c5ac3d297438808ae8acf3e40aaa338b0f36741b"
+    },
+    "miss_probability": 0.1,
+    "period_s": 0.05,
+    "frames": 200,
+    "sequences_compared": 800,
+    "frames_compared": 160000,
+    "all_identical": true
+  },
+  "publication_check": {
+    "scope": "Controller evaluation test plan, Notion page 4234f248a9b780039df7da3d98dfeb59",
+    "method": "export exact staged index, link local scenario data and built runtimes; excluded FP files absent",
+    "tests_run": 113,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_s": 5.741,
+    "standalone_fp_files_excluded": 6,
+    "scenario_pairs_preserved_and_ignored": 149,
+    "esmini_gitlink_unchanged": true
+  }
+}

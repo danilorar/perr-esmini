@@ -15,6 +15,10 @@
 //                      <flags> <range> <x> <y> <h> <speed> <vx> <vy> <vz> <ax> <ay> <az> <length> <width>
 //   flags: 1 seen, 2 place the centre at x, y (otherwise at range along the line of sight from the observer),
 //          4 use heading h, 8 use speed, velocity and acceleration, 16 use length and width.
+// Optional suffix after all real-target replies: FP <count>, then each complete synthetic observation:
+//   <id> <x> <y> <z> <h> <speed> <vx> <vy> <vz> <ax> <ay> <az> <length> <width> <height>
+// Synthetic vehicles exist in the entities view only during Step(). They have stable IDs/pointers,
+// but no ground-truth entity, collision body or replay object. FP provenance is never a controller field.
 // An object that is not seen is moved kHideM behind the observer.
 #pragma once
 
@@ -22,6 +26,10 @@
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
+#include <limits>
+#include <map>
+#include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -82,9 +90,28 @@ namespace studio
                 reply.pop_back();
             }
             std::vector<std::string> cells = Split(reply);
-            if (cells.size() != 2 + targets.size() * kReplyFields || cells[0] != "@@PB" || cells[1] != "R")
+            const size_t real_end = 2 + targets.size() * kReplyFields;
+            if (cells.size() < real_end || cells[0] != "@@PB" || cells[1] != "R")
             {
                 Fail("malformed reply at t=" + std::to_string(time));
+            }
+            size_t fp_count = 0;
+            if (cells.size() > real_end)
+            {
+                if (cells.size() < real_end + 2 || cells[real_end] != "FP")
+                {
+                    Fail("malformed FP suffix");
+                }
+                const double count = Number(cells[real_end + 1]);
+                if (count < 0 || count > 10000 || count != std::floor(count))
+                {
+                    Fail("invalid FP count");
+                }
+                fp_count = static_cast<size_t>(count);
+                if (cells.size() != real_end + 2 + fp_count * kFPFields)
+                {
+                    Fail("FP suffix length does not match count");
+                }
             }
             for (size_t i = 0; i < targets.size(); i++)
             {
@@ -95,11 +122,65 @@ namespace studio
                 }
                 Apply(observer, targets[i], ex, ey, static_cast<long>(v[0]), v);
             }
+            if (fp_count)
+            {
+                perception_objects_ = &objects;
+                original_objects_ = objects;
+                std::set<int> used;
+                for (auto* obj : objects)
+                {
+                    if (obj != nullptr) used.insert(obj->GetId());
+                }
+                for (size_t i = 0; i < fp_count; ++i)
+                {
+                    double v[kFPFields];
+                    for (size_t k = 0; k < kFPFields; ++k)
+                    {
+                        v[k] = Number(cells[real_end + 2 + i * kFPFields + k]);
+                    }
+                    if (v[0] < 1000000000 || v[0] > std::numeric_limits<int>::max() || v[0] != std::floor(v[0]) ||
+                        v[12] <= 0 || v[13] <= 0 || v[14] <= 0)
+                    {
+                        Fail("invalid FP ID or dimensions");
+                    }
+                    const int id = static_cast<int>(v[0]);
+                    if (!used.insert(id).second) Fail("duplicate FP or scenario ID");
+                    auto& obj = false_objects_[id];
+                    if (!obj)
+                    {
+                        obj.reset(new scenarioengine::Vehicle());
+                        obj->id_ = id;
+                        obj->name_ = "observation_" + std::to_string(id);
+                    }
+                    obj->SetActive(true);
+                    obj->pos_.SetInertiaPos(v[1], v[2], v[3], v[4], 0.0, 0.0);
+                    obj->speed_ = v[5];
+                    obj->pos_.SetVel(v[6], v[7], v[8]);
+                    obj->pos_.SetAcc(v[9], v[10], v[11]);
+                    obj->boundingbox_.center_.x_ = 0.0;
+                    obj->boundingbox_.center_.y_ = 0.0;
+                    obj->boundingbox_.center_.z_ = v[14] / 2.0;
+                    obj->boundingbox_.dimensions_.length_ = v[12];
+                    obj->boundingbox_.dimensions_.width_ = v[13];
+                    obj->boundingbox_.dimensions_.height_ = v[14];
+                    objects.push_back(obj.get());
+                    inserted_.push_back(obj.get());
+                }
+            }
+            if (!false_objects_.empty()) LOG_INFO("LOG_VALUE:Perception_FP_count:{}", fp_count);
         }
 
         // Restore the true state (esmini 3.x keeps the truth in Object::pos_ directly).
         void End()
         {
+            if (perception_objects_ != nullptr)
+            {
+                perception_objects_->swap(original_objects_);
+                original_objects_.clear();
+                perception_objects_ = nullptr;
+                for (auto* obj : inserted_) obj->SetActive(false);
+                inserted_.clear();
+            }
             for (auto& item : saved_)
             {
                 item.object->pos_.Duplicate(item.pos);
@@ -116,6 +197,7 @@ namespace studio
 
     private:
         static constexpr size_t kReplyFields = 14;
+        static constexpr size_t kFPFields = 15;
         static constexpr double kHideM       = 1000.0;
         enum Flag : long
         {
@@ -143,6 +225,19 @@ namespace studio
         bool               enabled_ = false;
         std::string        observer_;
         std::vector<Saved> saved_;
+        std::vector<scenarioengine::Object*>* perception_objects_ = nullptr;
+        std::vector<scenarioengine::Object*> original_objects_, inserted_;
+        // Retain allocation until shutdown: a controller may retain a target pointer between steps.
+        // Inactive entries are never placed back in the entity view unless Python sends their ID.
+        std::map<int, std::unique_ptr<scenarioengine::Vehicle>> false_objects_;
+
+        static double Number(const std::string& cell)
+        {
+            char* end = nullptr;
+            const double value = std::strtod(cell.c_str(), &end);
+            if (end == cell.c_str() || *end != '\0' || !std::isfinite(value)) Fail("non-finite or invalid FP number");
+            return value;
+        }
 
         static void Fail(const std::string& message)
         {

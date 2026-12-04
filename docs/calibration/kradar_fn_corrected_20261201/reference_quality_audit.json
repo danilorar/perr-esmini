@@ -1,0 +1,35 @@
+{
+  "reference_smoothing_shift_quantiles_m": {
+    "0.5": 0.034557087577482874,
+    "0.95": 0.21230035920925153,
+    "0.99": 0.4877500285825121,
+    "1.0": 22.10396148765384
+  },
+  "adjacent_reference_step_quantiles_m": {
+    "0.5": 0.42536969433283434,
+    "0.95": 4.683020950224584,
+    "0.99": 5.440441352458004,
+    "1.0": 11.952166374818043
+  },
+  "adjacent_steps_above_10m": 7,
+  "quality_exclusion_sensitivity": {
+    "asf": {
+      "excluded_rows": 176,
+      "remaining_rows": 75540,
+      "original_fn": 0.22324211527286175,
+      "filtered_fn": 0.22189568440561291
+    },
+    "l4dr": {
+      "excluded_rows": 176,
+      "remaining_rows": 75540,
+      "original_fn": 0.16069258809234507,
+      "filtered_fn": 0.15927985173418058
+    },
+    "pvrcnn": {
+      "excluded_rows": 176,
+      "remaining_rows": 75540,
+      "original_fn": 0.22444397485339954,
+      "filtered_fn": 0.22319301032565528
+    }
+  }
+}

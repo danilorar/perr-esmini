@@ -81,6 +81,9 @@ def run_esmini(out, c, chain, observer):
 
 def run(c, out, *, plots=True):
     """Run a validated configuration into a new folder; return the summary."""
+    if controllers.get(c['controller']).backend == 'native_aeb':
+        from .native_aeb import run as run_native
+        return run_native(c, out, plots=plots)
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=False)
     write_json(out / 'config.json', c)

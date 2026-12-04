@@ -1,6 +1,7 @@
 {
   "name": "smoke",
   "description": "Quick check that the pipeline works. 6 runs.",
+  "scenarios": ["rear_end_car_car_1549178", "rear_end_car_car_1554254", "rear_end_car_car_1554431"],
   "groups": [
     {"name": "no_error", "set": {"errors": []}},
     {"name": "ou", "set": {"errors": [{"type": "ou", "mae_pct": 5.0}]}}

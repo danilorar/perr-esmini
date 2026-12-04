@@ -1,0 +1,513 @@
+{
+  "scope": "All 58 recordings, 75716 eligible object-frames per detector, original matching rule",
+  "period_s": 0.1,
+  "detectors": {
+    "asf": {
+      "frames": 75716,
+      "recordings": 58,
+      "tracks": 1199,
+      "stats": {
+        "frames": 75716.0,
+        "misses": 16903.0,
+        "d_exposure": 58436.0,
+        "d_to_m": 2704.0,
+        "m_exposure": 15964.0,
+        "m_to_d": 2503.0,
+        "segments": 1316.0,
+        "initial_misses": 738.0,
+        "all_missed_segments": 186.0,
+        "spells": 3442.0,
+        "left_censored": 738.0,
+        "right_censored": 939.0,
+        "both_censored": 186.0,
+        "complete": 1951.0,
+        "complete_frames": 5751.0,
+        "complete_single": 1045.0,
+        "complete_ge5": 248.0,
+        "complete_ge10": 86.0,
+        "complete_ge20": 30.0,
+        "known_onset": 2704.0,
+        "known_exposure": 9026.0
+      },
+      "metrics": {
+        "miss_rate": 0.22324211527286175,
+        "enter_probability": 0.04627284550619481,
+        "recovery_probability": 0.156790278125783,
+        "initial_miss_rate": 0.560790273556231,
+        "all_missed_segment_fraction": 0.1413373860182371,
+        "complete_mean_s": 0.294771911840082,
+        "complete_single_fraction": 0.5356227575602255,
+        "complete_ge_0.5s": 0.12711430035879037,
+        "known_onset_ge_0.5s": 0.26366618287616234,
+        "complete_ge_1s": 0.044079958995386984,
+        "known_onset_ge_1s": 0.15911344219617077,
+        "complete_ge_2s": 0.015376729882111738,
+        "known_onset_ge_2s": 0.09460116634493436,
+        "recovery_age1": 0.4295108919030004,
+        "recovery_age2_5": 0.22689873417721518,
+        "recovery_age6_10": 0.0849624060150376,
+        "recovery_age11_plus": 0.03613884926295768
+      },
+      "bins": {
+        "range_m": [
+          {
+            "bin": "[0, 20)",
+            "n": 21967,
+            "misses": 6434,
+            "rate": 0.2928938862839714,
+            "recordings": 54
+          },
+          {
+            "bin": "[20, 40)",
+            "n": 23589,
+            "misses": 4271,
+            "rate": 0.1810589681631269,
+            "recordings": 58
+          },
+          {
+            "bin": "[40, 60)",
+            "n": 20656,
+            "misses": 3720,
+            "rate": 0.18009295120061966,
+            "recordings": 56
+          },
+          {
+            "bin": "[60, 80)",
+            "n": 9504,
+            "misses": 2478,
+            "rate": 0.26073232323232326,
+            "recordings": 52
+          }
+        ],
+        "bearing_deg": [
+          {
+            "bin": "[0, 5)",
+            "n": 26889,
+            "misses": 3684,
+            "rate": 0.13700769831529622,
+            "recordings": 58
+          },
+          {
+            "bin": "[5, 15)",
+            "n": 25309,
+            "misses": 5231,
+            "rate": 0.2066853688411237,
+            "recordings": 58
+          },
+          {
+            "bin": "[15, 30)",
+            "n": 11790,
+            "misses": 2735,
+            "rate": 0.23197625106022052,
+            "recordings": 56
+          },
+          {
+            "bin": "[30, 90)",
+            "n": 11728,
+            "misses": 5253,
+            "rate": 0.44790245566166437,
+            "recordings": 53
+          }
+        ],
+        "class_name": [
+          {
+            "bin": "BusOrTruck",
+            "n": 13274,
+            "misses": 4368,
+            "rate": 0.3290643362965195
+          },
+          {
+            "bin": "Sedan",
+            "n": 62442,
+            "misses": 12535,
+            "rate": 0.20074629255949522
+          }
+        ]
+      },
+      "complete_histogram": [
+        {
+          "bin": "0.1s",
+          "n": 1045,
+          "fraction": 0.5356227575602255
+        },
+        {
+          "bin": "0.2-0.4s",
+          "n": 658,
+          "fraction": 0.3372629420809841
+        },
+        {
+          "bin": "0.5-0.9s",
+          "n": 162,
+          "fraction": 0.08303434136340339
+        },
+        {
+          "bin": "1.0-1.9s",
+          "n": 56,
+          "fraction": 0.028703229113275244
+        },
+        {
+          "bin": ">=2s",
+          "n": 30,
+          "fraction": 0.015376729882111738
+        }
+      ],
+      "complete_duration_quantiles": {
+        "0.5": 0.1,
+        "0.9": 0.5,
+        "0.95": 0.9,
+        "0.99": 2.8500000000000005
+      },
+      "complete_max_s": 12.3,
+      "complete_missed_frame_shares": {
+        "single": 0.1817075291253695,
+        "ge1s": 0.3475917231785776,
+        "ge2s": 0.21544079290558163
+      },
+      "recording_rate_quantiles": {
+        "0.0": 0.009404388714733543,
+        "0.25": 0.1083832244799226,
+        "0.5": 0.19269016348587453,
+        "0.75": 0.3173648850365333,
+        "1.0": 0.5936599423631124
+      }
+    },
+    "pvrcnn": {
+      "frames": 75716,
+      "recordings": 58,
+      "tracks": 1199,
+      "stats": {
+        "frames": 75716.0,
+        "misses": 16994.0,
+        "d_exposure": 58270.0,
+        "d_to_m": 2963.0,
+        "m_exposure": 16130.0,
+        "m_to_d": 2768.0,
+        "segments": 1316.0,
+        "initial_misses": 669.0,
+        "all_missed_segments": 155.0,
+        "spells": 3632.0,
+        "left_censored": 669.0,
+        "right_censored": 864.0,
+        "both_censored": 155.0,
+        "complete": 2254.0,
+        "complete_frames": 6329.0,
+        "complete_single": 1287.0,
+        "complete_ge5": 255.0,
+        "complete_ge10": 90.0,
+        "complete_ge20": 33.0,
+        "known_onset": 2963.0,
+        "known_exposure": 10050.0
+      },
+      "metrics": {
+        "miss_rate": 0.22444397485339954,
+        "enter_probability": 0.05084949373605629,
+        "recovery_probability": 0.17160570365778052,
+        "initial_miss_rate": 0.5083586626139818,
+        "all_missed_segment_fraction": 0.11778115501519756,
+        "complete_mean_s": 0.28078970718722274,
+        "complete_single_fraction": 0.5709849157054127,
+        "complete_ge_0.5s": 0.11313220940550132,
+        "known_onset_ge_0.5s": 0.21865973825131838,
+        "complete_ge_1s": 0.03992901508429459,
+        "known_onset_ge_1s": 0.12691498041413074,
+        "complete_ge_2s": 0.014640638864241348,
+        "known_onset_ge_2s": 0.07843371970228942,
+        "recovery_age1": 0.48166167664670656,
+        "recovery_age2_5": 0.24870967741935485,
+        "recovery_age6_10": 0.09198113207547169,
+        "recovery_age11_plus": 0.026280771789753826
+      },
+      "bins": {
+        "range_m": [
+          {
+            "bin": "[0, 20)",
+            "n": 21967,
+            "misses": 6488,
+            "rate": 0.2953521190877225,
+            "recordings": 54
+          },
+          {
+            "bin": "[20, 40)",
+            "n": 23589,
+            "misses": 4267,
+            "rate": 0.18088939760057654,
+            "recordings": 58
+          },
+          {
+            "bin": "[40, 60)",
+            "n": 20656,
+            "misses": 3722,
+            "rate": 0.18018977536793185,
+            "recordings": 56
+          },
+          {
+            "bin": "[60, 80)",
+            "n": 9504,
+            "misses": 2517,
+            "rate": 0.26483585858585856,
+            "recordings": 52
+          }
+        ],
+        "bearing_deg": [
+          {
+            "bin": "[0, 5)",
+            "n": 26889,
+            "misses": 4361,
+            "rate": 0.16218528022611478,
+            "recordings": 58
+          },
+          {
+            "bin": "[5, 15)",
+            "n": 25309,
+            "misses": 5135,
+            "rate": 0.2028922517681457,
+            "recordings": 58
+          },
+          {
+            "bin": "[15, 30)",
+            "n": 11790,
+            "misses": 2891,
+            "rate": 0.2452078032230704,
+            "recordings": 56
+          },
+          {
+            "bin": "[30, 90)",
+            "n": 11728,
+            "misses": 4607,
+            "rate": 0.3928206002728513,
+            "recordings": 53
+          }
+        ],
+        "class_name": [
+          {
+            "bin": "BusOrTruck",
+            "n": 13274,
+            "misses": 3731,
+            "rate": 0.2810757872532771
+          },
+          {
+            "bin": "Sedan",
+            "n": 62442,
+            "misses": 13263,
+            "rate": 0.21240511194388392
+          }
+        ]
+      },
+      "complete_histogram": [
+        {
+          "bin": "0.1s",
+          "n": 1287,
+          "fraction": 0.5709849157054127
+        },
+        {
+          "bin": "0.2-0.4s",
+          "n": 712,
+          "fraction": 0.31588287488908606
+        },
+        {
+          "bin": "0.5-0.9s",
+          "n": 165,
+          "fraction": 0.07320319432120674
+        },
+        {
+          "bin": "1.0-1.9s",
+          "n": 57,
+          "fraction": 0.025288376220053237
+        },
+        {
+          "bin": ">=2s",
+          "n": 33,
+          "fraction": 0.014640638864241348
+        }
+      ],
+      "complete_duration_quantiles": {
+        "0.5": 0.1,
+        "0.9": 0.5,
+        "0.95": 0.8,
+        "0.99": 2.6
+      },
+      "complete_max_s": 17.1,
+      "complete_missed_frame_shares": {
+        "single": 0.2033496602938853,
+        "ge1s": 0.34239216305893505,
+        "ge2s": 0.2254700584610523
+      },
+      "recording_rate_quantiles": {
+        "0.0": 0.0,
+        "0.25": 0.10223413577232937,
+        "0.5": 0.1709732219050869,
+        "0.75": 0.38003757081217526,
+        "1.0": 0.7251655629139073
+      }
+    },
+    "l4dr": {
+      "frames": 75716,
+      "recordings": 58,
+      "tracks": 1199,
+      "stats": {
+        "frames": 75716.0,
+        "misses": 12167.0,
+        "d_exposure": 63097.0,
+        "d_to_m": 2061.0,
+        "m_exposure": 11303.0,
+        "m_to_d": 1763.0,
+        "segments": 1316.0,
+        "initial_misses": 566.0,
+        "all_missed_segments": 139.0,
+        "spells": 2627.0,
+        "left_censored": 566.0,
+        "right_censored": 864.0,
+        "both_censored": 139.0,
+        "complete": 1336.0,
+        "complete_frames": 3649.0,
+        "complete_single": 759.0,
+        "complete_ge5": 163.0,
+        "complete_ge10": 61.0,
+        "complete_ge20": 21.0,
+        "known_onset": 2061.0,
+        "known_exposure": 6181.0
+      },
+      "metrics": {
+        "miss_rate": 0.16069258809234507,
+        "enter_probability": 0.03266399353376547,
+        "recovery_probability": 0.15597628948066886,
+        "initial_miss_rate": 0.43009118541033436,
+        "all_missed_segment_fraction": 0.10562310030395136,
+        "complete_mean_s": 0.2731287425149701,
+        "complete_single_fraction": 0.5681137724550899,
+        "complete_ge_0.5s": 0.1220059880239521,
+        "known_onset_ge_0.5s": 0.2809517838658684,
+        "complete_ge_1s": 0.04565868263473054,
+        "known_onset_ge_1s": 0.1637271568776452,
+        "complete_ge_2s": 0.015718562874251496,
+        "known_onset_ge_2s": 0.08856565438256912,
+        "recovery_age1": 0.42736486486486486,
+        "recovery_age2_5": 0.2123352165725047,
+        "recovery_age6_10": 0.10053619302949061,
+        "recovery_age11_plus": 0.03322475570032573
+      },
+      "bins": {
+        "range_m": [
+          {
+            "bin": "[0, 20)",
+            "n": 21967,
+            "misses": 4516,
+            "rate": 0.20558109892110893,
+            "recordings": 54
+          },
+          {
+            "bin": "[20, 40)",
+            "n": 23589,
+            "misses": 3054,
+            "rate": 0.12946712450718556,
+            "recordings": 58
+          },
+          {
+            "bin": "[40, 60)",
+            "n": 20656,
+            "misses": 2755,
+            "rate": 0.13337529047250193,
+            "recordings": 56
+          },
+          {
+            "bin": "[60, 80)",
+            "n": 9504,
+            "misses": 1842,
+            "rate": 0.19381313131313133,
+            "recordings": 52
+          }
+        ],
+        "bearing_deg": [
+          {
+            "bin": "[0, 5)",
+            "n": 26889,
+            "misses": 2809,
+            "rate": 0.104466510468965,
+            "recordings": 58
+          },
+          {
+            "bin": "[5, 15)",
+            "n": 25309,
+            "misses": 3639,
+            "rate": 0.14378284404757202,
+            "recordings": 58
+          },
+          {
+            "bin": "[15, 30)",
+            "n": 11790,
+            "misses": 1854,
+            "rate": 0.15725190839694655,
+            "recordings": 56
+          },
+          {
+            "bin": "[30, 90)",
+            "n": 11728,
+            "misses": 3865,
+            "rate": 0.3295532060027285,
+            "recordings": 53
+          }
+        ],
+        "class_name": [
+          {
+            "bin": "BusOrTruck",
+            "n": 13274,
+            "misses": 3182,
+            "rate": 0.23971673949073377
+          },
+          {
+            "bin": "Sedan",
+            "n": 62442,
+            "misses": 8985,
+            "rate": 0.1438935331988085
+          }
+        ]
+      },
+      "complete_histogram": [
+        {
+          "bin": "0.1s",
+          "n": 759,
+          "fraction": 0.5681137724550899
+        },
+        {
+          "bin": "0.2-0.4s",
+          "n": 414,
+          "fraction": 0.30988023952095806
+        },
+        {
+          "bin": "0.5-0.9s",
+          "n": 102,
+          "fraction": 0.07634730538922156
+        },
+        {
+          "bin": "1.0-1.9s",
+          "n": 40,
+          "fraction": 0.029940119760479042
+        },
+        {
+          "bin": ">=2s",
+          "n": 21,
+          "fraction": 0.015718562874251496
+        }
+      ],
+      "complete_duration_quantiles": {
+        "0.5": 0.1,
+        "0.9": 0.5,
+        "0.95": 0.9,
+        "0.99": 2.2650000000000095
+      },
+      "complete_max_s": 7.4,
+      "complete_missed_frame_shares": {
+        "single": 0.20800219238147438,
+        "ge1s": 0.3252946012606193,
+        "ge2s": 0.1723759934228556
+      },
+      "recording_rate_quantiles": {
+        "0.0": 0.0033500837520938024,
+        "0.25": 0.06845010331369097,
+        "0.5": 0.1419992214423866,
+        "0.75": 0.2162865973353381,
+        "1.0": 0.48717948717948717
+      }
+    }
+  }
+}

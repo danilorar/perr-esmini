@@ -18,5 +18,9 @@ esmini-demo/*
 # Pipeline: compiled esmini and results stay local
 runtime/
 output/
-# Scenarios imported with import-tasc stay local (teacher data)
-pipeline/scenarios/local/
+
+# Local TASC scenarios and supplied sensor datasets are distributed separately.
+# Keep the scenario registry and calibration code in Git, not the data files.
+/pipeline/scenarios/data/
+/pipeline/sensor-data/
+.DS_Store

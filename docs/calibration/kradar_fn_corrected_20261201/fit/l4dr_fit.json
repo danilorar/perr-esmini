@@ -1,0 +1,469 @@
+{
+  "fits": {
+    "iid": {
+      "model": "iid",
+      "theta": [
+        0.17538977698835603
+      ],
+      "train_nll": 0.46433030116538365,
+      "optimizer_success": true,
+      "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "starts": 1,
+      "successful_starts": 1,
+      "parameters": {
+        "miss_rate": 0.17538977698835603,
+        "sensor_period_s": 0.1
+      }
+    },
+    "fixed_markov": {
+      "model": "fixed_markov",
+      "theta": [
+        0.23236510291654264,
+        0.13279454221903567
+      ],
+      "train_nll": 0.21077972268651848,
+      "optimizer_success": true,
+      "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "starts": 1,
+      "successful_starts": 1,
+      "parameters": {
+        "miss_rate": 0.23236510291654264,
+        "miss_mean_s": 0.7530429965642468,
+        "sensor_period_s": 0.1
+      }
+    },
+    "spatial_markov": {
+      "model": "spatial_markov",
+      "theta": [
+        0.018406505606466513,
+        0.2621848719758475,
+        0.2092622858903265,
+        0.16294839049654078,
+        0.0,
+        0.07062575038107768
+      ],
+      "train_nll": 0.197627284895703,
+      "optimizer_success": true,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "starts": 3,
+      "successful_starts": 3,
+      "parameters": {
+        "base_miss_rate": 0.018406505606466513,
+        "range_start_m": 20.0,
+        "angle_start_deg": 5.0,
+        "range_slope_per_m": 0.00524369743951695,
+        "angle_slope_per_deg": 0.00697540952967755,
+        "miss_mean_s": 0.61369124110571,
+        "recovery_range_decay_per_m": 0.0,
+        "recovery_angle_decay_per_deg": 0.002354191679369256,
+        "sensor_period_s": 0.1
+      }
+    }
+  },
+  "selected_by_validation": "spatial_markov",
+  "metrics": {
+    "train": {
+      "iid": {
+        "nll": 0.464330301165383,
+        "brier": 0.14462820311633076,
+        "transition_nll": 0.4565715901921291,
+        "free_expected_miss_rate": 0.1753897769883561,
+        "observed_miss_rate": 0.17538977698835603,
+        "capped_fraction": 0.0
+      },
+      "fixed_markov": {
+        "nll": 0.2107797226865188,
+        "brier": 0.05470656168529728,
+        "transition_nll": 0.20000787792378674,
+        "free_expected_miss_rate": 0.23236510291654258,
+        "observed_miss_rate": 0.17538977698835603,
+        "capped_fraction": 0.0
+      },
+      "spatial_markov": {
+        "nll": 0.19762728489570291,
+        "brier": 0.05291151558311456,
+        "transition_nll": 0.1871564257973807,
+        "free_expected_miss_rate": 0.18314442765873426,
+        "observed_miss_rate": 0.17538977698835603,
+        "capped_fraction": 0.02488652062364318
+      }
+    },
+    "validation": {
+      "iid": {
+        "nll": 0.37925004644937055,
+        "brier": 0.1089438306914715,
+        "transition_nll": 0.3734833192475477,
+        "free_expected_miss_rate": 0.17538977698835606,
+        "observed_miss_rate": 0.12042482225928201,
+        "capped_fraction": 0.0
+      },
+      "fixed_markov": {
+        "nll": 0.17891268492832135,
+        "brier": 0.045173363890575496,
+        "transition_nll": 0.17121335457094664,
+        "free_expected_miss_rate": 0.23236510291654258,
+        "observed_miss_rate": 0.12042482225928201,
+        "capped_fraction": 0.0
+      },
+      "spatial_markov": {
+        "nll": 0.16814489470338084,
+        "brier": 0.043698855665689804,
+        "transition_nll": 0.16078933725664205,
+        "free_expected_miss_rate": 0.17008298260603033,
+        "observed_miss_rate": 0.12042482225928201,
+        "capped_fraction": 0.009040638988852804
+      }
+    },
+    "test": {
+      "iid": {
+        "nll": 0.4091627242512153,
+        "brier": 0.12148981023124547,
+        "transition_nll": 0.40204199427078463,
+        "free_expected_miss_rate": 0.1753897769883561,
+        "observed_miss_rate": 0.13974950560316415,
+        "capped_fraction": 0.0
+      },
+      "fixed_markov": {
+        "nll": 0.1723137898535269,
+        "brier": 0.04238810631283422,
+        "transition_nll": 0.16192396733928235,
+        "free_expected_miss_rate": 0.23236510291654258,
+        "observed_miss_rate": 0.13974950560316415,
+        "capped_fraction": 0.0
+      },
+      "spatial_markov": {
+        "nll": 0.15735723262707224,
+        "brier": 0.04076141182508372,
+        "transition_nll": 0.1467183544384085,
+        "free_expected_miss_rate": 0.17832366843707956,
+        "observed_miss_rate": 0.13974950560316415,
+        "capped_fraction": 0.01999560536145902
+      }
+    }
+  },
+  "observed": {
+    "train": {
+      "rows": 50670,
+      "recordings": 35,
+      "segments": 904,
+      "miss_rate": 0.17538977698835603,
+      "transitions": {
+        "D_D": 40017,
+        "D_M": 1478,
+        "M_D": 1270,
+        "M_M": 7001
+      },
+      "enter_rate": 0.035618749246897216,
+      "recovery_rate": 0.153548543102406,
+      "transition_implied_miss_mean_s": 0.651259842519685,
+      "miss_runs": 1886,
+      "left_censored": 408,
+      "right_censored": 616,
+      "complete_runs": 963,
+      "complete_run_mean_s": 0.2636552440290758,
+      "complete_run_q90_s": 0.5
+    },
+    "validation": {
+      "rows": 11393,
+      "recordings": 11,
+      "segments": 159,
+      "miss_rate": 0.12042482225928201,
+      "transitions": {
+        "D_D": 9667,
+        "D_M": 268,
+        "M_D": 256,
+        "M_M": 1043
+      },
+      "enter_rate": 0.026975339708102668,
+      "recovery_rate": 0.19707467282525018,
+      "transition_implied_miss_mean_s": 0.507421875,
+      "miss_runs": 329,
+      "left_censored": 61,
+      "right_censored": 73,
+      "complete_runs": 202,
+      "complete_run_mean_s": 0.3183168316831684,
+      "complete_run_q90_s": 0.5
+    },
+    "test": {
+      "rows": 13653,
+      "recordings": 12,
+      "segments": 253,
+      "miss_rate": 0.13974950560316415,
+      "transitions": {
+        "D_D": 11352,
+        "D_M": 315,
+        "M_D": 237,
+        "M_M": 1496
+      },
+      "enter_rate": 0.026999228593468757,
+      "recovery_rate": 0.13675706866705137,
+      "transition_implied_miss_mean_s": 0.7312236286919832,
+      "miss_runs": 412,
+      "left_censored": 97,
+      "right_censored": 175,
+      "complete_runs": 171,
+      "complete_run_mean_s": 0.2730994152046784,
+      "complete_run_q90_s": 0.6000000000000001
+    }
+  },
+  "spatial_parameter_uncertainty": {
+    "method": "recording cluster percentile bootstrap; fixed hinges and model",
+    "repetitions": 100,
+    "successful": 100,
+    "intervals_95": {
+      "base_miss_rate": [
+        0.002350638922616598,
+        0.048728737750601825
+      ],
+      "range_start_m": [
+        20.0,
+        20.0
+      ],
+      "angle_start_deg": [
+        5.0,
+        5.0
+      ],
+      "range_slope_per_m": [
+        0.0039580668326332615,
+        0.006962847143467222
+      ],
+      "angle_slope_per_deg": [
+        0.006335418516672258,
+        0.007371713742161934
+      ],
+      "miss_mean_s": [
+        0.5127115849806616,
+        0.7222136567417791
+      ],
+      "recovery_range_decay_per_m": [
+        0.0,
+        0.0
+      ],
+      "recovery_angle_decay_per_deg": [
+        0.0,
+        0.006600435147476006
+      ],
+      "sensor_period_s": [
+        0.1,
+        0.1
+      ]
+    }
+  },
+  "heldout_recording_bootstrap_95": {
+    "missed": [
+      0.07859323519673457,
+      0.22339542646450933
+    ],
+    "iid": [
+      0.3144989318528182,
+      0.5386382471169567
+    ],
+    "fixed_markov": [
+      0.13345634698610997,
+      0.22000210225741976
+    ],
+    "spatial_markov": [
+      0.11928495319136177,
+      0.20504194949421056
+    ],
+    "spatial_minus_fixed_nll": [
+      -0.019752290417299773,
+      -0.010199519208787462
+    ]
+  },
+  "sensitivity": {
+    "missed_iou_0.3": {
+      "test": 0.11784955687394712,
+      "train": 0.15243733964870732,
+      "validation": 0.1050645132976389
+    },
+    "missed_iou_0.5": {
+      "test": 0.13974950560316415,
+      "train": 0.17538977698835603,
+      "validation": 0.12042482225928201
+    },
+    "missed_iou_0.7": {
+      "test": 0.2671207793159013,
+      "train": 0.32802447207420565,
+      "validation": 0.23242341788817694
+    },
+    "missed_score_0.3": {
+      "test": 0.13974950560316415,
+      "train": 0.17538977698835603,
+      "validation": 0.12042482225928201
+    },
+    "missed_score_0.5": {
+      "test": 0.16479894528675015,
+      "train": 0.2127886323268206,
+      "validation": 0.15298867725796542
+    },
+    "missed_score_0.7": {
+      "test": 0.2010547132498352,
+      "train": 0.2652654430629564,
+      "validation": 0.20898797507241287
+    },
+    "missed_center_2m": {
+      "test": 0.11440709001684611,
+      "train": 0.15608841523583974,
+      "validation": 0.10383568858070745
+    },
+    "missed_class_agnostic": {
+      "test": 0.13513513513513514,
+      "train": 0.15245707519242155,
+      "validation": 0.07083296761169139
+    }
+  },
+  "training_match_residual_quantiles": {
+    "dx": {
+      "0.05": -0.41498920728530847,
+      "0.5": -0.0015921518248518396,
+      "0.95": 0.4033354352182529
+    },
+    "dy": {
+      "0.05": -0.2712105712404049,
+      "0.5": -0.022258399279508012,
+      "0.95": 0.24702142758526993
+    },
+    "dz": {
+      "0.05": 0.24779984060779356,
+      "0.5": 0.7113604336122245,
+      "0.95": 1.1942952459480505
+    },
+    "yaw_error_mod_pi": {
+      "0.05": 0.0013260954975953252,
+      "0.5": 0.016063758549583973,
+      "0.95": 0.09575800154426349
+    },
+    "match_iou": {
+      "0.05": 0.5940702346722049,
+      "0.5": 0.8245470209482468,
+      "0.95": 0.9428660532252084
+    },
+    "iou3d_raw": {
+      "0.05": 0.1775758327140602,
+      "0.5": 0.4211701649613887,
+      "0.95": 0.6037667940175098
+    }
+  },
+  "nonempty_only": {
+    "fit": {
+      "model": "spatial_markov",
+      "theta": [
+        0.022422310553404035,
+        0.25967635673636547,
+        0.2076670673699089,
+        0.14788946499429317,
+        0.0,
+        0.014305420992348081
+      ],
+      "train_nll": 0.1885057354599167,
+      "optimizer_success": true,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "starts": 3,
+      "successful_starts": 3,
+      "parameters": {
+        "base_miss_rate": 0.022422310553404035,
+        "range_start_m": 20.0,
+        "angle_start_deg": 5.0,
+        "range_slope_per_m": 0.005193527134727309,
+        "angle_slope_per_deg": 0.006922235578996963,
+        "miss_mean_s": 0.6761806867301795,
+        "recovery_range_decay_per_m": 0.0,
+        "recovery_angle_decay_per_deg": 0.0004768473664116027,
+        "sensor_period_s": 0.1
+      }
+    },
+    "observed": {
+      "train": {
+        "rows": 49907,
+        "recordings": 35,
+        "segments": 1166,
+        "miss_rate": 0.16278277596329171,
+        "transitions": {
+          "D_D": 40017,
+          "D_M": 1323,
+          "M_D": 1142,
+          "M_M": 6259
+        },
+        "enter_rate": 0.03200290275761974,
+        "recovery_rate": 0.1543034725037157,
+        "transition_implied_miss_mean_s": 0.6480735551663748,
+        "miss_runs": 1865,
+        "left_censored": 542,
+        "right_censored": 723,
+        "complete_runs": 816,
+        "complete_run_mean_s": 0.2589460784313726,
+        "complete_run_q90_s": 0.5
+      },
+      "validation": {
+        "rows": 11289,
+        "recordings": 11,
+        "segments": 200,
+        "miss_rate": 0.1123217291168394,
+        "transitions": {
+          "D_D": 9667,
+          "D_M": 227,
+          "M_D": 222,
+          "M_M": 973
+        },
+        "enter_rate": 0.022943197897715786,
+        "recovery_rate": 0.18577405857740587,
+        "transition_implied_miss_mean_s": 0.5382882882882883,
+        "miss_runs": 295,
+        "left_censored": 68,
+        "right_censored": 73,
+        "complete_runs": 164,
+        "complete_run_mean_s": 0.32439024390243903,
+        "complete_run_q90_s": 0.5
+      },
+      "test": {
+        "rows": 13467,
+        "recordings": 12,
+        "segments": 314,
+        "miss_rate": 0.12786812207618622,
+        "transitions": {
+          "D_D": 11352,
+          "D_M": 288,
+          "M_D": 220,
+          "M_M": 1293
+        },
+        "enter_rate": 0.024742268041237112,
+        "recovery_rate": 0.14540647719762062,
+        "transition_implied_miss_mean_s": 0.6877272727272727,
+        "miss_runs": 429,
+        "left_censored": 141,
+        "right_censored": 209,
+        "complete_runs": 157,
+        "complete_run_mean_s": 0.2630573248407644,
+        "complete_run_q90_s": 0.6000000000000001
+      }
+    },
+    "metrics": {
+      "train": {
+        "nll": 0.18850573545991675,
+        "brier": 0.05064211669083289,
+        "transition_nll": 0.17332699441297805,
+        "free_expected_miss_rate": 0.18518836952604256,
+        "observed_miss_rate": 0.16278277596329171,
+        "capped_fraction": 0.024024685915803395
+      },
+      "validation": {
+        "nll": 0.15353050375903238,
+        "brier": 0.03923125464379683,
+        "transition_nll": 0.14448848404351142,
+        "free_expected_miss_rate": 0.17268762783366529,
+        "observed_miss_rate": 0.1123217291168394,
+        "capped_fraction": 0.008415271503233237
+      },
+      "test": {
+        "nll": 0.15463019910397213,
+        "brier": 0.04057568445252074,
+        "transition_nll": 0.13773215011853351,
+        "free_expected_miss_rate": 0.18015209573823607,
+        "observed_miss_rate": 0.12786812207618622,
+        "capped_fraction": 0.017969852231380413
+      }
+    }
+  },
+  "deployment_status": "not promoted; retain existing simulation defaults"
+}

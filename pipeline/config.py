@@ -4,7 +4,7 @@ import copy
 from . import controllers, errors, scenarios
 
 DEFAULT = {
-    'scenario': 'gidas_1549178',
+    'scenario': 'rear_end_car_car_1549178',
     'controller': 'hidrive',
     'errors': [],                       # error plugins in the order they run; see errors/__init__.py
     'seed': 42,
@@ -40,5 +40,8 @@ def validate(raw):
     if c['seed_scope'] not in ('scenario', 'shared'):
         raise ValueError('seed_scope: must be "scenario" or "shared"')
     c['errors'] = errors.validate(c['errors'], c)
+    if controllers.get(c['controller']).backend == 'native_aeb':
+        from .native_aeb import sensor_period
+        sensor_period(c)
     c['duration_s'] = scenario.duration(c['dt_s'])
     return c

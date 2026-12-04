@@ -1,4 +1,4 @@
-"""Command line: python -m pipeline setup | run | grid | list | replay | import-tasc | fit-kradar"""
+"""Command line: python -m pipeline setup | run | grid | list | replay"""
 import argparse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,6 +12,11 @@ from .common import ENGINE, OUTPUT, REPLAYER, read_json
 def command_setup(args):
     from .engine.build import build
     build(with_controllers=not args.without_controllers, cmake=args.cmake, jobs=args.jobs)
+
+
+def command_setup_native(args):
+    from .native_aeb import build
+    build(args.engine_home)
 
 
 def command_run(args):
@@ -34,31 +39,14 @@ def command_list(_):
     print('Controllers:   ', ', '.join(controllers.all_controllers()))
     print('Error plugins: ', ', '.join(errors.all_plugins()))
     print('Scenarios:     ', ', '.join(scenarios.all_scenarios()))
-    local = scenarios.local_scenarios()
-    if local:
-        groups = {}
-        for key in local:
-            groups[key.rsplit('_', 1)[0]] = groups.get(key.rsplit('_', 1)[0], 0) + 1
-        print('Local:         ', ', '.join(f'{group}_* ({count})' for group, count in groups.items()))
 
 
-def command_import_tasc(args):
-    from . import scenarios
-    from .scenarios.tasc import import_folder
-    rows = import_folder(args.folder, scenarios.LOCAL, bicycle=args.bicycle)
-    for row in rows:
-        if row['status'] != 'imported':
-            print(f'skipped {row["group"]} {row["case"]}: {row["reason"]}')
-    done = [row for row in rows if row['status'] == 'imported']
-    print(f'{len(done)} of {len(rows)} imported into {scenarios.LOCAL}; report: import_report.csv there.')
-
-
-def command_fit_kradar(args):
-    from .fit_kradar import compare_with_shared, run
-    summary = run(args.data, args.meta, args.detectors, args.output or OUTPUT / 'kradar' / 'fit',
-                  check=not args.other_data)
-    print(f'Parameters and checks in {summary.parent}; read {summary.name} first.')
-    print(compare_with_shared(summary.parent / 'parameters.json'))
+def command_cone(args):
+    try:
+        from .visualization.cone import render
+    except ModuleNotFoundError as error:
+        raise RuntimeError('Install video dependencies: pip install -r pipeline/visualization/requirements.txt') from error
+    render(args)
 
 
 def command_replay(args):
@@ -81,6 +69,10 @@ def main():
     setup.add_argument('--without-controllers', action='store_true', help=argparse.SUPPRESS)
     setup.set_defaults(function=command_setup)
 
+    native = commands.add_parser('setup-native-aeb', help='build the native AEB runner using an ABI-2 esmini distribution')
+    native.add_argument('--engine-home', type=Path, help='existing v3.8.1 distribution with accsim_bridge.json; copied into runtime')
+    native.set_defaults(function=command_setup_native)
+
     run = commands.add_parser('run', help='run one simulation from a configuration file')
     run.add_argument('config')
     run.add_argument('--output', help='results folder (must not exist); default output/runs/...')
@@ -96,20 +88,20 @@ def main():
 
     commands.add_parser('list', help='show controllers, error plugins and scenarios').set_defaults(function=command_list)
 
-    tasc = commands.add_parser('import-tasc', help='convert TASC case folders into local scenarios (not in Git)')
-    tasc.add_argument('folder', help='folder with "Cut-in", "Rear-end car-car" and/or "Rear-end car-cyclist"')
-    tasc.add_argument('--bicycle', action='store_true',
-                      help='also write each cyclist case as tasc_bicycle_*, with object_2 as a bicycle-sized box')
-    tasc.set_defaults(function=command_import_tasc)
-
-    fit = commands.add_parser('fit-kradar', help='fit error parameters from K-Radar reference and detector boxes')
-    fit.add_argument('data', help='folder with reference/kradar_P3.parquet and candidates/kradar_<detector>.parquet')
-    fit.add_argument('--meta', help='folder with K-Radar train.txt, test.txt and sequences.csv; default pipeline/kradar/meta')
-    fit.add_argument('--detectors', nargs='+', default=['asf', 'pvrcnn'])
-    fit.add_argument('--output', help='results folder; default output/kradar/fit')
-    fit.add_argument('--other-data', action='store_true',
-                     help='fit tables that differ from the sha256 sums in pipeline/kradar/tables.sha256')
-    fit.set_defaults(function=command_fit_kradar)
+    cone = commands.add_parser('cone', help='render saved motion with the logged detection dropout cone')
+    cone.add_argument('run', type=Path, help='single pipeline run folder, with truth.csv')
+    cone.add_argument('--output', type=Path, required=True)
+    cone.add_argument('--visual-runtime', type=Path, help='graphics-enabled esmini 3.8.1 folder; or TME180_VISUAL_RUNTIME')
+    cone.add_argument('--target', help='target object; required for multi-target scenes')
+    cone.add_argument('--detection-plugin', help='name of the detection plugin when several are configured')
+    cone.add_argument('--fps', type=int, default=50)
+    cone.add_argument('--width', type=int, default=1280)
+    cone.add_argument('--view-width-m', type=float, default=38)
+    cone.add_argument('--road-angle-deg', type=float, default=14)
+    cone.add_argument('--cone-range-m', type=float, default=24)
+    cone.add_argument('--cone-fov-deg', type=float, default=40)
+    cone.add_argument('--preview', action='store_true')
+    cone.set_defaults(function=command_cone)
 
     replay = commands.add_parser('replay', help='watch a finished single run in the esmini replayer')
     replay.add_argument('run', help='results folder of the run')

@@ -60,6 +60,7 @@ PUBLIC_EDITS = [
 
 def controller_edits(selected):
     """Registration edits for the selected controllers."""
+    selected = [c for c in selected if c.backend == 'esmini']
     if not selected:
         return []
     includes = ''.join(f'\n#include "{c.header}"' for c in selected)
@@ -226,7 +227,7 @@ def install_binaries():
 
 
 def build(*, with_controllers=True, cmake=None, jobs=None):
-    selected = list(controller_registry.all_controllers().values()) if with_controllers else []
+    selected = [c for c in controller_registry.all_controllers().values() if c.backend == 'esmini'] if with_controllers else []
     cmake = find_cmake(cmake)
     jobs = jobs or max(2, (os.cpu_count() or 4) - 1)
     # Without controllers no controller source is involved, so that log is safe to share with anyone.
