@@ -1,7 +1,7 @@
 {
   "name": "oat_sanity",
-  "description": "One-at-a-time sanity check: which error parameters actually change collision rate? Each parameter swept at 0x (off), 1x (K-Radar PV-RCNN fitted) and 3x (severe), fixing the rest at the fitted values. 5 NCAP scenarios, 1 seed. 65 runs (~90 s).",
-  "scenarios": ["ncap_ccrs_50", "ncap_ccrb_50", "ncap_ccrm_50", "ncap_cbna_50", "ncap_cbla_50"],
+  "description": "One-at-a-time sanity check: which error parameters change collision rate, and does it depend on the controller? Each parameter swept at 0x/1x/3x across all 4 controllers. 5 TASC scenarios, 1 seed. 260 runs (~6 min).",
+  "scenarios": ["tasc_car_1554254", "tasc_car_1554558", "tasc_car_1554943", "tasc_car_1549178", "tasc_car_1554431"],
   "base": {
     "controller": "hidrive",
     "errors": [
@@ -53,26 +53,39 @@
     {
       "name": "no_error",
       "set": {"errors": []},
+      "vary": {"controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"]},
       "seeds": [1]
     },
     {
       "name": "miss_rate",
-      "vary": {"errors.detection_spatial_v1.base_miss_rate": [0.0, 0.12121341349296892, 0.36364024047890676]},
+      "vary": {
+        "controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"],
+        "errors.detection_spatial_v1.base_miss_rate": [0.0, 0.12121341349296892, 0.36364024047890676]
+      },
       "seeds": [1]
     },
     {
       "name": "spread_scale",
-      "vary": {"errors.fitted.spread_scale": [0.0, 1.0, 3.0]},
+      "vary": {
+        "controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"],
+        "errors.fitted.spread_scale": [0.0, 1.0, 3.0]
+      },
       "seeds": [1]
     },
     {
       "name": "burst_duration",
-      "vary": {"errors.detection_spatial_v1.miss_mean_s": [0.1, 0.7959678510910106, 2.3879035532730318]},
+      "vary": {
+        "controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"],
+        "errors.detection_spatial_v1.miss_mean_s": [0.1, 0.7959678510910106, 2.3879035532730318]
+      },
       "seeds": [1]
     },
     {
       "name": "size",
-      "vary": {"errors.size_bearing.length_sigma_ref": [0.0, 0.08235932154576717, 0.24707796463730151]},
+      "vary": {
+        "controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"],
+        "errors.size_bearing.length_sigma_ref": [0.0, 0.08235932154576717, 0.24707796463730151]
+      },
       "seeds": [1]
     }
   ]

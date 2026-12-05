@@ -23,6 +23,12 @@
     "group": "ncap_vru_cb",
     "ego": "Ego"
   },
+  "ncap_ccftap": {
+    "title": "NCAP CCFtap 10/30 kph",
+    "file": "ncap_ccftap.xosc",
+    "group": "ncap_ccf",
+    "ego": "Ego"
+  },
   "ncap_ccrb_50": {
     "title": "NCAP CCRb 50 kph",
     "file": "ncap_ccrb_50.xosc",
@@ -1160,41 +1166,5 @@
     "case": "1624263",
     "source": "C_original_1624263.xosc",
     "source_sha1": "1d67a4573eadaa71763d71099954d51f0bc1e11f"
-  },
-  "ncap_cbfa_60": {
-    "title": "NCAP CBFA 60 kph",
-    "file": "ncap_cbfa_60.xosc",
-    "group": "ncap_vru_cb",
-    "ego": "Ego"
-  },
-  "ncap_cbfa_70": {
-    "title": "NCAP CBFA 70 kph",
-    "file": "ncap_cbfa_70.xosc",
-    "group": "ncap_vru_cb",
-    "ego": "Ego"
-  },
-  "ncap_cbla_60": {
-    "title": "NCAP CBLA 60 kph",
-    "file": "ncap_cbla_60.xosc",
-    "group": "ncap_vru_cb",
-    "ego": "Ego"
-  },
-  "ncap_cbla_70": {
-    "title": "NCAP CBLA 70 kph",
-    "file": "ncap_cbla_70.xosc",
-    "group": "ncap_vru_cb",
-    "ego": "Ego"
-  },
-  "ncap_cbna_60": {
-    "title": "NCAP CBNA 60 kph",
-    "file": "ncap_cbna_60.xosc",
-    "group": "ncap_vru_cb",
-    "ego": "Ego"
-  },
-  "ncap_cbna_70": {
-    "title": "NCAP CBNA 70 kph",
-    "file": "ncap_cbna_70.xosc",
-    "group": "ncap_vru_cb",
-    "ego": "Ego"
   }
 }
