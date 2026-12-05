@@ -1,0 +1,48 @@
+{
+  "scenario": "rear_end_car_car_1549178",
+  "controller": "hidrive",
+  "seed": 1,
+  "errors": [
+    {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.049912435221420484,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.004794967007385751,
+      "angle_slope_per_deg": 0.008714584530144903,
+      "miss_mean_s": 0.6470890770341654,
+      "recovery_range_decay_per_m": 0.00688293604190034,
+      "recovery_angle_decay_per_deg": 0.015292910532573343,
+      "sensor_period_s": 0.1
+    },
+    {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_object"
+    },
+    {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [-0.00282020064703381, 0.0, 0.0, 0.0],
+      "length_sigma_ref": 0.07826217473793448,
+      "length_sigma_log": [0.0, 0.0, 0.0, 0.0],
+      "width_mu": [0.015029135867718734, 0.0, 0.0, 0.0],
+      "width_sigma_ref": 0.10392344383251147,
+      "width_sigma_log": [0.0, 0.0, 0.0, 0.0],
+      "correlation_time_s": 12.02935951667177,
+      "length_width_correlation": 0.5653097561646354
+    },
+    {
+      "type": "classify",
+      "profile": "asf"
+    }
+  ]
+}

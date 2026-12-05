@@ -13,6 +13,14 @@ Teammates use Windows and macOS; this machine is Linux.
 - `README.md`: setup, running one simulation or a grid, error plugin settings, file map.
 - `docs/EXTENDING.md`: adding an error plugin, a controller or a scenario.
 - `docs/EXPERIMENTS.md`: protocol and log of every grid. Add a row for every grid you run.
+- `configs/kradar_fitted/README.md`: the fully K-Radar fitted baseline configs (one per detector: ASF, PV-RCNN, L4DR). **Start here** when running the fitted baseline — do not hand-write fitted parameter values, read them from these configs.
+
+## K-Radar fitted baseline — key facts for agents
+`main` has parameters fitted from two contributions merged together:
+- **Detection** (spatial miss rate, grows with range + angle): fitted by April, values in `docs/calibration/kradar_detection_partial_20261204/`
+- **Range error (OU), lateral error, angle factor, size, classification**: fitted by Aron-dev branch, values in `pipeline/kradar/parameters.json`
+
+The three configs in `configs/kradar_fitted/` are the authoritative combination of both fits. Never mix parameter values from different detectors across plugins (e.g. ASF detection slopes with PV-RCNN OU values).
 
 ## Commands
 - `source .venv/bin/activate`
