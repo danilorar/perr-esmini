@@ -1,6 +1,11 @@
 """Scenarios: OpenSCENARIO files in data/, listed in scenarios.json.
 
-To add one, put the .xosc and its .xodr (same name) in data/ and add a line to scenarios.json. The file needs:
+Shared scenarios (3 TASC fixtures) live in data/ and scenarios.json.
+Imported scenarios (TASC + NCAP) live in imported/ and imported/scenarios.json —
+run "python -m pipeline import-tasc" or "python -m pipeline import-ncap" to populate them.
+
+To add a shared scenario, put the .xosc and its .xodr (same name) in data/ and add a line to
+scenarios.json. The file needs:
 - an ego ("ego" in scenarios.json, default object_1) with an ObjectController and an ActivateControllerAction in Init;
 - a storyboard StopTrigger with a SimulationTimeCondition (rule greaterThan).
 The active TASC cases use category-prefixed IDs. Historical outputs use gidas_* IDs.
@@ -15,6 +20,7 @@ import xml.etree.ElementTree as ET
 from ..common import read_json
 
 FOLDER = Path(__file__).resolve().parent
+LOCAL = FOLDER / 'imported'
 
 
 @dataclass(frozen=True)
@@ -56,11 +62,15 @@ class Scenario:
         return {p.get('name'): p.get('value') for p in properties.findall('Property')} if properties is not None else {}
 
 
-def load(key, entry):
-    source = FOLDER / 'data' / entry['file']
-    if not source.exists():
+def load(key, entry, folder=None):
+    if folder is None:
+        folder = FOLDER / 'data'
+    folder = Path(folder)
+    source = folder / entry['file']
+    if not source.exists() and folder == FOLDER / 'data':
+        # Legacy fallback: TASC imported files use a different naming scheme than data/
         case_id = Path(entry['file']).stem.replace('C_original_', '').rstrip('_s')
-        matches = list((FOLDER / 'imported').glob(f'*{case_id}.xosc'))
+        matches = list(LOCAL.glob(f'*{case_id}.xosc'))
         if matches:
             source = matches[0]
     root = ET.parse(source).getroot()
@@ -82,17 +92,34 @@ def all_scenarios():
     return read_json(FOLDER / 'scenarios.json')
 
 
-@lru_cache(maxsize=None)
-def get(key):
-    entries = all_scenarios()
-    if key not in entries:
-        raise ValueError(f'Unknown scenario {key!r}. Available: {", ".join(entries)}')
-    return load(key, entries[key])
+def local_scenarios():
+    """Imported scenarios (TASC + NCAP) in imported/scenarios.json, or {} when none were imported."""
+    path = LOCAL / 'scenarios.json'
+    return read_json(path) if path.is_file() else {}
 
 
 def known():
-    """Every scenario available: shared scenarios from scenarios.json."""
-    return {key: (entry, FOLDER / 'data') for key, entry in all_scenarios().items()}
+    """Every scenario: shared from scenarios.json, then imported from imported/scenarios.json."""
+    found = {key: (entry, FOLDER / 'data') for key, entry in all_scenarios().items()}
+    for key, entry in local_scenarios().items():
+        if key in found:
+            raise ValueError(f'{key}: an imported scenario has the name of a shared one.')
+        found[key] = (entry, LOCAL)
+    return found
+
+
+def get(key):
+    entries = known()
+    if key not in entries:
+        shared = ', '.join(all_scenarios())
+        extra = (f' and {len(entries) - len(all_scenarios())} imported ones'
+                 if len(entries) > len(all_scenarios()) else '')
+        raise ValueError(
+            f'Unknown scenario {key!r}. Available: {shared}{extra}. '
+            f'Run "python -m pipeline import-tasc" or "python -m pipeline import-ncap" to add more.'
+        )
+    entry, folder = entries[key]
+    return load(key, entry, folder)
 
 
 def match(names):
