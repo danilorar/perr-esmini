@@ -16,16 +16,16 @@ Which scenario groups are a valid, meaningful test of each controller.
 | Scenario group | N | HiDrive | ACC | ALKS_R157SM | ECE_ALKS_RefDriver |
 |---|---:|:---:|:---:|:---:|:---:|
 | `tasc_car_*` — rear-end C2C (TASC) | 98 | ✓ | ✓ | ✓ | ✓ |
-| `tasc_cyclist_*` — rear-end C2VRU (TASC) | 21 | ✓ | ✗ | ✓ | ✓ |
+| `tasc_cyclist_*` — rear-end C2VRU (TASC) | 21 | ✓ | ✓ | ✓ | ✓ |
 | `ncap_ccr` — CCRs + CCRb + CCRm (50 kph) | 3 | ✓ | ✓ | ✓ | ✓ |
-| `ncap_vru_cb` — CBNA + CBNAO + CBFA + CBLA | 4 | ✓ | ✗ | ✓ | ✓ |
-| **Total** | **126** | 126 | 101 | 126 | 126 |
+| `ncap_vru_cb` — CBNA + CBNAO + CBFA + CBLA | 4 | ✓ | ✓ | ✓ | ✓ |
+| **Total** | **126** | 126 | 126 | 126 | 126 |
 
 **Notes:**
 - `tasc_bicycle_*` (21) are the same cases as `tasc_cyclist_*` with object_2 resized to bicycle
   dimensions; run them in place of `tasc_cyclist_*` only when investigating object-size error effects.
-- ACC is included on C2C scenarios to show the collision rate *without* AEB — a meaningful contrast.
-- ACC is excluded from C2VRU scenarios because the target is not in the following lane.
+- ACC runs on all 126 scenarios; on C2VRU it has no AEB so collision rate will be near 100% —
+  useful as a no-AEB reference rather than a capability test.
 - ECE_ALKS_RefDriver always has a 1.15 s braking delay; it is used as the human-driver baseline
   against ALKS, not as a safety system.
 
@@ -83,18 +83,14 @@ HiDrive, and how far does the ECE reference driver fall behind?
 |---|---|
 | Config | `configs/kradar_fitted/baseline_pvrcnn.json` (fixed) |
 | Controllers | HiDrive, ACC, ALKS_R157SM, ECE_ALKS_RefDriver |
-| Scenarios | Per mapping table above (ACC excluded from C2VRU) |
-| | `tasc_car_*` (98) × 4 controllers |
-| | `tasc_cyclist_*` (21) × 3 controllers (no ACC) |
-| | `ncap_ccr` (3) × 4 controllers |
-| | `ncap_vru_cb` (4) × 3 controllers (no ACC) |
+| Scenarios | All 126 × 4 controllers |
 | Seeds | 5 per scenario |
-| Run count | (98×4 + 21×3 + 3×4 + 4×3) × 5 seeds = **2 395 runs** |
+| Run count | 126 × 4 controllers × 5 seeds = **2 520 runs** |
 | Metrics | Collision rate, impact speed (kph), TTC at first brake |
 | Status | `planned` |
 
 ---
 
-**Total across all three experiments: ~6 175 runs.**
+**Total across all three experiments: ~6 300 runs.**
 
 <!-- Add new experiments below this line -->
