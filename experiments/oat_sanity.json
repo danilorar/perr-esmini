@@ -1,0 +1,79 @@
+{
+  "name": "oat_sanity",
+  "description": "One-at-a-time sanity check: which error parameters actually change collision rate? Each parameter swept at 0x (off), 1x (K-Radar PV-RCNN fitted) and 3x (severe), fixing the rest at the fitted values. 5 NCAP scenarios, 1 seed. 65 runs (~90 s).",
+  "scenarios": ["ncap_ccrs_50", "ncap_ccrb_50", "ncap_ccrm_50", "ncap_cbna_50", "ncap_cbla_50"],
+  "base": {
+    "controller": "hidrive",
+    "errors": [
+      {
+        "type": "detection_spatial_v1",
+        "base_miss_rate": 0.12121341349296892,
+        "range_start_m": 20.0,
+        "angle_start_deg": 5.0,
+        "range_slope_per_m": 0.0021315402580081052,
+        "angle_slope_per_deg": 0.005745856346974523,
+        "miss_mean_s": 0.7959678510910106,
+        "recovery_range_decay_per_m": 0.0,
+        "recovery_angle_decay_per_deg": 0.010398870988912064,
+        "sensor_period_s": 0.1
+      },
+      {
+        "type": "fitted",
+        "profile": "pvrcnn",
+        "condition": "range",
+        "spread_scale": 1.0,
+        "misses_from": "earlier_plugin",
+        "lateral_error": true,
+        "angle_factor": true,
+        "lost_target": "predict",
+        "lost_target_motion": "frozen",
+        "lost_target_distance": "frozen_object"
+      },
+      {
+        "type": "size_bearing",
+        "keep": "near_end",
+        "range_coupling": "none",
+        "only_correct_class": false,
+        "length_mu": [-0.006757234240523495, 0.0, 0.0, 0.0],
+        "length_sigma_ref": 0.08235932154576717,
+        "length_sigma_log": [0.0, 0.0, 0.0, 0.0],
+        "width_mu": [0.01710359605464916, 0.0, 0.0, 0.0],
+        "width_sigma_ref": 0.10561710634255134,
+        "width_sigma_log": [0.0, 0.0, 0.0, 0.0],
+        "correlation_time_s": 10.978793832202644,
+        "length_width_correlation": 0.47674044760455253
+      },
+      {
+        "type": "classify",
+        "profile": "pvrcnn"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "no_error",
+      "set": {"errors": []},
+      "seeds": [1]
+    },
+    {
+      "name": "miss_rate",
+      "vary": {"errors.detection_spatial_v1.base_miss_rate": [0.0, 0.12121341349296892, 0.36364024047890676]},
+      "seeds": [1]
+    },
+    {
+      "name": "spread_scale",
+      "vary": {"errors.fitted.spread_scale": [0.0, 1.0, 3.0]},
+      "seeds": [1]
+    },
+    {
+      "name": "burst_duration",
+      "vary": {"errors.detection_spatial_v1.miss_mean_s": [0.1, 0.7959678510910106, 2.3879035532730318]},
+      "seeds": [1]
+    },
+    {
+      "name": "size",
+      "vary": {"errors.size_bearing.length_sigma_ref": [0.0, 0.08235932154576717, 0.24707796463730151]},
+      "seeds": [1]
+    }
+  ]
+}
