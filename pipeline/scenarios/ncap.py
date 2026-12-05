@@ -155,7 +155,8 @@ def import_ncap(files=None, target=None):
         files = [(key, title, group, SINGLE / fname) for key, title, group, fname in SCENARIOS]
 
     registry_path = target / 'scenarios.json'
-    registry = read_json(registry_path) if registry_path.is_file() else {}
+    registry = {k: v for k, v in (read_json(registry_path) if registry_path.is_file() else {}).items()
+                if not k.startswith('ncap_')}
 
     for key, title, group, xosc_path in files:
         xosc_path = Path(xosc_path)
