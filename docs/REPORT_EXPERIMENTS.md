@@ -73,24 +73,31 @@ performance degradation? Which detector's errors are most dangerous?
 
 ---
 
-## 3 — Controller comparison (HiDrive vs ACC vs ALKS vs ECE)
+## 3 — Controller robustness sweep
 
-**Question:** Given K-Radar errors (PV-RCNN baseline), how does the choice
-of controller affect collision rate and impact speed? Does ALKS outperform
-HiDrive, and how far does the ECE reference driver fall behind?
+**Question:** How much perception degradation can each controller tolerate
+before it fails? The K-Radar fitted miss rate is the reference point on the
+curve — how much margin does each controller have above it?
+
+The sweep varies the miss rate multiplier applied to the PV-RCNN base miss
+rate (12.1%). All other error components (OU range error, lateral, size,
+classify) stay fixed at the PV-RCNN fitted values throughout.
 
 | Field | Value |
 |---|---|
-| Config | `configs/kradar_fitted/baseline_pvrcnn.json` (fixed) |
+| Base config | `configs/kradar_fitted/baseline_pvrcnn.json` |
 | Controllers | HiDrive, ACC, ALKS_R157SM, ECE_ALKS_RefDriver |
-| Scenarios | All 126 × 4 controllers |
-| Seeds | 5 per scenario |
-| Run count | 126 × 4 controllers × 5 seeds = **2 520 runs** |
-| Metrics | Collision rate, impact speed (kph), TTC at first brake |
+| Scenarios | All 126 |
+| Sweep | Miss rate multiplier: 0×, 0.5×, **1× (K-Radar reference)**, 2×, 4× |
+| | → miss rates: 0%, ~6%, ~12% (fitted), ~24%, ~48% |
+| Seeds | 3 per scenario |
+| Run count | 126 × 4 controllers × 5 levels × 3 seeds = **7 560 runs** |
+| Metrics | Collision rate vs miss rate multiplier (curve per controller) |
+| Key result | Threshold multiplier at which collision rate exceeds 50%; margin above 1× |
 | Status | `planned` |
 
 ---
 
-**Total across all three experiments: ~6 300 runs.**
+**Total across all three experiments: ~11 340 runs.**
 
 <!-- Add new experiments below this line -->
