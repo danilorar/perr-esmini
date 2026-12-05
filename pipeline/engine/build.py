@@ -59,16 +59,21 @@ PUBLIC_EDITS = [
 
 
 def controller_edits(selected):
-    """Registration edits for the selected controllers."""
+    """Registration edits for the selected controllers.
+
+    Controllers with an empty header are built into esmini and need no registration edits.
+    """
     selected = [c for c in selected if c.backend == 'esmini']
     if not selected:
         return []
-    includes = ''.join(f'\n#include "{c.header}"' for c in selected)
-    registrations = ''.join(f'\n    RegisterController("{c.esmini_name}", {c.factory});' for c in selected)
+    # Only controllers with a header/factory are external and need explicit registration.
+    external = [c for c in selected if c.header]
+    includes = ''.join(f'\n#include "{c.header}"' for c in external)
+    registrations = ''.join(f'\n    RegisterController("{c.esmini_name}", {c.factory});' for c in external)
     edits = [(SCENARIO_READER, '#include "ControllerACC.hpp"', '#include "ControllerACC.hpp"' + includes),
              (SCENARIO_READER, 'void ScenarioReader::LoadControllers()\n{',
               'void ScenarioReader::LoadControllers()\n{' + registrations)]
-    enums = ''.join(f'            {c.type_enum},\n' for c in selected if c.type_enum)
+    enums = ''.join(f'            {c.type_enum},\n' for c in external if c.type_enum)
     if enums:
         edits.append((f'{CONTROLLER_DIR}/Controller.hpp', '            N_CONTROLLER_TYPES,',
                       enums + '            N_CONTROLLER_TYPES,'))

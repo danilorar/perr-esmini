@@ -1,0 +1,8 @@
+{
+  "esmini_name": "ACCController",
+  "sources": [],
+  "header": "",
+  "factory": "",
+  "properties": {"timeGap": "1.5", "mode": "override"},
+  "signals": {}
+}

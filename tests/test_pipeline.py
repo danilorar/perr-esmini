@@ -50,7 +50,7 @@ class ConfigTests(unittest.TestCase):
 class ControllerTests(unittest.TestCase):
     def test_registry(self):
         found = controllers.all_controllers()
-        self.assertEqual(set(found), {'hidrive', 'example_aeb', 'native_aeb'})
+        self.assertEqual(set(found), {'hidrive', 'example_aeb', 'native_aeb', 'acc', 'alks_r157sm', 'ece_alks_refdriver'})
         self.assertEqual(found['hidrive'].esmini_name, 'HiDriveController')
         for controller in found.values():
             for name in controller.sources:  # existence only

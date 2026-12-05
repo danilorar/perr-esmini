@@ -1,0 +1,8 @@
+{
+  "esmini_name": "ALKS_R157SM_Controller",
+  "sources": [],
+  "header": "",
+  "factory": "",
+  "properties": {"model": "ReferenceDriver", "aebTTC": "1.5", "aebDeceleration": "8.3385"},
+  "signals": {}
+}
