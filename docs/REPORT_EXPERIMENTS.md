@@ -55,12 +55,11 @@ Which scenario groups are a valid, meaningful test of each controller.
 | `tasc_cyclist_*` — rear-end C2VRU (TASC) | 21 | ✓ | ✗ | ✓ | ✓ |
 | `ncap_ccr` — CCRs + CCRb + CCRm (50 kph) | 3 | ✓ | ✓ | ✓ | ✓ |
 | `ncap_vru_cb` — CBNA + CBNAO + CBFA + CBLA | 4 | ✓ | ✗ | ✓ | ✓ |
-| `ncap_ccftap` — CCFtap (10/30 kph) | 1 | ✗ | ✗ | ✓ | ✓ |
 
 **Notes:**
 - `tasc_bicycle_*` (21) are the same cases as `tasc_cyclist_*` with object_2 resized to bicycle dimensions; run them in place of `tasc_cyclist_*` only when investigating object-size error effects.
 - ACC is included on C2C scenarios because the results show the collision rate *without* AEB — a meaningful contrast, not a capability test.
-- ACC is excluded from C2VRU and CCFtap because the target is not in the following lane; ACC has no defined behaviour there.
+- ACC is excluded from C2VRU scenarios because the target is not in the following lane; ACC has no defined behaviour there.
 - ECE_ALKS_RefDriver always has a 1.15 s braking delay; it is used as the human-driver baseline against ALKS, not as a safety system.
 
 <!-- Add new experiments below this line -->
