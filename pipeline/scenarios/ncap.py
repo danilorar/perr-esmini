@@ -34,10 +34,11 @@ SCENARIOS = [
     ('ncap_ccrs_50',  'NCAP CCRs 50 kph',  'ncap_ccr',    'CCRs_50kph.xosc'),
     ('ncap_ccrb_50',  'NCAP CCRb 50 kph',  'ncap_ccr',    'CCRb_50kph.xosc'),
     ('ncap_ccrm_50',  'NCAP CCRm 50 kph',  'ncap_ccr',    'CCRm_50kph.xosc'),
-    ('ncap_cbna_50',  'NCAP CBNA 50 kph',  'ncap_vru_cb', 'CBNA_50_50kph.xosc'),
-    ('ncap_cbnao_50', 'NCAP CBNAO 50 kph', 'ncap_vru_cb', 'CBNAO_50_50kph.xosc'),
-    ('ncap_cbfa_50',  'NCAP CBFA 50 kph',  'ncap_vru_cb', 'CBFA_50_50kph.xosc'),
-    ('ncap_cbla_50',  'NCAP CBLA 50 kph',  'ncap_vru_cb', 'CBLA_50_50kph.xosc'),
+    ('ncap_cbna_50',  'NCAP CBNA 50 kph',      'ncap_vru_cb', 'CBNA_50_50kph.xosc'),
+    ('ncap_cbnao_50', 'NCAP CBNAO 50 kph',     'ncap_vru_cb', 'CBNAO_50_50kph.xosc'),
+    ('ncap_cbfa_50',  'NCAP CBFA 50 kph',      'ncap_vru_cb', 'CBFA_50_50kph.xosc'),
+    ('ncap_cbla_50',  'NCAP CBLA 50 kph',      'ncap_vru_cb', 'CBLA_50_50kph.xosc'),
+    ('ncap_ccftap',   'NCAP CCFtap 10/30 kph', 'ncap_ccf',    'CCFtap_10kph_30kph.xosc'),
 ]
 
 
