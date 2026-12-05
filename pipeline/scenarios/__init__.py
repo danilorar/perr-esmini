@@ -7,6 +7,7 @@ The active TASC cases use category-prefixed IDs. Historical outputs use gidas_* 
 """
 from dataclasses import dataclass
 from functools import lru_cache
+from fnmatch import fnmatchcase
 import math
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -57,6 +58,11 @@ class Scenario:
 
 def load(key, entry):
     source = FOLDER / 'data' / entry['file']
+    if not source.exists():
+        case_id = Path(entry['file']).stem.replace('C_original_', '').rstrip('_s')
+        matches = list((FOLDER / 'imported').glob(f'*{case_id}.xosc'))
+        if matches:
+            source = matches[0]
     root = ET.parse(source).getroot()
     names = [item.get('name') for item in root.findall('./Entities/ScenarioObject')]
     ego = entry.get('ego', 'object_1')
@@ -82,3 +88,23 @@ def get(key):
     if key not in entries:
         raise ValueError(f'Unknown scenario {key!r}. Available: {", ".join(entries)}')
     return load(key, entries[key])
+
+
+def known():
+    """Every scenario available: shared scenarios from scenarios.json."""
+    return {key: (entry, FOLDER / 'data') for key, entry in all_scenarios().items()}
+
+
+def match(names):
+    """Scenario names with patterns (*, ?) expanded in sorted order; plain names stay as given."""
+    found = list(known()) if any('*' in name or '?' in name for name in names) else []
+    result = []
+    for name in names:
+        if '*' in name or '?' in name:
+            hits = sorted(key for key in found if fnmatchcase(key, name))
+            if not hits:
+                raise ValueError(f'No scenario matches {name!r}.')
+            result += [key for key in hits if key not in result]
+        elif name not in result:
+            result.append(name)
+    return result

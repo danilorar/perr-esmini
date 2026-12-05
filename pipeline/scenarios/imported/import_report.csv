@@ -1,0 +1,150 @@
+key,group,case,source,status,reason,stop_trigger_added,recorded_contact,road,source_sha1
+tasc_cutin_1539179,cutin,1539179,C_original_1539179_s.xosc,skipped,the boxes overlap from the start,False,,,
+tasc_cutin_1556273,cutin,1556273,C_original_1556273_s.xosc,skipped,object_2 comes in from the side (cut-in): at first contact it touches the side of object_1,False,,,
+tasc_cutin_1567320,cutin,1567320,C_original_1567320_s.xosc,skipped,the boxes overlap from the start,False,,,
+tasc_cutin_1576377,cutin,1576377,C_original_1576377_s.xosc,skipped,object_2 comes in from the side (cut-in): at first contact it touches the side of object_1,False,,,
+tasc_cutin_1602918,cutin,1602918,C_original_1602918_s.xosc,skipped,object_2 comes in from the side (cut-in): at first contact it touches the side of object_1,False,,,
+tasc_cutin_1604659,cutin,1604659,C_original_1604659_s.xosc,skipped,object_2 hits object_1 from behind,False,,,
+tasc_cutin_1635137,cutin,1635137,C_original_1635137_s.xosc,skipped,object_2 comes in from the side (cut-in): at first contact it touches the side of object_1,False,,,
+tasc_car_1549178,car,1549178,C_original_1549178.xosc,imported,,False,True,C_original_1549178.xodr,b5144d0e91e05cb02c34da3f8f7e9dfcec08e045
+tasc_car_1552884,car,1552884,C_original_1552884.xosc,imported,,False,True,C_original_1552884.xodr,0ca7995bdbb1fde560112d6358b0dd0665ff981a
+tasc_car_1553188,car,1553188,C_original_1553188.xosc,imported,,False,True,C_original_1553188.xodr,38e94c7a44540dd044c43fa5daaf8cac68c54d36
+tasc_car_1553190,car,1553190,C_original_1553190.xosc,skipped,the boxes overlap from the start,False,,,
+tasc_car_1553490,car,1553490,C_original_1553490.xosc,imported,,False,True,C_original_1553490.xodr,4b0e689c53b797c0e32ccfc227e803113363d1e0
+tasc_car_1554254,car,1554254,C_original_1554254.xosc,imported,,False,True,C_original_1554254.xodr,d60356bc97dbbea2c703f1c531247115e31ce245
+tasc_car_1554431,car,1554431,C_original_1554431.xosc,imported,,False,True,C_original_1554431.xodr,f8200f040f2197ea9d5e5dc2b971298f17a62807
+tasc_car_1554558,car,1554558,C_original_1554558.xosc,imported,,False,True,C_original_1554558.xodr,5b09eb0840d4458e5f58d0c0528c8a2799dc9285
+tasc_car_1554943,car,1554943,C_original_1554943.xosc,imported,,False,True,C_original_1554943.xodr,dd3feb636c74aef50ba6d417f6a7b6afd77a6029
+tasc_car_1555218,car,1555218,C_original_1555218.xosc,imported,,False,True,C_original_1555218.xodr,6047ae5c1bdbd8e7583112399ffb3271f85a71ca
+tasc_car_1555563,car,1555563,C_original_1555563.xosc,imported,,False,True,C_original_1555563.xodr,55c6c97996358a8bcf4ff302f3785ba215cce827
+tasc_car_1555774,car,1555774,C_original_1555774.xosc,imported,,False,True,C_original_1555774.xodr,3e019813ddc886ebe4345eb060ed9a122e279cb2
+tasc_car_1556158,car,1556158,C_original_1556158.xosc,skipped,the boxes overlap from the start,False,,,
+tasc_car_1556273,car,1556273,C_original_1556273.xosc,skipped,"also in Cut-in, where its roles are set",False,,,
+tasc_car_1556311,car,1556311,C_original_1556311.xosc,imported,,False,True,C_original_1556311.xodr,09485cc5d3833f1927a42d882f1a209c50227c7f
+tasc_car_1556935,car,1556935,C_original_1556935.xosc,imported,,False,True,C_original_1556935.xodr,0dda7d0248cd05a0747611e8e5d5756f4abc29f9
+tasc_car_1559353,car,1559353,C_original_1559353.xosc,imported,,False,True,C_original_1559353.xodr,dc68c743e254be9309b25d83577aa353c4a700ef
+tasc_car_1559945,car,1559945,C_original_1559945.xosc,imported,,False,True,C_original_1559945.xodr,664ba13df7015432574fb7f15cc4eba449e93d3e
+tasc_car_1561527,car,1561527,C_original_1561527.xosc,imported,,False,True,C_original_1561527.xodr,3450e065dee7ed61197ed1d6c6fa36848d34aa19
+tasc_car_1562177,car,1562177,C_original_1562177.xosc,imported,,False,True,C_original_1562177.xodr,b62e21cdaa11c57963f06c2fc14f01f4ca73ff52
+tasc_car_1564060,car,1564060,C_original_1564060.xosc,imported,,False,True,C_original_1564060.xodr,a9a09375f0a185a51ad48183cb3789077a25917b
+tasc_car_1566254,car,1566254,C_original_1566254.xosc,imported,,False,True,C_original_1566254.xodr,ca97a3c0827471619dcbda752f1d1a1f1104b0b0
+tasc_car_1566351,car,1566351,C_original_1566351.xosc,imported,,False,True,C_original_1566351.xodr,b3907454917a5f2fed3399b435833d12a3821bac
+tasc_car_1567320,car,1567320,C_original_1567320.xosc,skipped,"also in Cut-in, where its roles are set",False,,,
+tasc_car_1567399,car,1567399,C_original_1567399.xosc,imported,,False,True,C_original_1567399.xodr,ca506b3755902012101a5d2671d36ec80a29a4b9
+tasc_car_1567535,car,1567535,C_original_1567535.xosc,imported,,False,True,C_original_1567535.xodr,906e67fa45efba4350bfa8e807d3372d61669e5c
+tasc_car_1567593,car,1567593,C_original_1567593.xosc,imported,,False,True,C_original_1567593.xodr,8691718337f8e4d92ab26e708b5c066447f74995
+tasc_car_1567654,car,1567654,C_original_1567654.xosc,imported,,False,True,C_original_1567654.xodr,11c0bac19e33feb7d71d686d8659e8d8569a5645
+tasc_car_1567734,car,1567734,C_original_1567734.xosc,imported,,False,True,C_original_1567734.xodr,c08be8598515403267eaf82bded992d0a678398a
+tasc_car_1568051,car,1568051,C_original_1568051.xosc,imported,,False,True,C_original_1568051.xodr,298201082ae1811f932b763813269b66f138e7d0
+tasc_car_1568678,car,1568678,C_original_1568678.xosc,imported,,False,True,C_original_1568678.xodr,b72b5bc31ba1cc31597ed813b1344b624d811fb8
+tasc_car_1569873,car,1569873,C_original_1569873.xosc,imported,,False,True,C_original_1569873.xodr,b3d36d4379ca702e803d06de8ec8162ec1f25408
+tasc_car_1570387,car,1570387,C_original_1570387.xosc,imported,,False,True,C_original_1570387.xodr,48253884ea90620fa918cc50069625785d8702e6
+tasc_car_1570705,car,1570705,C_original_1570705.xosc,imported,,False,True,C_original_1570705.xodr,822441f736b186863c8b42b72ac53ed2f1c4660d
+tasc_car_1571564,car,1571564,C_original_1571564.xosc,imported,,False,True,C_original_1571564.xodr,e239f5ac5b45926f3dfcf39bbb65226e937b8462
+tasc_car_1571692,car,1571692,C_original_1571692.xosc,skipped,the boxes overlap from the start,False,,,
+tasc_car_1571693,car,1571693,C_original_1571693.xosc,imported,,False,True,C_original_1571693.xodr,9dcd71607b1d9812792ebda22c1de7cea7ea88aa
+tasc_car_1573661,car,1573661,C_original_1573661.xosc,imported,,False,True,C_original_1573661.xodr,4d5cb9736fd6460a4010f519c5baa8e6b4b40dc6
+tasc_car_1574070,car,1574070,C_original_1574070.xosc,imported,,False,True,C_original_1574070.xodr,855ad0c5acf9e045c99575431c3c3be2533bf2a6
+tasc_car_1574615,car,1574615,C_original_1574615.xosc,skipped,object_2 comes in from the side (cut-in): at first contact it touches the side of object_1,False,,,
+tasc_car_1575664,car,1575664,C_original_1575664.xosc,imported,,False,True,C_original_1575664.xodr,465bc44bf341c0acb045a5821cc8e888175fd4dc
+tasc_car_1576311,car,1576311,C_original_1576311.xosc,imported,,False,True,C_original_1576311.xodr,5c34bf27118f4256c9910f03038eef18a61c432e
+tasc_car_1576377,car,1576377,C_original_1576377.xosc,skipped,"also in Cut-in, where its roles are set",False,,,
+tasc_car_1577615,car,1577615,C_original_1577615.xosc,imported,,False,True,C_original_1577615.xodr,578499f2a9ccdb6fa61f750c117045b0d2e6ada7
+tasc_car_1577780,car,1577780,C_original_1577780.xosc,imported,,False,True,C_original_1577780.xodr,908606555a7d1519a1416dc7fdb6f32b85c06464
+tasc_car_1578257,car,1578257,C_original_1578257.xosc,imported,,False,True,C_original_1578257.xodr,61159eedafc04683d10c7ceda62ddd0638901b6b
+tasc_car_1579400,car,1579400,C_original_1579400.xosc,imported,,False,True,C_original_1579400.xodr,817adc0772036c529cfff2b46a37af3e4985440c
+tasc_car_1580372,car,1580372,C_original_1580372.xosc,imported,,False,True,C_original_1580372.xodr,28100ef330ded24ca02e6d67a567d44090a8b094
+tasc_car_1580401,car,1580401,C_original_1580401.xosc,imported,,False,True,C_original_1580401.xodr,77c13d10e18ea419a10676e6628fed08f48e778f
+tasc_car_1580468,car,1580468,C_original_1580468.xosc,imported,,False,True,C_original_1580468.xodr,5667b891c2564149dfad408fbba94a168aed73f9
+tasc_car_1581937,car,1581937,C_original_1581937.xosc,imported,,False,True,C_original_1581937.xodr,08f490c55f5d0909e9e36dd9b059b04d7b9f8d9a
+tasc_car_1582032,car,1582032,C_original_1582032.xosc,imported,,False,True,C_original_1582032.xodr,86254ce9019efcc1a5f89edda987ee37823b6565
+tasc_car_1582583,car,1582583,C_original_1582583.xosc,imported,,False,True,C_original_1582583.xodr,8bb5f67c8f7d4368a7890d05ce66cd765b804bba
+tasc_car_1583291,car,1583291,C_original_1583291.xosc,imported,,False,True,C_original_1583291.xodr,e5da2f94d4daf0ebdd03ca587d44a25cbe38b637
+tasc_car_1583979,car,1583979,C_original_1583979.xosc,imported,,False,True,C_original_1583979.xodr,1891b72f3be9facce06f501ee5ca3018d29d059e
+tasc_car_1584738,car,1584738,C_original_1584738.xosc,imported,,False,True,C_original_1584738.xodr,9450b9ee0488d3b17160c4e1621158c450a6385d
+tasc_car_1588524,car,1588524,C_original_1588524.xosc,imported,,False,True,C_original_1588524.xodr,00c1ea5a0a6ee302daa2a7e40793de988c300d39
+tasc_car_1590539,car,1590539,C_original_1590539.xosc,imported,,False,True,C_original_1590539.xodr,0942e6e113a47f7016933a5429578908773aa9a6
+tasc_car_1593357,car,1593357,C_original_1593357.xosc,imported,,False,True,C_original_1593357.xodr,5bb6049da94fe2644319e087a777df64c3697a1a
+tasc_car_1593831,car,1593831,C_original_1593831.xosc,imported,,False,True,C_original_1593831.xodr,efb843f7204c69a0dfaeb14279959b28866df54e
+tasc_car_1595368,car,1595368,C_original_1595368.xosc,imported,,False,True,C_original_1595368.xodr,a70d34dfb140f8f4c1a6749fccc3c3c0cbc8cb1b
+tasc_car_1595962,car,1595962,C_original_1595962.xosc,imported,,False,True,C_original_1595962.xodr,4450b1ba2d2d03d3d98a98946504606cf4199d09
+tasc_car_1595999,car,1595999,C_original_1595999.xosc,imported,,False,True,C_original_1595999.xodr,12dd18eaa8daebf341ea4d7932d8fd5eb3e8f609
+tasc_car_1596157,car,1596157,C_original_1596157.xosc,imported,,False,True,C_original_1596157.xodr,c794c1f283d04e6157680db3bff6629af04aa1cc
+tasc_car_1596289,car,1596289,C_original_1596289.xosc,imported,,False,True,C_original_1596289.xodr,bc02f06684a3b5aa1e9dc5d29c795456af02b7ca
+tasc_car_1596882,car,1596882,C_original_1596882.xosc,imported,,False,True,C_original_1596882.xodr,6b9ebb2ffefb3f0c526c7fb152876809181a8001
+tasc_car_1596912,car,1596912,C_original_1596912.xosc,imported,,False,True,C_original_1596912.xodr,7796b25e125c8b01ebbaad06e41ff6e463865817
+tasc_car_1599624,car,1599624,C_original_1599624.xosc,imported,,False,True,C_original_1599624.xodr,dc9a746b94e7718ecdafd17569b3c0cbe715096f
+tasc_car_1600039,car,1600039,C_original_1600039.xosc,imported,,False,True,C_original_1600039.xodr,57dbfe3ed8bb548c0f8ca2002ca22cf328cc2a2e
+tasc_car_1602802,car,1602802,C_original_1602802.xosc,imported,,False,True,C_original_1602802.xodr,90f501fd294c137c868d9c336dc3891edbabec84
+tasc_car_1602918,car,1602918,C_original_1602918.xosc,skipped,"also in Cut-in, where its roles are set",False,,,
+tasc_car_1603016,car,1603016,C_original_1603016.xosc,imported,,False,True,C_original_1603016.xodr,3727cc8c1e3369f3eb2764bbfcd0b27fe7a3a645
+tasc_car_1603387,car,1603387,C_original_1603387.xosc,imported,,False,True,C_original_1603387.xodr,f3304731df034026b699cf868b57f4ef5ffa62f7
+tasc_car_1603546,car,1603546,C_original_1603546.xosc,imported,,False,True,C_original_1603546.xodr,63b6ffbb211333ac6659b5bcf93ee807d28d3cbd
+tasc_car_1604269,car,1604269,C_original_1604269.xosc,imported,,False,True,C_original_1604269.xodr,bdfd396edcf46dac08416de6f73cd4efafe59ddc
+tasc_car_1604582,car,1604582,C_original_1604582.xosc,imported,,False,True,C_original_1604582.xodr,2bb4f82d4b3ac98846974739952245238000dc4f
+tasc_car_1604659,car,1604659,C_original_1604659.xosc,skipped,"also in Cut-in, where its roles are set",False,,,
+tasc_car_1604966,car,1604966,C_original_1604966.xosc,imported,,False,True,C_original_1604966.xodr,13178e3fb5967edc53875b48bb5aad07efecad1d
+tasc_car_1605269,car,1605269,C_original_1605269.xosc,imported,,False,True,C_original_1605269.xodr,b87692f3a10a58e5184649b232fb63bafded3471
+tasc_car_1605406,car,1605406,C_original_1605406.xosc,imported,,False,True,C_original_1605406.xodr,3d8f871db782d507c02020366fca89e19bdee27f
+tasc_car_1605930,car,1605930,C_original_1605930.xosc,imported,,False,True,C_original_1605930.xodr,e63d4554c6e1a9185845aa8802b3642158c708f9
+tasc_car_1606311,car,1606311,C_original_1606311.xosc,imported,,False,True,C_original_1606311.xodr,968df2d7e449d5015b3e85f7ebc8d3ac3ed98e89
+tasc_car_1607317,car,1607317,C_original_1607317.xosc,imported,,False,True,C_original_1607317.xodr,56719abb777a5714a4ed687880a1eef493cda582
+tasc_car_1607466,car,1607466,C_original_1607466.xosc,imported,,False,True,C_original_1607466.xodr,80aa82bf865ceaf0dc37b8fb535ddffcfa516ef7
+tasc_car_1611189,car,1611189,C_original_1611189.xosc,imported,,False,True,C_original_1611189.xodr,de551ce1c1198dcc5177b9b50884e3d7c45bd048
+tasc_car_1612841,car,1612841,C_original_1612841.xosc,imported,,False,True,C_original_1612841.xodr,5f8637454564ec57c42384fa9fa8f320fffb8b40
+tasc_car_1613001,car,1613001,C_original_1613001.xosc,imported,,False,True,C_original_1613001.xodr,cfec44e815e724c717b7377683a73e231282a03a
+tasc_car_1613182,car,1613182,C_original_1613182.xosc,imported,,False,True,C_original_1613182.xodr,6b2545098502a16afcfa20916a6614e7c4aed128
+tasc_car_1613458,car,1613458,C_original_1613458.xosc,skipped,object_2 comes in from the side (cut-in): at first contact it touches the side of object_1,False,,,
+tasc_car_1613618,car,1613618,C_original_1613618.xosc,imported,,False,True,C_original_1613618.xodr,d0a94299564e9119f471cb2689e5be5de57c9299
+tasc_car_1614631,car,1614631,C_original_1614631.xosc,imported,,False,True,C_original_1614631.xodr,5828a498c6a02b8c0015e5a5d51bba42a23d555b
+tasc_car_1615476,car,1615476,C_original_1615476.xosc,imported,,False,True,C_original_1615476.xodr,e0c7097393e118a25f22d6d13c43e909199d14a6
+tasc_car_1615539,car,1615539,C_original_1615539.xosc,imported,,False,True,C_original_1615539.xodr,8c9d8d21e5ec23d719aba97db3c4d4b8112b2cfc
+tasc_car_1615602,car,1615602,C_original_1615602.xosc,imported,,False,True,C_original_1615602.xodr,e7981857af8ef8f16328af656d49f10f1dbd1927
+tasc_car_1616377,car,1616377,C_original_1616377.xosc,imported,,False,True,C_original_1616377.xodr,cdd0f670a7dc93bccb254c7c4caa6ad4dbc5a9a9
+tasc_car_1620061,car,1620061,C_original_1620061.xosc,imported,,False,True,C_original_1620061.xodr,61980f3bec66acb88d05009bfb6e8e7dc349fd40
+tasc_car_1620673,car,1620673,C_original_1620673.xosc,imported,,False,True,C_original_1620673.xodr,0dc4212779e24abe000367504c710a8bb94a20c2
+tasc_car_1620706,car,1620706,C_original_1620706.xosc,imported,,False,True,C_original_1620706.xodr,8b48192d2e64d6b7fb82bd37022d4cf9d6b7e43a
+tasc_car_1620879,car,1620879,C_original_1620879.xosc,imported,,False,True,C_original_1620879.xodr,09270d99e0991956359306917986f61a556021cb
+tasc_car_1621004,car,1621004,C_original_1621004.xosc,skipped,object_2 crosses: headings differ by more than 30 degrees at first contact,False,,,
+tasc_car_1621540,car,1621540,C_original_1621540.xosc,imported,,False,True,C_original_1621540.xodr,391237bcc1838878290ad014b155537d2949915f
+tasc_car_1621714,car,1621714,C_original_1621714.xosc,imported,,False,True,C_original_1621714.xodr,e1d38a465d746aca4390772e933b865f99fc9391
+tasc_car_1622371,car,1622371,C_original_1622371.xosc,imported,,False,True,C_original_1622371.xodr,bb28bf95d2c9ff437b0e0f3e2b058613dac77079
+tasc_car_1623203,car,1623203,C_original_1623203.xosc,imported,,False,True,C_original_1623203.xodr,d79f2e9135798641f94b817cb138414f7866c07b
+tasc_car_1623731,car,1623731,C_original_1623731.xosc,imported,,False,True,C_original_1623731.xodr,f576b0e3d56cf30f9c23fc3b7baae73a590dea49
+tasc_car_1624715,car,1624715,C_original_1624715.xosc,imported,,False,True,C_original_1624715.xodr,19f34b3d3038ffcee6ab1603437f384e9722563f
+tasc_car_1625100,car,1625100,C_original_1625100.xosc,imported,,False,True,C_original_1625100.xodr,fdb4262f36a447b4142e84c908f06e223c88ae1b
+tasc_car_1627725,car,1627725,C_original_1627725.xosc,imported,,False,True,C_original_1627725.xodr,2ded138185fc5ed037f896441a5e6154492b7275
+tasc_car_1635137,car,1635137,C_original_1635137.xosc,skipped,"also in Cut-in, where its roles are set",False,,,
+tasc_car_1640444,car,1640444,C_original_1640444.xosc,imported,,False,True,C_original_1640444.xodr,559e7791afc9406859912ceddf913b2e364b279a
+tasc_cyclist_1543798,cyclist,1543798,C_original_1543798.xosc,imported,,False,True,C_original_1543798.xodr,52141a606641dd78e3331124e2dd16c2b7c058f4
+tasc_cyclist_1545541,cyclist,1545541,C_original_1545541.xosc,imported,,False,True,C_original_1545541.xodr,d89d02e4b08b8f5a9602d415c5793d0be4ee5b91
+tasc_cyclist_1547607,cyclist,1547607,C_original_1547607.xosc,skipped,object_2 crosses: headings differ by more than 30 degrees at first contact,False,,,
+tasc_cyclist_1553065,cyclist,1553065,C_original_1553065.xosc,skipped,object_2 hits object_1 from behind,False,,,
+tasc_cyclist_1554327,cyclist,1554327,C_original_1554327.xosc,skipped,object_2 hits object_1 from behind,False,,,
+tasc_cyclist_1554559,cyclist,1554559,C_original_1554559.xosc,skipped,object_2 crosses: headings differ by more than 30 degrees at first contact,False,,,
+tasc_cyclist_1555620,cyclist,1555620,C_original_1555620.xosc,imported,,False,True,C_original_1555620.xodr,b042c3769695ed9962785909cfc939e6d188347b
+tasc_cyclist_1555622,cyclist,1555622,C_original_1555622.xosc,skipped,object_2 comes in from the side (cut-in): at first contact it touches the side of object_1,False,,,
+tasc_cyclist_1556646,cyclist,1556646,C_original_1556646.xosc,imported,,False,True,C_original_1556646.xodr,b5fdda269da0cf10171e917a09ff9624eefd8452
+tasc_cyclist_1559558,cyclist,1559558,C_original_1559558.xosc,imported,,False,True,C_original_1559558.xodr,cf437473582de31913e415db17e872f28220ed6e
+tasc_cyclist_1573754,cyclist,1573754,C_original_1573754.xosc,imported,,False,True,C_original_1573754.xodr,d4c5116fd13974fb565cd9e44eabe524c32db675
+tasc_cyclist_1576838,cyclist,1576838,C_original_1576838.xosc,imported,,False,True,C_original_1576838.xodr,18a6266525ab1b5fb3217bcc079db379426ee2a9
+tasc_cyclist_1578866,cyclist,1578866,C_original_1578866.xosc,imported,,False,True,C_original_1578866.xodr,c82c45529ad6ec7365bab7c8660ff608eb1a0373
+tasc_cyclist_1580185,cyclist,1580185,C_original_1580185.xosc,skipped,object_2 hits object_1 from behind,False,,,
+tasc_cyclist_1582908,cyclist,1582908,C_original_1582908.xosc,imported,,False,True,C_original_1582908.xodr,9364ace462f7f401acdfb96a0a3ba29c122d9913
+tasc_cyclist_1584185,cyclist,1584185,C_original_1584185.xosc,imported,,False,True,C_original_1584185.xodr,245d7335f97d6dde4b15785b5bc6a446cfb21803
+tasc_cyclist_1587562,cyclist,1587562,C_original_1587562.xosc,imported,,False,True,C_original_1587562.xodr,a5671e9903ee6b1b18b99b86382b034fe277bfa0
+tasc_cyclist_1587666,cyclist,1587666,C_original_1587666.xosc,skipped,the boxes overlap from the start,False,,,
+tasc_cyclist_1588450,cyclist,1588450,C_original_1588450.xosc,skipped,object_2 comes in from the side (cut-in): at first contact it touches the side of object_1,False,,,
+tasc_cyclist_1588522,cyclist,1588522,C_original_1588522.xosc,imported,,False,True,C_original_1588522.xodr,4b8a03a9fa3376b1304b3893053f8ee46546717f
+tasc_cyclist_1591276,cyclist,1591276,C_original_1591276.xosc,skipped,object_2 hits object_1 from behind,False,,,
+tasc_cyclist_1598752,cyclist,1598752,C_original_1598752.xosc,imported,,False,True,C_original_1598752.xodr,72a244a1c13228dac5dd9b65053ad79854933f61
+tasc_cyclist_1602944,cyclist,1602944,C_original_1602944.xosc,skipped,object_2 hits object_1 from behind,False,,,
+tasc_cyclist_1605754,cyclist,1605754,C_original_1605754.xosc,imported,,False,True,C_original_1605754.xodr,b05e958c41d9d806970816908191d09551cf7770
+tasc_cyclist_1605833,cyclist,1605833,C_original_1605833.xosc,imported,,False,True,C_original_1605833.xodr,e156899dbf978daacb8a8de32d9954db7ba31852
+tasc_cyclist_1609518,cyclist,1609518,C_original_1609518.xosc,imported,,False,True,C_original_1609518.xodr,b3a210112ba13f62f400f44a580ded603483a91c
+tasc_cyclist_1609758,cyclist,1609758,C_original_1609758.xosc,imported,,False,True,C_original_1609758.xodr,ef9dc952f6325f2c2c82a8924d1f2478691c644c
+tasc_cyclist_1610752,cyclist,1610752,C_original_1610752.xosc,imported,,False,True,C_original_1610752.xodr,71ded578181afeb4f8fed8623fa25b703d183ff0
+tasc_cyclist_1613679,cyclist,1613679,C_original_1613679.xosc,imported,,False,True,C_original_1613679.xodr,c663fbac97b24d2a3bc76a91dcd4ff678e80fddf
+tasc_cyclist_1614846,cyclist,1614846,C_original_1614846.xosc,skipped,the boxes overlap from the start,False,,,
+tasc_cyclist_1618544,cyclist,1618544,C_original_1618544.xosc,imported,,False,True,C_original_1618544.xodr,27e4d2d70e74f770b3da8a425f111e831d27a045
+tasc_cyclist_1624263,cyclist,1624263,C_original_1624263.xosc,imported,,False,True,C_original_1624263.xodr,1d67a4573eadaa71763d71099954d51f0bc1e11f

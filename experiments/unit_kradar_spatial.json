@@ -1,0 +1,189 @@
+{
+ "name": "unit_kradar_spatial",
+ "description": "The perception unit with Zhuo Ma's detection (docs/UNIT.md, since 2026-12-03): detection_spatial_v1 with her K-Radar fit of 2026-12-01, then fitted (distance error, misses_from earlier_plugin, lost target predicted with the object speed held), size_bearing (keep near_end) and classify, one K-Radar detector per group. Question: how many more of the TASC car-car cases that are safe without error crash when the missed frames come from her fit (every car and truck in the detector area, box overlap of half or more and the same class) instead of the lead's own misses in the log? Each run is compared with the unit_kradar run of 2026-11-29 of the same case, detector and seed: distance error, size and class draw the same samples there, only the missed frames differ. Expected: more crashes for all three detectors, because her losses last about 0.6 s against 0.25-0.35 s and, for ASF and PV-RCNN++, come about twice as often under 20 m. Rule: for a detector the change counts if the runs that crash only with her detection outnumber those that crash only with the old one (exact sign test, p < 0.05) and the 95% interval of the difference in crash share (bootstrap over cases) leaves out 0. no_error (98 runs) must equal the no_error runs of fitted_profiles (2026-11-26), or the engine has changed and the pairing with the stored runs does not hold. 98 car-car cases, 3 detectors, seeds 1-10: 2940 runs, 3038 with no_error.",
+ "scenarios": [
+  "tasc_car_*"
+ ],
+ "base": {
+  "errors": [
+   {
+    "type": "detection_spatial_v1"
+   },
+   {
+    "type": "fitted",
+    "condition": "range",
+    "misses_from": "earlier_plugin",
+    "lost_target": "predict",
+    "lost_target_motion": "frozen",
+    "lost_target_distance": "frozen_object"
+   },
+   {
+    "type": "size_bearing",
+    "keep": "near_end",
+    "range_coupling": "none",
+    "only_correct_class": false
+   },
+   {
+    "type": "classify"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "name": "no_error",
+   "set": {
+    "errors": []
+   },
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "name": "asf",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.08540501808651012,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.00465199499186547,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.008052240445106499,
+    "errors.detection_spatial_v1.miss_mean_s": 0.5889766804209456,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.0,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.006137608433953138,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "asf",
+    "errors.classify.profile": "asf",
+    "errors.size_bearing.length_mu": [
+     -0.00282020064703381,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.length_sigma_ref": 0.07826217473793448,
+    "errors.size_bearing.length_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_mu": [
+     0.015029135867718734,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_sigma_ref": 0.10392344383251147,
+    "errors.size_bearing.width_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.correlation_time_s": 12.02935951667177,
+    "errors.size_bearing.length_width_correlation": 0.5653097561646354,
+    "errors.size_bearing.parameter_source": "fitted: K-Radar lead Sedans, lead_size.size_bearing of profile asf in pipeline/kradar/parameters.json"
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   }
+  },
+  {
+   "name": "pvrcnn",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.11938328340223534,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.003867842559973531,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.005910360518847222,
+    "errors.detection_spatial_v1.miss_mean_s": 0.5692952361496483,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.0,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.0038053652951717744,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "pvrcnn",
+    "errors.classify.profile": "pvrcnn",
+    "errors.size_bearing.length_mu": [
+     -0.006757234240523495,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.length_sigma_ref": 0.08235932154576717,
+    "errors.size_bearing.length_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_mu": [
+     0.01710359605464916,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_sigma_ref": 0.10561710634255134,
+    "errors.size_bearing.width_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.correlation_time_s": 10.978793832202644,
+    "errors.size_bearing.length_width_correlation": 0.47674044760455253,
+    "errors.size_bearing.parameter_source": "fitted: K-Radar lead Sedans, lead_size.size_bearing of profile pvrcnn in pipeline/kradar/parameters.json"
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   }
+  },
+  {
+   "name": "l4dr",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.018406505606466513,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.00524369743951695,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.00697540952967755,
+    "errors.detection_spatial_v1.miss_mean_s": 0.61369124110571,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.0,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.002354191679369256,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "l4dr",
+    "errors.classify.profile": "l4dr",
+    "errors.size_bearing.length_mu": [
+     0.00945815660629795,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.length_sigma_ref": 0.073937871909008,
+    "errors.size_bearing.length_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_mu": [
+     0.020455649050897647,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_sigma_ref": 0.09807253554876116,
+    "errors.size_bearing.width_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.correlation_time_s": 8.736448922220287,
+    "errors.size_bearing.length_width_correlation": 0.5788499253510194,
+    "errors.size_bearing.parameter_source": "fitted: K-Radar lead Sedans, lead_size.size_bearing of profile l4dr in pipeline/kradar/parameters.json"
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   }
+  }
+ ]
+}

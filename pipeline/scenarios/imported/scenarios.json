@@ -1,0 +1,1200 @@
+{
+  "ncap_cbfa_50": {
+    "title": "NCAP CBFA 50 kph",
+    "file": "ncap_cbfa_50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbla_50": {
+    "title": "NCAP CBLA 50 kph",
+    "file": "ncap_cbla_50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_50": {
+    "title": "NCAP CBNA 50 kph",
+    "file": "ncap_cbna_50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_50": {
+    "title": "NCAP CBNAO 50 kph",
+    "file": "ncap_cbnao_50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_50": {
+    "title": "NCAP CCRb 50 kph",
+    "file": "ncap_ccrb_50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_50": {
+    "title": "NCAP CCRm 50 kph",
+    "file": "ncap_ccrm_50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_50": {
+    "title": "NCAP CCRs 50 kph",
+    "file": "ncap_ccrs_50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "tasc_bicycle_1543798": {
+    "title": "TASC car-bicycle 1543798",
+    "file": "tasc_bicycle_1543798.xosc",
+    "group": "bicycle",
+    "case": "1543798",
+    "source": "C_original_1543798.xosc",
+    "source_sha1": "52141a606641dd78e3331124e2dd16c2b7c058f4"
+  },
+  "tasc_bicycle_1545541": {
+    "title": "TASC car-bicycle 1545541",
+    "file": "tasc_bicycle_1545541.xosc",
+    "group": "bicycle",
+    "case": "1545541",
+    "source": "C_original_1545541.xosc",
+    "source_sha1": "d89d02e4b08b8f5a9602d415c5793d0be4ee5b91"
+  },
+  "tasc_bicycle_1555620": {
+    "title": "TASC car-bicycle 1555620",
+    "file": "tasc_bicycle_1555620.xosc",
+    "group": "bicycle",
+    "case": "1555620",
+    "source": "C_original_1555620.xosc",
+    "source_sha1": "b042c3769695ed9962785909cfc939e6d188347b"
+  },
+  "tasc_bicycle_1556646": {
+    "title": "TASC car-bicycle 1556646",
+    "file": "tasc_bicycle_1556646.xosc",
+    "group": "bicycle",
+    "case": "1556646",
+    "source": "C_original_1556646.xosc",
+    "source_sha1": "b5fdda269da0cf10171e917a09ff9624eefd8452"
+  },
+  "tasc_bicycle_1559558": {
+    "title": "TASC car-bicycle 1559558",
+    "file": "tasc_bicycle_1559558.xosc",
+    "group": "bicycle",
+    "case": "1559558",
+    "source": "C_original_1559558.xosc",
+    "source_sha1": "cf437473582de31913e415db17e872f28220ed6e"
+  },
+  "tasc_bicycle_1573754": {
+    "title": "TASC car-bicycle 1573754",
+    "file": "tasc_bicycle_1573754.xosc",
+    "group": "bicycle",
+    "case": "1573754",
+    "source": "C_original_1573754.xosc",
+    "source_sha1": "d4c5116fd13974fb565cd9e44eabe524c32db675"
+  },
+  "tasc_bicycle_1576838": {
+    "title": "TASC car-bicycle 1576838",
+    "file": "tasc_bicycle_1576838.xosc",
+    "group": "bicycle",
+    "case": "1576838",
+    "source": "C_original_1576838.xosc",
+    "source_sha1": "18a6266525ab1b5fb3217bcc079db379426ee2a9"
+  },
+  "tasc_bicycle_1578866": {
+    "title": "TASC car-bicycle 1578866",
+    "file": "tasc_bicycle_1578866.xosc",
+    "group": "bicycle",
+    "case": "1578866",
+    "source": "C_original_1578866.xosc",
+    "source_sha1": "c82c45529ad6ec7365bab7c8660ff608eb1a0373"
+  },
+  "tasc_bicycle_1582908": {
+    "title": "TASC car-bicycle 1582908",
+    "file": "tasc_bicycle_1582908.xosc",
+    "group": "bicycle",
+    "case": "1582908",
+    "source": "C_original_1582908.xosc",
+    "source_sha1": "9364ace462f7f401acdfb96a0a3ba29c122d9913"
+  },
+  "tasc_bicycle_1584185": {
+    "title": "TASC car-bicycle 1584185",
+    "file": "tasc_bicycle_1584185.xosc",
+    "group": "bicycle",
+    "case": "1584185",
+    "source": "C_original_1584185.xosc",
+    "source_sha1": "245d7335f97d6dde4b15785b5bc6a446cfb21803"
+  },
+  "tasc_bicycle_1587562": {
+    "title": "TASC car-bicycle 1587562",
+    "file": "tasc_bicycle_1587562.xosc",
+    "group": "bicycle",
+    "case": "1587562",
+    "source": "C_original_1587562.xosc",
+    "source_sha1": "a5671e9903ee6b1b18b99b86382b034fe277bfa0"
+  },
+  "tasc_bicycle_1588522": {
+    "title": "TASC car-bicycle 1588522",
+    "file": "tasc_bicycle_1588522.xosc",
+    "group": "bicycle",
+    "case": "1588522",
+    "source": "C_original_1588522.xosc",
+    "source_sha1": "4b8a03a9fa3376b1304b3893053f8ee46546717f"
+  },
+  "tasc_bicycle_1598752": {
+    "title": "TASC car-bicycle 1598752",
+    "file": "tasc_bicycle_1598752.xosc",
+    "group": "bicycle",
+    "case": "1598752",
+    "source": "C_original_1598752.xosc",
+    "source_sha1": "72a244a1c13228dac5dd9b65053ad79854933f61"
+  },
+  "tasc_bicycle_1605754": {
+    "title": "TASC car-bicycle 1605754",
+    "file": "tasc_bicycle_1605754.xosc",
+    "group": "bicycle",
+    "case": "1605754",
+    "source": "C_original_1605754.xosc",
+    "source_sha1": "b05e958c41d9d806970816908191d09551cf7770"
+  },
+  "tasc_bicycle_1605833": {
+    "title": "TASC car-bicycle 1605833",
+    "file": "tasc_bicycle_1605833.xosc",
+    "group": "bicycle",
+    "case": "1605833",
+    "source": "C_original_1605833.xosc",
+    "source_sha1": "e156899dbf978daacb8a8de32d9954db7ba31852"
+  },
+  "tasc_bicycle_1609518": {
+    "title": "TASC car-bicycle 1609518",
+    "file": "tasc_bicycle_1609518.xosc",
+    "group": "bicycle",
+    "case": "1609518",
+    "source": "C_original_1609518.xosc",
+    "source_sha1": "b3a210112ba13f62f400f44a580ded603483a91c"
+  },
+  "tasc_bicycle_1609758": {
+    "title": "TASC car-bicycle 1609758",
+    "file": "tasc_bicycle_1609758.xosc",
+    "group": "bicycle",
+    "case": "1609758",
+    "source": "C_original_1609758.xosc",
+    "source_sha1": "ef9dc952f6325f2c2c82a8924d1f2478691c644c"
+  },
+  "tasc_bicycle_1610752": {
+    "title": "TASC car-bicycle 1610752",
+    "file": "tasc_bicycle_1610752.xosc",
+    "group": "bicycle",
+    "case": "1610752",
+    "source": "C_original_1610752.xosc",
+    "source_sha1": "71ded578181afeb4f8fed8623fa25b703d183ff0"
+  },
+  "tasc_bicycle_1613679": {
+    "title": "TASC car-bicycle 1613679",
+    "file": "tasc_bicycle_1613679.xosc",
+    "group": "bicycle",
+    "case": "1613679",
+    "source": "C_original_1613679.xosc",
+    "source_sha1": "c663fbac97b24d2a3bc76a91dcd4ff678e80fddf"
+  },
+  "tasc_bicycle_1618544": {
+    "title": "TASC car-bicycle 1618544",
+    "file": "tasc_bicycle_1618544.xosc",
+    "group": "bicycle",
+    "case": "1618544",
+    "source": "C_original_1618544.xosc",
+    "source_sha1": "27e4d2d70e74f770b3da8a425f111e831d27a045"
+  },
+  "tasc_bicycle_1624263": {
+    "title": "TASC car-bicycle 1624263",
+    "file": "tasc_bicycle_1624263.xosc",
+    "group": "bicycle",
+    "case": "1624263",
+    "source": "C_original_1624263.xosc",
+    "source_sha1": "1d67a4573eadaa71763d71099954d51f0bc1e11f"
+  },
+  "tasc_car_1549178": {
+    "title": "TASC car-car 1549178",
+    "file": "tasc_car_1549178.xosc",
+    "group": "car",
+    "case": "1549178",
+    "source": "C_original_1549178.xosc",
+    "source_sha1": "b5144d0e91e05cb02c34da3f8f7e9dfcec08e045"
+  },
+  "tasc_car_1552884": {
+    "title": "TASC car-car 1552884",
+    "file": "tasc_car_1552884.xosc",
+    "group": "car",
+    "case": "1552884",
+    "source": "C_original_1552884.xosc",
+    "source_sha1": "0ca7995bdbb1fde560112d6358b0dd0665ff981a"
+  },
+  "tasc_car_1553188": {
+    "title": "TASC car-car 1553188",
+    "file": "tasc_car_1553188.xosc",
+    "group": "car",
+    "case": "1553188",
+    "source": "C_original_1553188.xosc",
+    "source_sha1": "38e94c7a44540dd044c43fa5daaf8cac68c54d36"
+  },
+  "tasc_car_1553490": {
+    "title": "TASC car-car 1553490",
+    "file": "tasc_car_1553490.xosc",
+    "group": "car",
+    "case": "1553490",
+    "source": "C_original_1553490.xosc",
+    "source_sha1": "4b0e689c53b797c0e32ccfc227e803113363d1e0"
+  },
+  "tasc_car_1554254": {
+    "title": "TASC car-car 1554254",
+    "file": "tasc_car_1554254.xosc",
+    "group": "car",
+    "case": "1554254",
+    "source": "C_original_1554254.xosc",
+    "source_sha1": "d60356bc97dbbea2c703f1c531247115e31ce245"
+  },
+  "tasc_car_1554431": {
+    "title": "TASC car-car 1554431",
+    "file": "tasc_car_1554431.xosc",
+    "group": "car",
+    "case": "1554431",
+    "source": "C_original_1554431.xosc",
+    "source_sha1": "f8200f040f2197ea9d5e5dc2b971298f17a62807"
+  },
+  "tasc_car_1554558": {
+    "title": "TASC car-car 1554558",
+    "file": "tasc_car_1554558.xosc",
+    "group": "car",
+    "case": "1554558",
+    "source": "C_original_1554558.xosc",
+    "source_sha1": "5b09eb0840d4458e5f58d0c0528c8a2799dc9285"
+  },
+  "tasc_car_1554943": {
+    "title": "TASC car-car 1554943",
+    "file": "tasc_car_1554943.xosc",
+    "group": "car",
+    "case": "1554943",
+    "source": "C_original_1554943.xosc",
+    "source_sha1": "dd3feb636c74aef50ba6d417f6a7b6afd77a6029"
+  },
+  "tasc_car_1555218": {
+    "title": "TASC car-car 1555218",
+    "file": "tasc_car_1555218.xosc",
+    "group": "car",
+    "case": "1555218",
+    "source": "C_original_1555218.xosc",
+    "source_sha1": "6047ae5c1bdbd8e7583112399ffb3271f85a71ca"
+  },
+  "tasc_car_1555563": {
+    "title": "TASC car-car 1555563",
+    "file": "tasc_car_1555563.xosc",
+    "group": "car",
+    "case": "1555563",
+    "source": "C_original_1555563.xosc",
+    "source_sha1": "55c6c97996358a8bcf4ff302f3785ba215cce827"
+  },
+  "tasc_car_1555774": {
+    "title": "TASC car-car 1555774",
+    "file": "tasc_car_1555774.xosc",
+    "group": "car",
+    "case": "1555774",
+    "source": "C_original_1555774.xosc",
+    "source_sha1": "3e019813ddc886ebe4345eb060ed9a122e279cb2"
+  },
+  "tasc_car_1556311": {
+    "title": "TASC car-car 1556311",
+    "file": "tasc_car_1556311.xosc",
+    "group": "car",
+    "case": "1556311",
+    "source": "C_original_1556311.xosc",
+    "source_sha1": "09485cc5d3833f1927a42d882f1a209c50227c7f"
+  },
+  "tasc_car_1556935": {
+    "title": "TASC car-car 1556935",
+    "file": "tasc_car_1556935.xosc",
+    "group": "car",
+    "case": "1556935",
+    "source": "C_original_1556935.xosc",
+    "source_sha1": "0dda7d0248cd05a0747611e8e5d5756f4abc29f9"
+  },
+  "tasc_car_1559353": {
+    "title": "TASC car-car 1559353",
+    "file": "tasc_car_1559353.xosc",
+    "group": "car",
+    "case": "1559353",
+    "source": "C_original_1559353.xosc",
+    "source_sha1": "dc68c743e254be9309b25d83577aa353c4a700ef"
+  },
+  "tasc_car_1559945": {
+    "title": "TASC car-car 1559945",
+    "file": "tasc_car_1559945.xosc",
+    "group": "car",
+    "case": "1559945",
+    "source": "C_original_1559945.xosc",
+    "source_sha1": "664ba13df7015432574fb7f15cc4eba449e93d3e"
+  },
+  "tasc_car_1561527": {
+    "title": "TASC car-car 1561527",
+    "file": "tasc_car_1561527.xosc",
+    "group": "car",
+    "case": "1561527",
+    "source": "C_original_1561527.xosc",
+    "source_sha1": "3450e065dee7ed61197ed1d6c6fa36848d34aa19"
+  },
+  "tasc_car_1562177": {
+    "title": "TASC car-car 1562177",
+    "file": "tasc_car_1562177.xosc",
+    "group": "car",
+    "case": "1562177",
+    "source": "C_original_1562177.xosc",
+    "source_sha1": "b62e21cdaa11c57963f06c2fc14f01f4ca73ff52"
+  },
+  "tasc_car_1564060": {
+    "title": "TASC car-car 1564060",
+    "file": "tasc_car_1564060.xosc",
+    "group": "car",
+    "case": "1564060",
+    "source": "C_original_1564060.xosc",
+    "source_sha1": "a9a09375f0a185a51ad48183cb3789077a25917b"
+  },
+  "tasc_car_1566254": {
+    "title": "TASC car-car 1566254",
+    "file": "tasc_car_1566254.xosc",
+    "group": "car",
+    "case": "1566254",
+    "source": "C_original_1566254.xosc",
+    "source_sha1": "ca97a3c0827471619dcbda752f1d1a1f1104b0b0"
+  },
+  "tasc_car_1566351": {
+    "title": "TASC car-car 1566351",
+    "file": "tasc_car_1566351.xosc",
+    "group": "car",
+    "case": "1566351",
+    "source": "C_original_1566351.xosc",
+    "source_sha1": "b3907454917a5f2fed3399b435833d12a3821bac"
+  },
+  "tasc_car_1567399": {
+    "title": "TASC car-car 1567399",
+    "file": "tasc_car_1567399.xosc",
+    "group": "car",
+    "case": "1567399",
+    "source": "C_original_1567399.xosc",
+    "source_sha1": "ca506b3755902012101a5d2671d36ec80a29a4b9"
+  },
+  "tasc_car_1567535": {
+    "title": "TASC car-car 1567535",
+    "file": "tasc_car_1567535.xosc",
+    "group": "car",
+    "case": "1567535",
+    "source": "C_original_1567535.xosc",
+    "source_sha1": "906e67fa45efba4350bfa8e807d3372d61669e5c"
+  },
+  "tasc_car_1567593": {
+    "title": "TASC car-car 1567593",
+    "file": "tasc_car_1567593.xosc",
+    "group": "car",
+    "case": "1567593",
+    "source": "C_original_1567593.xosc",
+    "source_sha1": "8691718337f8e4d92ab26e708b5c066447f74995"
+  },
+  "tasc_car_1567654": {
+    "title": "TASC car-car 1567654",
+    "file": "tasc_car_1567654.xosc",
+    "group": "car",
+    "case": "1567654",
+    "source": "C_original_1567654.xosc",
+    "source_sha1": "11c0bac19e33feb7d71d686d8659e8d8569a5645"
+  },
+  "tasc_car_1567734": {
+    "title": "TASC car-car 1567734",
+    "file": "tasc_car_1567734.xosc",
+    "group": "car",
+    "case": "1567734",
+    "source": "C_original_1567734.xosc",
+    "source_sha1": "c08be8598515403267eaf82bded992d0a678398a"
+  },
+  "tasc_car_1568051": {
+    "title": "TASC car-car 1568051",
+    "file": "tasc_car_1568051.xosc",
+    "group": "car",
+    "case": "1568051",
+    "source": "C_original_1568051.xosc",
+    "source_sha1": "298201082ae1811f932b763813269b66f138e7d0"
+  },
+  "tasc_car_1568678": {
+    "title": "TASC car-car 1568678",
+    "file": "tasc_car_1568678.xosc",
+    "group": "car",
+    "case": "1568678",
+    "source": "C_original_1568678.xosc",
+    "source_sha1": "b72b5bc31ba1cc31597ed813b1344b624d811fb8"
+  },
+  "tasc_car_1569873": {
+    "title": "TASC car-car 1569873",
+    "file": "tasc_car_1569873.xosc",
+    "group": "car",
+    "case": "1569873",
+    "source": "C_original_1569873.xosc",
+    "source_sha1": "b3d36d4379ca702e803d06de8ec8162ec1f25408"
+  },
+  "tasc_car_1570387": {
+    "title": "TASC car-car 1570387",
+    "file": "tasc_car_1570387.xosc",
+    "group": "car",
+    "case": "1570387",
+    "source": "C_original_1570387.xosc",
+    "source_sha1": "48253884ea90620fa918cc50069625785d8702e6"
+  },
+  "tasc_car_1570705": {
+    "title": "TASC car-car 1570705",
+    "file": "tasc_car_1570705.xosc",
+    "group": "car",
+    "case": "1570705",
+    "source": "C_original_1570705.xosc",
+    "source_sha1": "822441f736b186863c8b42b72ac53ed2f1c4660d"
+  },
+  "tasc_car_1571564": {
+    "title": "TASC car-car 1571564",
+    "file": "tasc_car_1571564.xosc",
+    "group": "car",
+    "case": "1571564",
+    "source": "C_original_1571564.xosc",
+    "source_sha1": "e239f5ac5b45926f3dfcf39bbb65226e937b8462"
+  },
+  "tasc_car_1571693": {
+    "title": "TASC car-car 1571693",
+    "file": "tasc_car_1571693.xosc",
+    "group": "car",
+    "case": "1571693",
+    "source": "C_original_1571693.xosc",
+    "source_sha1": "9dcd71607b1d9812792ebda22c1de7cea7ea88aa"
+  },
+  "tasc_car_1573661": {
+    "title": "TASC car-car 1573661",
+    "file": "tasc_car_1573661.xosc",
+    "group": "car",
+    "case": "1573661",
+    "source": "C_original_1573661.xosc",
+    "source_sha1": "4d5cb9736fd6460a4010f519c5baa8e6b4b40dc6"
+  },
+  "tasc_car_1574070": {
+    "title": "TASC car-car 1574070",
+    "file": "tasc_car_1574070.xosc",
+    "group": "car",
+    "case": "1574070",
+    "source": "C_original_1574070.xosc",
+    "source_sha1": "855ad0c5acf9e045c99575431c3c3be2533bf2a6"
+  },
+  "tasc_car_1575664": {
+    "title": "TASC car-car 1575664",
+    "file": "tasc_car_1575664.xosc",
+    "group": "car",
+    "case": "1575664",
+    "source": "C_original_1575664.xosc",
+    "source_sha1": "465bc44bf341c0acb045a5821cc8e888175fd4dc"
+  },
+  "tasc_car_1576311": {
+    "title": "TASC car-car 1576311",
+    "file": "tasc_car_1576311.xosc",
+    "group": "car",
+    "case": "1576311",
+    "source": "C_original_1576311.xosc",
+    "source_sha1": "5c34bf27118f4256c9910f03038eef18a61c432e"
+  },
+  "tasc_car_1577615": {
+    "title": "TASC car-car 1577615",
+    "file": "tasc_car_1577615.xosc",
+    "group": "car",
+    "case": "1577615",
+    "source": "C_original_1577615.xosc",
+    "source_sha1": "578499f2a9ccdb6fa61f750c117045b0d2e6ada7"
+  },
+  "tasc_car_1577780": {
+    "title": "TASC car-car 1577780",
+    "file": "tasc_car_1577780.xosc",
+    "group": "car",
+    "case": "1577780",
+    "source": "C_original_1577780.xosc",
+    "source_sha1": "908606555a7d1519a1416dc7fdb6f32b85c06464"
+  },
+  "tasc_car_1578257": {
+    "title": "TASC car-car 1578257",
+    "file": "tasc_car_1578257.xosc",
+    "group": "car",
+    "case": "1578257",
+    "source": "C_original_1578257.xosc",
+    "source_sha1": "61159eedafc04683d10c7ceda62ddd0638901b6b"
+  },
+  "tasc_car_1579400": {
+    "title": "TASC car-car 1579400",
+    "file": "tasc_car_1579400.xosc",
+    "group": "car",
+    "case": "1579400",
+    "source": "C_original_1579400.xosc",
+    "source_sha1": "817adc0772036c529cfff2b46a37af3e4985440c"
+  },
+  "tasc_car_1580372": {
+    "title": "TASC car-car 1580372",
+    "file": "tasc_car_1580372.xosc",
+    "group": "car",
+    "case": "1580372",
+    "source": "C_original_1580372.xosc",
+    "source_sha1": "28100ef330ded24ca02e6d67a567d44090a8b094"
+  },
+  "tasc_car_1580401": {
+    "title": "TASC car-car 1580401",
+    "file": "tasc_car_1580401.xosc",
+    "group": "car",
+    "case": "1580401",
+    "source": "C_original_1580401.xosc",
+    "source_sha1": "77c13d10e18ea419a10676e6628fed08f48e778f"
+  },
+  "tasc_car_1580468": {
+    "title": "TASC car-car 1580468",
+    "file": "tasc_car_1580468.xosc",
+    "group": "car",
+    "case": "1580468",
+    "source": "C_original_1580468.xosc",
+    "source_sha1": "5667b891c2564149dfad408fbba94a168aed73f9"
+  },
+  "tasc_car_1581937": {
+    "title": "TASC car-car 1581937",
+    "file": "tasc_car_1581937.xosc",
+    "group": "car",
+    "case": "1581937",
+    "source": "C_original_1581937.xosc",
+    "source_sha1": "08f490c55f5d0909e9e36dd9b059b04d7b9f8d9a"
+  },
+  "tasc_car_1582032": {
+    "title": "TASC car-car 1582032",
+    "file": "tasc_car_1582032.xosc",
+    "group": "car",
+    "case": "1582032",
+    "source": "C_original_1582032.xosc",
+    "source_sha1": "86254ce9019efcc1a5f89edda987ee37823b6565"
+  },
+  "tasc_car_1582583": {
+    "title": "TASC car-car 1582583",
+    "file": "tasc_car_1582583.xosc",
+    "group": "car",
+    "case": "1582583",
+    "source": "C_original_1582583.xosc",
+    "source_sha1": "8bb5f67c8f7d4368a7890d05ce66cd765b804bba"
+  },
+  "tasc_car_1583291": {
+    "title": "TASC car-car 1583291",
+    "file": "tasc_car_1583291.xosc",
+    "group": "car",
+    "case": "1583291",
+    "source": "C_original_1583291.xosc",
+    "source_sha1": "e5da2f94d4daf0ebdd03ca587d44a25cbe38b637"
+  },
+  "tasc_car_1583979": {
+    "title": "TASC car-car 1583979",
+    "file": "tasc_car_1583979.xosc",
+    "group": "car",
+    "case": "1583979",
+    "source": "C_original_1583979.xosc",
+    "source_sha1": "1891b72f3be9facce06f501ee5ca3018d29d059e"
+  },
+  "tasc_car_1584738": {
+    "title": "TASC car-car 1584738",
+    "file": "tasc_car_1584738.xosc",
+    "group": "car",
+    "case": "1584738",
+    "source": "C_original_1584738.xosc",
+    "source_sha1": "9450b9ee0488d3b17160c4e1621158c450a6385d"
+  },
+  "tasc_car_1588524": {
+    "title": "TASC car-car 1588524",
+    "file": "tasc_car_1588524.xosc",
+    "group": "car",
+    "case": "1588524",
+    "source": "C_original_1588524.xosc",
+    "source_sha1": "00c1ea5a0a6ee302daa2a7e40793de988c300d39"
+  },
+  "tasc_car_1590539": {
+    "title": "TASC car-car 1590539",
+    "file": "tasc_car_1590539.xosc",
+    "group": "car",
+    "case": "1590539",
+    "source": "C_original_1590539.xosc",
+    "source_sha1": "0942e6e113a47f7016933a5429578908773aa9a6"
+  },
+  "tasc_car_1593357": {
+    "title": "TASC car-car 1593357",
+    "file": "tasc_car_1593357.xosc",
+    "group": "car",
+    "case": "1593357",
+    "source": "C_original_1593357.xosc",
+    "source_sha1": "5bb6049da94fe2644319e087a777df64c3697a1a"
+  },
+  "tasc_car_1593831": {
+    "title": "TASC car-car 1593831",
+    "file": "tasc_car_1593831.xosc",
+    "group": "car",
+    "case": "1593831",
+    "source": "C_original_1593831.xosc",
+    "source_sha1": "efb843f7204c69a0dfaeb14279959b28866df54e"
+  },
+  "tasc_car_1595368": {
+    "title": "TASC car-car 1595368",
+    "file": "tasc_car_1595368.xosc",
+    "group": "car",
+    "case": "1595368",
+    "source": "C_original_1595368.xosc",
+    "source_sha1": "a70d34dfb140f8f4c1a6749fccc3c3c0cbc8cb1b"
+  },
+  "tasc_car_1595962": {
+    "title": "TASC car-car 1595962",
+    "file": "tasc_car_1595962.xosc",
+    "group": "car",
+    "case": "1595962",
+    "source": "C_original_1595962.xosc",
+    "source_sha1": "4450b1ba2d2d03d3d98a98946504606cf4199d09"
+  },
+  "tasc_car_1595999": {
+    "title": "TASC car-car 1595999",
+    "file": "tasc_car_1595999.xosc",
+    "group": "car",
+    "case": "1595999",
+    "source": "C_original_1595999.xosc",
+    "source_sha1": "12dd18eaa8daebf341ea4d7932d8fd5eb3e8f609"
+  },
+  "tasc_car_1596157": {
+    "title": "TASC car-car 1596157",
+    "file": "tasc_car_1596157.xosc",
+    "group": "car",
+    "case": "1596157",
+    "source": "C_original_1596157.xosc",
+    "source_sha1": "c794c1f283d04e6157680db3bff6629af04aa1cc"
+  },
+  "tasc_car_1596289": {
+    "title": "TASC car-car 1596289",
+    "file": "tasc_car_1596289.xosc",
+    "group": "car",
+    "case": "1596289",
+    "source": "C_original_1596289.xosc",
+    "source_sha1": "bc02f06684a3b5aa1e9dc5d29c795456af02b7ca"
+  },
+  "tasc_car_1596882": {
+    "title": "TASC car-car 1596882",
+    "file": "tasc_car_1596882.xosc",
+    "group": "car",
+    "case": "1596882",
+    "source": "C_original_1596882.xosc",
+    "source_sha1": "6b9ebb2ffefb3f0c526c7fb152876809181a8001"
+  },
+  "tasc_car_1596912": {
+    "title": "TASC car-car 1596912",
+    "file": "tasc_car_1596912.xosc",
+    "group": "car",
+    "case": "1596912",
+    "source": "C_original_1596912.xosc",
+    "source_sha1": "7796b25e125c8b01ebbaad06e41ff6e463865817"
+  },
+  "tasc_car_1599624": {
+    "title": "TASC car-car 1599624",
+    "file": "tasc_car_1599624.xosc",
+    "group": "car",
+    "case": "1599624",
+    "source": "C_original_1599624.xosc",
+    "source_sha1": "dc9a746b94e7718ecdafd17569b3c0cbe715096f"
+  },
+  "tasc_car_1600039": {
+    "title": "TASC car-car 1600039",
+    "file": "tasc_car_1600039.xosc",
+    "group": "car",
+    "case": "1600039",
+    "source": "C_original_1600039.xosc",
+    "source_sha1": "57dbfe3ed8bb548c0f8ca2002ca22cf328cc2a2e"
+  },
+  "tasc_car_1602802": {
+    "title": "TASC car-car 1602802",
+    "file": "tasc_car_1602802.xosc",
+    "group": "car",
+    "case": "1602802",
+    "source": "C_original_1602802.xosc",
+    "source_sha1": "90f501fd294c137c868d9c336dc3891edbabec84"
+  },
+  "tasc_car_1603016": {
+    "title": "TASC car-car 1603016",
+    "file": "tasc_car_1603016.xosc",
+    "group": "car",
+    "case": "1603016",
+    "source": "C_original_1603016.xosc",
+    "source_sha1": "3727cc8c1e3369f3eb2764bbfcd0b27fe7a3a645"
+  },
+  "tasc_car_1603387": {
+    "title": "TASC car-car 1603387",
+    "file": "tasc_car_1603387.xosc",
+    "group": "car",
+    "case": "1603387",
+    "source": "C_original_1603387.xosc",
+    "source_sha1": "f3304731df034026b699cf868b57f4ef5ffa62f7"
+  },
+  "tasc_car_1603546": {
+    "title": "TASC car-car 1603546",
+    "file": "tasc_car_1603546.xosc",
+    "group": "car",
+    "case": "1603546",
+    "source": "C_original_1603546.xosc",
+    "source_sha1": "63b6ffbb211333ac6659b5bcf93ee807d28d3cbd"
+  },
+  "tasc_car_1604269": {
+    "title": "TASC car-car 1604269",
+    "file": "tasc_car_1604269.xosc",
+    "group": "car",
+    "case": "1604269",
+    "source": "C_original_1604269.xosc",
+    "source_sha1": "bdfd396edcf46dac08416de6f73cd4efafe59ddc"
+  },
+  "tasc_car_1604582": {
+    "title": "TASC car-car 1604582",
+    "file": "tasc_car_1604582.xosc",
+    "group": "car",
+    "case": "1604582",
+    "source": "C_original_1604582.xosc",
+    "source_sha1": "2bb4f82d4b3ac98846974739952245238000dc4f"
+  },
+  "tasc_car_1604966": {
+    "title": "TASC car-car 1604966",
+    "file": "tasc_car_1604966.xosc",
+    "group": "car",
+    "case": "1604966",
+    "source": "C_original_1604966.xosc",
+    "source_sha1": "13178e3fb5967edc53875b48bb5aad07efecad1d"
+  },
+  "tasc_car_1605269": {
+    "title": "TASC car-car 1605269",
+    "file": "tasc_car_1605269.xosc",
+    "group": "car",
+    "case": "1605269",
+    "source": "C_original_1605269.xosc",
+    "source_sha1": "b87692f3a10a58e5184649b232fb63bafded3471"
+  },
+  "tasc_car_1605406": {
+    "title": "TASC car-car 1605406",
+    "file": "tasc_car_1605406.xosc",
+    "group": "car",
+    "case": "1605406",
+    "source": "C_original_1605406.xosc",
+    "source_sha1": "3d8f871db782d507c02020366fca89e19bdee27f"
+  },
+  "tasc_car_1605930": {
+    "title": "TASC car-car 1605930",
+    "file": "tasc_car_1605930.xosc",
+    "group": "car",
+    "case": "1605930",
+    "source": "C_original_1605930.xosc",
+    "source_sha1": "e63d4554c6e1a9185845aa8802b3642158c708f9"
+  },
+  "tasc_car_1606311": {
+    "title": "TASC car-car 1606311",
+    "file": "tasc_car_1606311.xosc",
+    "group": "car",
+    "case": "1606311",
+    "source": "C_original_1606311.xosc",
+    "source_sha1": "968df2d7e449d5015b3e85f7ebc8d3ac3ed98e89"
+  },
+  "tasc_car_1607317": {
+    "title": "TASC car-car 1607317",
+    "file": "tasc_car_1607317.xosc",
+    "group": "car",
+    "case": "1607317",
+    "source": "C_original_1607317.xosc",
+    "source_sha1": "56719abb777a5714a4ed687880a1eef493cda582"
+  },
+  "tasc_car_1607466": {
+    "title": "TASC car-car 1607466",
+    "file": "tasc_car_1607466.xosc",
+    "group": "car",
+    "case": "1607466",
+    "source": "C_original_1607466.xosc",
+    "source_sha1": "80aa82bf865ceaf0dc37b8fb535ddffcfa516ef7"
+  },
+  "tasc_car_1611189": {
+    "title": "TASC car-car 1611189",
+    "file": "tasc_car_1611189.xosc",
+    "group": "car",
+    "case": "1611189",
+    "source": "C_original_1611189.xosc",
+    "source_sha1": "de551ce1c1198dcc5177b9b50884e3d7c45bd048"
+  },
+  "tasc_car_1612841": {
+    "title": "TASC car-car 1612841",
+    "file": "tasc_car_1612841.xosc",
+    "group": "car",
+    "case": "1612841",
+    "source": "C_original_1612841.xosc",
+    "source_sha1": "5f8637454564ec57c42384fa9fa8f320fffb8b40"
+  },
+  "tasc_car_1613001": {
+    "title": "TASC car-car 1613001",
+    "file": "tasc_car_1613001.xosc",
+    "group": "car",
+    "case": "1613001",
+    "source": "C_original_1613001.xosc",
+    "source_sha1": "cfec44e815e724c717b7377683a73e231282a03a"
+  },
+  "tasc_car_1613182": {
+    "title": "TASC car-car 1613182",
+    "file": "tasc_car_1613182.xosc",
+    "group": "car",
+    "case": "1613182",
+    "source": "C_original_1613182.xosc",
+    "source_sha1": "6b2545098502a16afcfa20916a6614e7c4aed128"
+  },
+  "tasc_car_1613618": {
+    "title": "TASC car-car 1613618",
+    "file": "tasc_car_1613618.xosc",
+    "group": "car",
+    "case": "1613618",
+    "source": "C_original_1613618.xosc",
+    "source_sha1": "d0a94299564e9119f471cb2689e5be5de57c9299"
+  },
+  "tasc_car_1614631": {
+    "title": "TASC car-car 1614631",
+    "file": "tasc_car_1614631.xosc",
+    "group": "car",
+    "case": "1614631",
+    "source": "C_original_1614631.xosc",
+    "source_sha1": "5828a498c6a02b8c0015e5a5d51bba42a23d555b"
+  },
+  "tasc_car_1615476": {
+    "title": "TASC car-car 1615476",
+    "file": "tasc_car_1615476.xosc",
+    "group": "car",
+    "case": "1615476",
+    "source": "C_original_1615476.xosc",
+    "source_sha1": "e0c7097393e118a25f22d6d13c43e909199d14a6"
+  },
+  "tasc_car_1615539": {
+    "title": "TASC car-car 1615539",
+    "file": "tasc_car_1615539.xosc",
+    "group": "car",
+    "case": "1615539",
+    "source": "C_original_1615539.xosc",
+    "source_sha1": "8c9d8d21e5ec23d719aba97db3c4d4b8112b2cfc"
+  },
+  "tasc_car_1615602": {
+    "title": "TASC car-car 1615602",
+    "file": "tasc_car_1615602.xosc",
+    "group": "car",
+    "case": "1615602",
+    "source": "C_original_1615602.xosc",
+    "source_sha1": "e7981857af8ef8f16328af656d49f10f1dbd1927"
+  },
+  "tasc_car_1616377": {
+    "title": "TASC car-car 1616377",
+    "file": "tasc_car_1616377.xosc",
+    "group": "car",
+    "case": "1616377",
+    "source": "C_original_1616377.xosc",
+    "source_sha1": "cdd0f670a7dc93bccb254c7c4caa6ad4dbc5a9a9"
+  },
+  "tasc_car_1620061": {
+    "title": "TASC car-car 1620061",
+    "file": "tasc_car_1620061.xosc",
+    "group": "car",
+    "case": "1620061",
+    "source": "C_original_1620061.xosc",
+    "source_sha1": "61980f3bec66acb88d05009bfb6e8e7dc349fd40"
+  },
+  "tasc_car_1620673": {
+    "title": "TASC car-car 1620673",
+    "file": "tasc_car_1620673.xosc",
+    "group": "car",
+    "case": "1620673",
+    "source": "C_original_1620673.xosc",
+    "source_sha1": "0dc4212779e24abe000367504c710a8bb94a20c2"
+  },
+  "tasc_car_1620706": {
+    "title": "TASC car-car 1620706",
+    "file": "tasc_car_1620706.xosc",
+    "group": "car",
+    "case": "1620706",
+    "source": "C_original_1620706.xosc",
+    "source_sha1": "8b48192d2e64d6b7fb82bd37022d4cf9d6b7e43a"
+  },
+  "tasc_car_1620879": {
+    "title": "TASC car-car 1620879",
+    "file": "tasc_car_1620879.xosc",
+    "group": "car",
+    "case": "1620879",
+    "source": "C_original_1620879.xosc",
+    "source_sha1": "09270d99e0991956359306917986f61a556021cb"
+  },
+  "tasc_car_1621540": {
+    "title": "TASC car-car 1621540",
+    "file": "tasc_car_1621540.xosc",
+    "group": "car",
+    "case": "1621540",
+    "source": "C_original_1621540.xosc",
+    "source_sha1": "391237bcc1838878290ad014b155537d2949915f"
+  },
+  "tasc_car_1621714": {
+    "title": "TASC car-car 1621714",
+    "file": "tasc_car_1621714.xosc",
+    "group": "car",
+    "case": "1621714",
+    "source": "C_original_1621714.xosc",
+    "source_sha1": "e1d38a465d746aca4390772e933b865f99fc9391"
+  },
+  "tasc_car_1622371": {
+    "title": "TASC car-car 1622371",
+    "file": "tasc_car_1622371.xosc",
+    "group": "car",
+    "case": "1622371",
+    "source": "C_original_1622371.xosc",
+    "source_sha1": "bb28bf95d2c9ff437b0e0f3e2b058613dac77079"
+  },
+  "tasc_car_1623203": {
+    "title": "TASC car-car 1623203",
+    "file": "tasc_car_1623203.xosc",
+    "group": "car",
+    "case": "1623203",
+    "source": "C_original_1623203.xosc",
+    "source_sha1": "d79f2e9135798641f94b817cb138414f7866c07b"
+  },
+  "tasc_car_1623731": {
+    "title": "TASC car-car 1623731",
+    "file": "tasc_car_1623731.xosc",
+    "group": "car",
+    "case": "1623731",
+    "source": "C_original_1623731.xosc",
+    "source_sha1": "f576b0e3d56cf30f9c23fc3b7baae73a590dea49"
+  },
+  "tasc_car_1624715": {
+    "title": "TASC car-car 1624715",
+    "file": "tasc_car_1624715.xosc",
+    "group": "car",
+    "case": "1624715",
+    "source": "C_original_1624715.xosc",
+    "source_sha1": "19f34b3d3038ffcee6ab1603437f384e9722563f"
+  },
+  "tasc_car_1625100": {
+    "title": "TASC car-car 1625100",
+    "file": "tasc_car_1625100.xosc",
+    "group": "car",
+    "case": "1625100",
+    "source": "C_original_1625100.xosc",
+    "source_sha1": "fdb4262f36a447b4142e84c908f06e223c88ae1b"
+  },
+  "tasc_car_1627725": {
+    "title": "TASC car-car 1627725",
+    "file": "tasc_car_1627725.xosc",
+    "group": "car",
+    "case": "1627725",
+    "source": "C_original_1627725.xosc",
+    "source_sha1": "2ded138185fc5ed037f896441a5e6154492b7275"
+  },
+  "tasc_car_1640444": {
+    "title": "TASC car-car 1640444",
+    "file": "tasc_car_1640444.xosc",
+    "group": "car",
+    "case": "1640444",
+    "source": "C_original_1640444.xosc",
+    "source_sha1": "559e7791afc9406859912ceddf913b2e364b279a"
+  },
+  "tasc_cyclist_1543798": {
+    "title": "TASC car-cyclist 1543798",
+    "file": "tasc_cyclist_1543798.xosc",
+    "group": "cyclist",
+    "case": "1543798",
+    "source": "C_original_1543798.xosc",
+    "source_sha1": "52141a606641dd78e3331124e2dd16c2b7c058f4"
+  },
+  "tasc_cyclist_1545541": {
+    "title": "TASC car-cyclist 1545541",
+    "file": "tasc_cyclist_1545541.xosc",
+    "group": "cyclist",
+    "case": "1545541",
+    "source": "C_original_1545541.xosc",
+    "source_sha1": "d89d02e4b08b8f5a9602d415c5793d0be4ee5b91"
+  },
+  "tasc_cyclist_1555620": {
+    "title": "TASC car-cyclist 1555620",
+    "file": "tasc_cyclist_1555620.xosc",
+    "group": "cyclist",
+    "case": "1555620",
+    "source": "C_original_1555620.xosc",
+    "source_sha1": "b042c3769695ed9962785909cfc939e6d188347b"
+  },
+  "tasc_cyclist_1556646": {
+    "title": "TASC car-cyclist 1556646",
+    "file": "tasc_cyclist_1556646.xosc",
+    "group": "cyclist",
+    "case": "1556646",
+    "source": "C_original_1556646.xosc",
+    "source_sha1": "b5fdda269da0cf10171e917a09ff9624eefd8452"
+  },
+  "tasc_cyclist_1559558": {
+    "title": "TASC car-cyclist 1559558",
+    "file": "tasc_cyclist_1559558.xosc",
+    "group": "cyclist",
+    "case": "1559558",
+    "source": "C_original_1559558.xosc",
+    "source_sha1": "cf437473582de31913e415db17e872f28220ed6e"
+  },
+  "tasc_cyclist_1573754": {
+    "title": "TASC car-cyclist 1573754",
+    "file": "tasc_cyclist_1573754.xosc",
+    "group": "cyclist",
+    "case": "1573754",
+    "source": "C_original_1573754.xosc",
+    "source_sha1": "d4c5116fd13974fb565cd9e44eabe524c32db675"
+  },
+  "tasc_cyclist_1576838": {
+    "title": "TASC car-cyclist 1576838",
+    "file": "tasc_cyclist_1576838.xosc",
+    "group": "cyclist",
+    "case": "1576838",
+    "source": "C_original_1576838.xosc",
+    "source_sha1": "18a6266525ab1b5fb3217bcc079db379426ee2a9"
+  },
+  "tasc_cyclist_1578866": {
+    "title": "TASC car-cyclist 1578866",
+    "file": "tasc_cyclist_1578866.xosc",
+    "group": "cyclist",
+    "case": "1578866",
+    "source": "C_original_1578866.xosc",
+    "source_sha1": "c82c45529ad6ec7365bab7c8660ff608eb1a0373"
+  },
+  "tasc_cyclist_1582908": {
+    "title": "TASC car-cyclist 1582908",
+    "file": "tasc_cyclist_1582908.xosc",
+    "group": "cyclist",
+    "case": "1582908",
+    "source": "C_original_1582908.xosc",
+    "source_sha1": "9364ace462f7f401acdfb96a0a3ba29c122d9913"
+  },
+  "tasc_cyclist_1584185": {
+    "title": "TASC car-cyclist 1584185",
+    "file": "tasc_cyclist_1584185.xosc",
+    "group": "cyclist",
+    "case": "1584185",
+    "source": "C_original_1584185.xosc",
+    "source_sha1": "245d7335f97d6dde4b15785b5bc6a446cfb21803"
+  },
+  "tasc_cyclist_1587562": {
+    "title": "TASC car-cyclist 1587562",
+    "file": "tasc_cyclist_1587562.xosc",
+    "group": "cyclist",
+    "case": "1587562",
+    "source": "C_original_1587562.xosc",
+    "source_sha1": "a5671e9903ee6b1b18b99b86382b034fe277bfa0"
+  },
+  "tasc_cyclist_1588522": {
+    "title": "TASC car-cyclist 1588522",
+    "file": "tasc_cyclist_1588522.xosc",
+    "group": "cyclist",
+    "case": "1588522",
+    "source": "C_original_1588522.xosc",
+    "source_sha1": "4b8a03a9fa3376b1304b3893053f8ee46546717f"
+  },
+  "tasc_cyclist_1598752": {
+    "title": "TASC car-cyclist 1598752",
+    "file": "tasc_cyclist_1598752.xosc",
+    "group": "cyclist",
+    "case": "1598752",
+    "source": "C_original_1598752.xosc",
+    "source_sha1": "72a244a1c13228dac5dd9b65053ad79854933f61"
+  },
+  "tasc_cyclist_1605754": {
+    "title": "TASC car-cyclist 1605754",
+    "file": "tasc_cyclist_1605754.xosc",
+    "group": "cyclist",
+    "case": "1605754",
+    "source": "C_original_1605754.xosc",
+    "source_sha1": "b05e958c41d9d806970816908191d09551cf7770"
+  },
+  "tasc_cyclist_1605833": {
+    "title": "TASC car-cyclist 1605833",
+    "file": "tasc_cyclist_1605833.xosc",
+    "group": "cyclist",
+    "case": "1605833",
+    "source": "C_original_1605833.xosc",
+    "source_sha1": "e156899dbf978daacb8a8de32d9954db7ba31852"
+  },
+  "tasc_cyclist_1609518": {
+    "title": "TASC car-cyclist 1609518",
+    "file": "tasc_cyclist_1609518.xosc",
+    "group": "cyclist",
+    "case": "1609518",
+    "source": "C_original_1609518.xosc",
+    "source_sha1": "b3a210112ba13f62f400f44a580ded603483a91c"
+  },
+  "tasc_cyclist_1609758": {
+    "title": "TASC car-cyclist 1609758",
+    "file": "tasc_cyclist_1609758.xosc",
+    "group": "cyclist",
+    "case": "1609758",
+    "source": "C_original_1609758.xosc",
+    "source_sha1": "ef9dc952f6325f2c2c82a8924d1f2478691c644c"
+  },
+  "tasc_cyclist_1610752": {
+    "title": "TASC car-cyclist 1610752",
+    "file": "tasc_cyclist_1610752.xosc",
+    "group": "cyclist",
+    "case": "1610752",
+    "source": "C_original_1610752.xosc",
+    "source_sha1": "71ded578181afeb4f8fed8623fa25b703d183ff0"
+  },
+  "tasc_cyclist_1613679": {
+    "title": "TASC car-cyclist 1613679",
+    "file": "tasc_cyclist_1613679.xosc",
+    "group": "cyclist",
+    "case": "1613679",
+    "source": "C_original_1613679.xosc",
+    "source_sha1": "c663fbac97b24d2a3bc76a91dcd4ff678e80fddf"
+  },
+  "tasc_cyclist_1618544": {
+    "title": "TASC car-cyclist 1618544",
+    "file": "tasc_cyclist_1618544.xosc",
+    "group": "cyclist",
+    "case": "1618544",
+    "source": "C_original_1618544.xosc",
+    "source_sha1": "27e4d2d70e74f770b3da8a425f111e831d27a045"
+  },
+  "tasc_cyclist_1624263": {
+    "title": "TASC car-cyclist 1624263",
+    "file": "tasc_cyclist_1624263.xosc",
+    "group": "cyclist",
+    "case": "1624263",
+    "source": "C_original_1624263.xosc",
+    "source_sha1": "1d67a4573eadaa71763d71099954d51f0bc1e11f"
+  },
+  "ncap_cbfa_60": {
+    "title": "NCAP CBFA 60 kph",
+    "file": "ncap_cbfa_60.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbfa_70": {
+    "title": "NCAP CBFA 70 kph",
+    "file": "ncap_cbfa_70.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbla_60": {
+    "title": "NCAP CBLA 60 kph",
+    "file": "ncap_cbla_60.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbla_70": {
+    "title": "NCAP CBLA 70 kph",
+    "file": "ncap_cbla_70.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_60": {
+    "title": "NCAP CBNA 60 kph",
+    "file": "ncap_cbna_60.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_70": {
+    "title": "NCAP CBNA 70 kph",
+    "file": "ncap_cbna_70.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  }
+}

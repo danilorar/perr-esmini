@@ -23,6 +23,8 @@ A target is a dict:
     change      range        centre-to-centre distance; the target moves along the line of sight
                 x, y         centre of its box; when changed, they win over range
                 heading, speed, vx, vy, vz, ax, ay, az, length, width
+                bearing_error  radians, left positive: turns the target about the ego at the range it ends up with, so
+                             plugins that run later may still change range; ignored when x, y were changed
                 seen         False: the controller does not see the target this step
                 log          values for perception_applied.tsv, under the names in LOG
     shared      class_correct (identification sets it, size reads it), predicted (set by detection)
@@ -35,6 +37,7 @@ For v1, at most one generator is allowed, last in the list: truth-relative plugi
 receive synthetic objects without a true state. FP metadata stays in separate evaluator logs.
 """
 import csv
+import hashlib
 import importlib
 import math
 from pathlib import Path
@@ -60,6 +63,15 @@ def all_plugins():
             if hasattr(module, 'Error') and hasattr(module, 'SETTINGS'):
                 found[info.name] = module
     return dict(sorted(found.items()))
+
+
+def plugin_seed(c):
+    """Seed the plugins draw from: the configured seed mixed with the scenario name, or the configured seed itself
+    with seed_scope "shared" (every scenario then gets the same samples)."""
+    if c.get('seed_scope', 'scenario') == 'shared':
+        return c['seed']
+    digest = hashlib.sha256(f'{c["seed"]}:{c["scenario"]}'.encode('utf-8')).digest()
+    return int.from_bytes(digest[:4], 'big') >> 1
 
 
 def label(entry):
@@ -111,7 +123,7 @@ def validate(entries, c):
                     for key, default in module.SETTINGS.items()}
         if hasattr(module, 'check'):
             try:
-                module.check(settings, SimpleNamespace(seed=c['seed'], dt_s=c['dt_s'], controller=c['controller']))
+                module.check(settings, SimpleNamespace(seed=plugin_seed(c), dt_s=c['dt_s'], controller=c['controller']))
             except ValueError as error:
                 raise ValueError(f'{where}: {error}') from None
         checked.append({'type': entry['type'], **({'name': entry['name']} if 'name' in entry else {}), **settings})
@@ -129,7 +141,7 @@ class Chain:
         self.plugins, self.generators, self.columns = [], [], []
         for entry in c['errors']:
             module = plugins[entry['type']]
-            run = SimpleNamespace(seed=c['seed'], dt_s=c['dt_s'], steps=self.steps, duration_s=c['duration_s'],
+            run = SimpleNamespace(seed=plugin_seed(c), dt_s=c['dt_s'], steps=self.steps, duration_s=c['duration_s'],
                                   scenario=c['scenario'], ego=scenario.ego, targets=scenario.targets, label=label(entry))
             settings = {key: value for key, value in entry.items() if key not in ('type', 'name')}
             destination = self.generators if getattr(module, 'GENERATES_OBJECTS', False) else self.plugins
@@ -175,7 +187,7 @@ class Chain:
             true = dict(zip(STATE, values))
             targets.append({'id': self.ids.get(name), 'name': name, 'true': true, 'true_range': values[14],
                             'range': values[14], **true, 'seen': True, 'class_correct': True, 'predicted': False,
-                            'log': {}})
+                            'bearing_error': 0.0, 'log': {}})
         step = round(t / self.dt)
         if step >= self.steps:
             raise RuntimeError(f'The run is longer than its error samples (t={t} s).')
@@ -188,6 +200,7 @@ class Chain:
                 note.update({f'{name}.{key}': value for key, value in target['log'].items()})
         reply = [PREFIX, b'R']
         for target, note in zip(targets, notes):
+            self.turn(ego, target)
             reply += self.encode(target)
             self.write_log(t, ego, target, note)
         for _, generator in self.generators:
@@ -210,6 +223,16 @@ class Chain:
                     heading_rad=obj['heading'], speed_mps=obj['speed'], vx_mps=obj['vx'], vy_mps=obj['vy'],
                     length_m=obj['length'], width_m=obj['width'], height_m=obj['height']))
         return b'\t'.join(reply) + b'\n'
+
+    @staticmethod
+    def turn(ego, target):
+        """Place the target at its range, turned by bearing_error about the ego."""
+        true = target['true']
+        if (target['bearing_error'] and target['seen'] and target['range'] >= 0.0
+                and target['x'] == true['x'] and target['y'] == true['y']):
+            angle = math.atan2(true['y'] - ego['y'], true['x'] - ego['x']) + target['bearing_error']
+            target['x'] = ego['x'] + target['range'] * math.cos(angle)
+            target['y'] = ego['y'] + target['range'] * math.sin(angle)
 
     @staticmethod
     def flags(target):
