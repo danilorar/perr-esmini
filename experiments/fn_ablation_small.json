@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "name": "fn_ablation_small",
+  "scenarios": [
+    "rear_end_car_car_1549178",
+    "rear_end_car_car_1554254",
+    "rear_end_car_car_1554431",
+    "rear_end_car_car_1593357",
+    "rear_end_car_cyclist_1554559",
+    "rear_end_car_cyclist_1588450",
+    "rear_end_car_cyclist_1559558",
+    "rear_end_car_cyclist_1555622",
+    "rear_end_car_car_1580468",
+    "rear_end_car_car_1573661",
+    "rear_end_car_car_1604659",
+    "rear_end_car_car_1600039"
+  ],
+  "controllers": [
+    "hidrive",
+    "native_aeb"
+  ],
+  "repetitions": 100,
+  "dt_s": 0.01,
+  "seed_scheme": "sha256-scenario-replicate-v1",
+  "conditions": {
+    "R": {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.0,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0,
+      "angle_slope_per_deg": 0.0,
+      "miss_mean_s": 0.5,
+      "sensor_period_s": 0.05,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.0
+    },
+    "A": {
+      "type": "detection",
+      "miss_rate": 0.1,
+      "miss_mean_s": 0.5,
+      "sensor_period_s": 0.05,
+      "lost_target": "vanish",
+      "lost_target_motion": "live",
+      "lost_target_distance": "frozen_difference",
+      "miss_model": "iid"
+    },
+    "B": {
+      "type": "detection",
+      "miss_rate": 0.1,
+      "miss_mean_s": 0.5,
+      "sensor_period_s": 0.05,
+      "lost_target": "vanish",
+      "lost_target_motion": "live",
+      "lost_target_distance": "frozen_difference",
+      "miss_model": "markov"
+    },
+    "C": {
+      "type": "detection_spatial_iid",
+      "base_miss_rate": 0.1,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0025,
+      "angle_slope_per_deg": 0.005,
+      "sensor_period_s": 0.05
+    },
+    "D": {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.1,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0025,
+      "angle_slope_per_deg": 0.005,
+      "miss_mean_s": 0.5,
+      "sensor_period_s": 0.05,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.0
+    },
+    "E": {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.1,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0025,
+      "angle_slope_per_deg": 0.005,
+      "miss_mean_s": 0.5,
+      "sensor_period_s": 0.05,
+      "recovery_range_decay_per_m": 0.06931471805599453,
+      "recovery_angle_decay_per_deg": 0.06931471805599453
+    },
+    "F": {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.1,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0,
+      "angle_slope_per_deg": 0.0,
+      "miss_mean_s": 0.5,
+      "sensor_period_s": 0.05,
+      "recovery_range_decay_per_m": 0.06931471805599453,
+      "recovery_angle_decay_per_deg": 0.06931471805599453
+    }
+  }
+}

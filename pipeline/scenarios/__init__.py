@@ -1,16 +1,18 @@
 """Scenarios: OpenSCENARIO files in data/, listed in scenarios.json.
 
-To add one, put the .xosc and its .xodr (same name) in data/ and add a line to scenarios.json. The file needs:
+Shared scenarios (3 TASC fixtures) live in data/ and scenarios.json.
+Imported scenarios (TASC + NCAP) live in imported/ and imported/scenarios.json —
+run "python -m pipeline import-tasc" or "python -m pipeline import-ncap" to populate them.
+
+To add a shared scenario, put the .xosc and its .xodr (same name) in data/ and add a line to
+scenarios.json. The file needs:
 - an ego ("ego" in scenarios.json, default object_1) with an ObjectController and an ActivateControllerAction in Init;
 - a storyboard StopTrigger with a SimulationTimeCondition (rule greaterThan).
-The IDs gidas_* keep the names of earlier results; the data are TASC data.
-
-Scenarios imported with "python -m pipeline import-tasc" live in local/ (not in Git, see tasc.py). They do not join
-the default set of a grid; name them, or use patterns such as "tasc_car_*".
+The active TASC cases use category-prefixed IDs. Historical outputs use gidas_* IDs.
 """
 from dataclasses import dataclass
-from fnmatch import fnmatchcase
 from functools import lru_cache
+from fnmatch import fnmatchcase
 import math
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -18,7 +20,32 @@ import xml.etree.ElementTree as ET
 from ..common import read_json
 
 FOLDER = Path(__file__).resolve().parent
-LOCAL = FOLDER / 'local'
+LOCAL = FOLDER / 'imported'
+
+
+def separate_activation(root, ego):
+    """Give the ego's ControllerAction in Init its own PrivateAction, after the others.
+
+    esmini keeps only the last action of a PrivateAction: next to a SpeedAction it silently drops the start speed.
+    """
+    private = root.find(f'./Storyboard/Init/Actions/Private[@entityRef="{ego}"]')
+    for action in private.findall('PrivateAction'):
+        activation = action.find('ControllerAction')
+        if activation is not None and len(action) > 1:
+            action.remove(activation)
+            ET.SubElement(private, 'PrivateAction').append(activation)
+
+
+def set_recorded_start_speed(root, ego):
+    """TASC files start the ego at 0 and move it along a timed trajectory; set the speed of its first segment instead."""
+    from .tasc import trajectory
+    points = trajectory(root.find('Storyboard'), ego)
+    if len(points) < 2:
+        return  # no trajectory (NCAP): the file sets the speed
+    (t0, x0, y0, _), (t1, x1, y1, _) = points[:2]
+    speed = root.find(f'./Storyboard/Init/Actions/Private[@entityRef="{ego}"]//SpeedAction')
+    speed.find('SpeedActionDynamics').set('value', '0')
+    speed.find('.//AbsoluteTargetSpeed').set('value', repr(math.dist((x0, y0), (x1, y1)) / (t1 - t0)))
 
 
 @dataclass(frozen=True)
@@ -56,12 +83,24 @@ class Scenario:
             properties = ET.SubElement(element, 'Properties')
             for name, value in controller.properties.items():
                 ET.SubElement(properties, 'Property', name=name, value=str(value))
+        if controller.start_speed:
+            separate_activation(root, self.ego)
+            set_recorded_start_speed(root, self.ego)
         tree.write(path, encoding='utf-8', xml_declaration=True)
         return {p.get('name'): p.get('value') for p in properties.findall('Property')} if properties is not None else {}
 
 
-def load(key, entry, folder=FOLDER / 'data'):
+def load(key, entry, folder=None):
+    if folder is None:
+        folder = FOLDER / 'data'
+    folder = Path(folder)
     source = folder / entry['file']
+    if not source.exists() and folder == FOLDER / 'data':
+        # Legacy fallback: TASC imported files use a different naming scheme than data/
+        case_id = Path(entry['file']).stem.replace('C_original_', '').rstrip('_s')
+        matches = list(LOCAL.glob(f'*{case_id}.xosc'))
+        if matches:
+            source = matches[0]
     root = ET.parse(source).getroot()
     names = [item.get('name') for item in root.findall('./Entities/ScenarioObject')]
     ego = entry.get('ego', 'object_1')
@@ -78,24 +117,37 @@ def load(key, entry, folder=FOLDER / 'data'):
 
 @lru_cache(maxsize=None)
 def all_scenarios():
-    """The shared scenarios, the default set of a grid."""
     return read_json(FOLDER / 'scenarios.json')
 
 
-def local_scenarios(folder=None):
-    """Imported scenarios in local/, or {} when none were imported."""
-    path = Path(folder or LOCAL) / 'scenarios.json'
+def local_scenarios():
+    """Imported scenarios (TASC + NCAP) in imported/scenarios.json, or {} when none were imported."""
+    path = LOCAL / 'scenarios.json'
     return read_json(path) if path.is_file() else {}
 
 
 def known():
-    """Every scenario: {key: (entry, folder)}, shared first."""
+    """Every scenario: shared from scenarios.json, then imported from imported/scenarios.json."""
     found = {key: (entry, FOLDER / 'data') for key, entry in all_scenarios().items()}
     for key, entry in local_scenarios().items():
         if key in found:
-            raise ValueError(f'{key}: a local scenario has the name of a shared one.')
-        found[key] = (entry, Path(LOCAL))
+            raise ValueError(f'{key}: an imported scenario has the name of a shared one.')
+        found[key] = (entry, LOCAL)
     return found
+
+
+def get(key):
+    entries = known()
+    if key not in entries:
+        shared = ', '.join(all_scenarios())
+        extra = (f' and {len(entries) - len(all_scenarios())} imported ones'
+                 if len(entries) > len(all_scenarios()) else '')
+        raise ValueError(
+            f'Unknown scenario {key!r}. Available: {shared}{extra}. '
+            f'Run "python -m pipeline import-tasc" or "python -m pipeline import-ncap" to add more.'
+        )
+    entry, folder = entries[key]
+    return load(key, entry, folder)
 
 
 def match(names):
@@ -106,23 +158,8 @@ def match(names):
         if '*' in name or '?' in name:
             hits = sorted(key for key in found if fnmatchcase(key, name))
             if not hits:
-                raise ValueError(f'No scenario matches {name!r}. Import local scenarios with "python -m pipeline import-tasc".')
+                raise ValueError(f'No scenario matches {name!r}.')
             result += [key for key in hits if key not in result]
         elif name not in result:
             result.append(name)
     return result
-
-
-@lru_cache(maxsize=None)
-def cached(key, local):
-    entries = known()
-    if key not in entries:
-        shared = ', '.join(all_scenarios())
-        extra = f' and {len(entries) - len(all_scenarios())} local ones' if len(entries) > len(all_scenarios()) else ''
-        raise ValueError(f'Unknown scenario {key!r}. Available: {shared}{extra}.')
-    entry, folder = entries[key]
-    return load(key, entry, folder)
-
-
-def get(key):
-    return cached(key, str(LOCAL))

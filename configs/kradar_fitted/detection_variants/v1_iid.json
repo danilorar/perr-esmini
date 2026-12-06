@@ -1,0 +1,46 @@
+{
+  "scenario": "rear_end_car_car_1549178",
+  "controller": "hidrive",
+  "seed": 1,
+  "errors": [
+    {
+      "type": "detection",
+      "miss_rate": 0.12121341349296892,
+      "miss_model": "iid",
+      "miss_mean_s": 0.7959678510910106,
+      "sensor_period_s": 0.1,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_object"
+    },
+    {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_object"
+    },
+    {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [-0.006757234240523495, 0.0, 0.0, 0.0],
+      "length_sigma_ref": 0.08235932154576717,
+      "length_sigma_log": [0.0, 0.0, 0.0, 0.0],
+      "width_mu": [0.01710359605464916, 0.0, 0.0, 0.0],
+      "width_sigma_ref": 0.10561710634255134,
+      "width_sigma_log": [0.0, 0.0, 0.0, 0.0],
+      "correlation_time_s": 10.978793832202644,
+      "length_width_correlation": 0.47674044760455253
+    },
+    {
+      "type": "classify",
+      "profile": "pvrcnn"
+    }
+  ]
+}

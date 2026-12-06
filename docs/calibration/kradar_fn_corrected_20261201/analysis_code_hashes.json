@@ -1,0 +1,9 @@
+{
+  "pipeline/calibration/__init__.py": "0ac60364dc7aba0beffde2bc78a1624ebb0e2638bac3138d52ba20596b716107",
+  "pipeline/calibration/kradar.py": "0f37d6093b4998d11a720cc5663c46642c6b9a6b09b4dd4c617e99eefd6b2417",
+  "pipeline/calibration/fit.py": "b27666dcae50c7c51cb9293598911aeb7d95de51113257eba3dc3b8bb24d774c",
+  "pipeline/calibration/requirements.txt": "3bcf3566625179f3cb65fd981561a6c003ac501925bdaa40d74c37d4978a46cd",
+  "tools/calibrate_kradar_fn.py": "ef445f00547033ee5d0a473cf5ceae628bde9ed060a52201153cd981d85c0049",
+  "tools/report_kradar_fn.py": "bb882167dcc08391707c42576dd297141b2f4d3a30c636d732179c38de05ae45",
+  "tests/test_kradar_calibration.py": "5596c54199c4408be6c2609e5b254c8ab0adfd02906eea55d3de0b14c7e30ef1"
+}

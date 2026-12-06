@@ -1,0 +1,7 @@
+{
+  "tools/report_kradar_partial.py": "d4d9af88a6db7ea4db66d7492cd4c18bb4079f715ae787391837fbc6f34059ec",
+  "tools/verify_kradar_partial.py": "d7baefa3a0f81a9deaeaeac384770e789156f447ccdaadf537af6a816286da74",
+  "tests/test_kradar_partial.py": "ea92e5997e0ab1eaf76457c889b83c56533768a814029a490ad41913a6a2d7d4",
+  "output/kradar_detection_partial_20261204/results.json": "7f3a36a6b32e68ef89dd05d6d6d8fd8b0a8de8f7c143cccc87b0d0d4e8657536",
+  "output/kradar_detection_partial_20261204/verification.json": "de2635b8f75164fbc1c7af057b206ca5c3b097f8c066495d3fbed6f7a0d2a124"
+}

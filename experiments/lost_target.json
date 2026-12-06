@@ -1,6 +1,7 @@
 {
   "name": "lost_target",
   "description": "What the vehicle gets while the target is lost. 5 variants x 4 miss patterns x 3 scenarios x 50 seeds = 3000 runs.",
+  "scenarios": ["rear_end_car_car_1549178", "rear_end_car_car_1554254", "rear_end_car_car_1554431"],
   "base": {"errors": [{"type": "detection", "miss_rate": 0.1, "lost_target": "predict"}]},
   "groups": [
     {"name": "predict_iid", "set": {"errors.detection.miss_model": "iid"}, "seeds": 50},

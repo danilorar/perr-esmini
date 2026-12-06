@@ -1,0 +1,10 @@
+# Author: Zhuo Ma
+build/
+CMakeUserPresets.json
+results/
+__pycache__/
+*.pyc
+*.dSYM/
+.DS_Store
+imgui.ini
+replayer_log.txt

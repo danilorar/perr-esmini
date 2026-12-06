@@ -1,0 +1,451 @@
+{
+ "name": "sensor_breakdown_crossing_acc",
+ "description": "ACC part of sensor_breakdown_crossing, L4DR; detection with the lost target predicted and gone. ALKS does not react to the cyclist (docs/EXPERIMENTS.md).",
+ "scenarios": [
+  "ncap_cbna_*",
+  "ncap_cbnao_*",
+  "ncap_cbfa_*"
+ ],
+ "groups": [
+  {
+   "name": "acc_none",
+   "set": {
+    "controller": "acc",
+    "errors": []
+   },
+   "seeds": 1
+  },
+  {
+   "name": "acc_l4dr_detection_1x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.023833485881825756,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0037699204134444887,
+      "angle_slope_per_deg": 0.006603812409854626,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 1.0
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_detection_2x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.04766697176365151,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.007539840826888977,
+      "angle_slope_per_deg": 0.013207624819709251,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 2.0
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_detection_4x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.09533394352730303,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.015079681653777955,
+      "angle_slope_per_deg": 0.026415249639418503,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 4.0
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_range_1x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 1.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_range_2x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 2.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_range_4x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 4.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_lateral_1x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 1.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_lateral_2x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 2.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_lateral_4x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 4.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_size_1x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       0.00945815660629795,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.073937871909008,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.020455649050897647,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.09807253554876116,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 8.736448922220287,
+      "length_width_correlation": 0.5788499253510194
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_size_2x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       0.00945815660629795,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.147875743818016,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.020455649050897647,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.19614507109752233,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 8.736448922220287,
+      "length_width_correlation": 0.5788499253510194
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_size_4x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       0.00945815660629795,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.295751487636032,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.020455649050897647,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.39229014219504466,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 8.736448922220287,
+      "length_width_correlation": 0.5788499253510194
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_vanish_1x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.023833485881825756,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0037699204134444887,
+      "angle_slope_per_deg": 0.006603812409854626,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_vanish_2x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.04766697176365151,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.007539840826888977,
+      "angle_slope_per_deg": 0.013207624819709251,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "acc_l4dr_vanish_4x",
+   "set": {
+    "controller": "acc",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.09533394352730303,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.015079681653777955,
+      "angle_slope_per_deg": 0.026415249639418503,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     }
+    ]
+   },
+   "seeds": 5
+  }
+ ]
+}

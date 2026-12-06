@@ -1,0 +1,11 @@
+{
+  "base_miss_rate": 0.023833485881825756,
+  "range_start_m": 20.0,
+  "angle_start_deg": 5.0,
+  "range_slope_per_m": 0.0037699204134444887,
+  "angle_slope_per_deg": 0.006603812409854626,
+  "miss_mean_s": 0.7265129008213163,
+  "recovery_range_decay_per_m": 0.0,
+  "recovery_angle_decay_per_deg": 0.01046418628451714,
+  "sensor_period_s": 0.1
+}

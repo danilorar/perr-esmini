@@ -12,3 +12,5 @@
 - The scenarios are TASC data, even where a file or an ID says GIDAS.
 - Check changes with `python -m unittest discover tests`. A change to `pipeline/run.py`, `results.py` or `errors/` must keep
   results identical unless the change is meant to alter them.
+
+- Validation uses esmini native AEB (`native_aeb`) and HiDrive only. Do not execute `example_aeb` for validation; historical artifacts may still mention it.

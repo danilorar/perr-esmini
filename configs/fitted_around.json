@@ -1,0 +1,4 @@
+{"scenario": "gidas_1549178", "seed": 5,
+ "errors": [{"type": "fitted", "profile": "pvrcnn", "condition": "range", "other_cars": "fitted", "lateral_error": true,
+             "angle_factor": true, "lost_target": "predict", "lost_target_motion": "frozen",
+             "lost_target_distance": "frozen_object"}]}

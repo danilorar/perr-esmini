@@ -1,0 +1,6420 @@
+{
+  "protocol_file": "protocol.json",
+  "fixed": [
+    {
+      "detector": "asf",
+      "range_m": 10.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.08540501808651012,
+        "enter_probability": 0.0158546432701243,
+        "recovery_probability": 0.1697860090632609,
+        "mean_miss_s": 0.5889766804209456
+      },
+      "measured": {
+        "miss_rate": 0.087263,
+        "enter_probability": 0.016097115207615642,
+        "recovery_probability": 0.16833998074542703,
+        "mean_miss_s_from_transitions": 0.5940359477124184,
+        "complete_mean_s": 0.5935967302452316
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0018579819134898826,
+          "seed_cluster_se": 0.0009300066851068514,
+          "t_statistic": 1.9978156536330847,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 2.212915288075982,
+          "seed_cluster_se": 1.214032387029762,
+          "t_statistic": 1.822781098525778,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -1.2616886278764108,
+          "seed_cluster_se": 1.093848185139411,
+          "t_statistic": -1.153440344846034,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 10.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.08540501808651012,
+        "enter_probability": 0.0158546432701243,
+        "recovery_probability": 0.1697860090632609,
+        "mean_miss_s": 0.5889766804209456
+      },
+      "measured": {
+        "miss_rate": 0.087263,
+        "enter_probability": 0.016097115207615642,
+        "recovery_probability": 0.16833998074542703,
+        "mean_miss_s_from_transitions": 0.5940359477124184,
+        "complete_mean_s": 0.5935967302452316
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0018579819134898826,
+          "seed_cluster_se": 0.0009300066851068514,
+          "t_statistic": 1.9978156536330847,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 2.212915288075982,
+          "seed_cluster_se": 1.214032387029762,
+          "t_statistic": 1.822781098525778,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -1.2616886278764108,
+          "seed_cluster_se": 1.093848185139411,
+          "t_statistic": -1.153440344846034,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 10.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.20618862476310762,
+        "enter_probability": 0.040222248229587275,
+        "recovery_probability": 0.1548527627017823,
+        "mean_miss_s": 0.6457747233905117
+      },
+      "measured": {
+        "miss_rate": 0.208504,
+        "enter_probability": 0.040434812274614554,
+        "recovery_probability": 0.15349341417319814,
+        "mean_miss_s_from_transitions": 0.65149375,
+        "complete_mean_s": 0.6509585613760751
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0023153752368923796,
+          "seed_cluster_se": 0.0013813811855523368,
+          "t_statistic": 1.6761305721465947,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 1.682278616435798,
+          "seed_cluster_se": 1.7376647455240342,
+          "t_statistic": 0.9681261133766438,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -2.8339426254217113,
+          "seed_cluster_se": 1.9172343328491017,
+          "t_statistic": -1.478140974666533,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 10.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.5,
+        "enter_probability": 0.12114284785282838,
+        "recovery_probability": 0.12114284785282838,
+        "mean_miss_s": 0.8254717614157959
+      },
+      "measured": {
+        "miss_rate": 0.498771,
+        "enter_probability": 0.12099989225298997,
+        "recovery_probability": 0.12162389769131747,
+        "mean_miss_s_from_transitions": 0.8222068351550522,
+        "complete_mean_s": 0.8216066801986899
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0012289999999999979,
+          "seed_cluster_se": 0.0016205319584268706,
+          "t_statistic": -0.7583929422737508,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -0.7164562979340792,
+          "seed_cluster_se": 2.430415053920936,
+          "t_statistic": -0.29478763175789074,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 2.399120617503155,
+          "seed_cluster_se": 2.600982275148596,
+          "t_statistic": 0.9223902217350142,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 20.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.08540501808651012,
+        "enter_probability": 0.0158546432701243,
+        "recovery_probability": 0.1697860090632609,
+        "mean_miss_s": 0.5889766804209456
+      },
+      "measured": {
+        "miss_rate": 0.087263,
+        "enter_probability": 0.016097115207615642,
+        "recovery_probability": 0.16833998074542703,
+        "mean_miss_s_from_transitions": 0.5940359477124184,
+        "complete_mean_s": 0.5935967302452316
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0018579819134898826,
+          "seed_cluster_se": 0.0009300066851068514,
+          "t_statistic": 1.9978156536330847,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 2.212915288075982,
+          "seed_cluster_se": 1.214032387029762,
+          "t_statistic": 1.822781098525778,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -1.2616886278764108,
+          "seed_cluster_se": 1.093848185139411,
+          "t_statistic": -1.153440344846034,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 20.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.08540501808651012,
+        "enter_probability": 0.0158546432701243,
+        "recovery_probability": 0.1697860090632609,
+        "mean_miss_s": 0.5889766804209456
+      },
+      "measured": {
+        "miss_rate": 0.087263,
+        "enter_probability": 0.016097115207615642,
+        "recovery_probability": 0.16833998074542703,
+        "mean_miss_s_from_transitions": 0.5940359477124184,
+        "complete_mean_s": 0.5935967302452316
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0018579819134898826,
+          "seed_cluster_se": 0.0009300066851068514,
+          "t_statistic": 1.9978156536330847,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 2.212915288075982,
+          "seed_cluster_se": 1.214032387029762,
+          "t_statistic": 1.822781098525778,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -1.2616886278764108,
+          "seed_cluster_se": 1.093848185139411,
+          "t_statistic": -1.153440344846034,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 20.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.20618862476310762,
+        "enter_probability": 0.040222248229587275,
+        "recovery_probability": 0.1548527627017823,
+        "mean_miss_s": 0.6457747233905117
+      },
+      "measured": {
+        "miss_rate": 0.208504,
+        "enter_probability": 0.040434812274614554,
+        "recovery_probability": 0.15349341417319814,
+        "mean_miss_s_from_transitions": 0.65149375,
+        "complete_mean_s": 0.6509585613760751
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0023153752368923796,
+          "seed_cluster_se": 0.0013813811855523368,
+          "t_statistic": 1.6761305721465947,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 1.682278616435798,
+          "seed_cluster_se": 1.7376647455240342,
+          "t_statistic": 0.9681261133766438,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -2.8339426254217113,
+          "seed_cluster_se": 1.9172343328491017,
+          "t_statistic": -1.478140974666533,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 20.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.5,
+        "enter_probability": 0.12114284785282838,
+        "recovery_probability": 0.12114284785282838,
+        "mean_miss_s": 0.8254717614157959
+      },
+      "measured": {
+        "miss_rate": 0.498771,
+        "enter_probability": 0.12099989225298997,
+        "recovery_probability": 0.12162389769131747,
+        "mean_miss_s_from_transitions": 0.8222068351550522,
+        "complete_mean_s": 0.8216066801986899
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0012289999999999979,
+          "seed_cluster_se": 0.0016205319584268706,
+          "t_statistic": -0.7583929422737508,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -0.7164562979340792,
+          "seed_cluster_se": 2.430415053920936,
+          "t_statistic": -0.29478763175789074,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 2.399120617503155,
+          "seed_cluster_se": 2.600982275148596,
+          "t_statistic": 0.9223902217350142,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 40.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.17844491792381953,
+        "enter_probability": 0.03687817300739073,
+        "recovery_probability": 0.1697860090632609,
+        "mean_miss_s": 0.5889766804209456
+      },
+      "measured": {
+        "miss_rate": 0.180767,
+        "enter_probability": 0.03723579578054539,
+        "recovery_probability": 0.16873222604596608,
+        "mean_miss_s_from_transitions": 0.5926550152474014,
+        "complete_mean_s": 0.5922269252222988
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0023220820761804704,
+          "seed_cluster_se": 0.0012127296658465325,
+          "t_statistic": 1.9147565542231266,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 2.9294955561182694,
+          "seed_cluster_se": 1.759879093693635,
+          "t_statistic": 1.6646004640977028,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -1.904628501119037,
+          "seed_cluster_se": 1.8597579258423202,
+          "t_statistic": -1.0241271052824759,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 40.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.17844491792381953,
+        "enter_probability": 0.03687817300739073,
+        "recovery_probability": 0.1697860090632609,
+        "mean_miss_s": 0.5889766804209456
+      },
+      "measured": {
+        "miss_rate": 0.180767,
+        "enter_probability": 0.03723579578054539,
+        "recovery_probability": 0.16873222604596608,
+        "mean_miss_s_from_transitions": 0.5926550152474014,
+        "complete_mean_s": 0.5922269252222988
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0023220820761804704,
+          "seed_cluster_se": 0.0012127296658465325,
+          "t_statistic": 1.9147565542231266,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 2.9294955561182694,
+          "seed_cluster_se": 1.759879093693635,
+          "t_statistic": 1.6646004640977028,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -1.904628501119037,
+          "seed_cluster_se": 1.8597579258423202,
+          "t_statistic": -1.0241271052824759,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 40.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.29922852460041705,
+        "enter_probability": 0.06612193181397918,
+        "recovery_probability": 0.1548527627017823,
+        "mean_miss_s": 0.6457747233905117
+      },
+      "measured": {
+        "miss_rate": 0.298086,
+        "enter_probability": 0.06596243663212006,
+        "recovery_probability": 0.1553283721304765,
+        "mean_miss_s_from_transitions": 0.6437973863268172,
+        "complete_mean_s": 0.643246281563473
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0011425246004170481,
+          "seed_cluster_se": 0.001411468910337201,
+          "t_statistic": -0.8094578577321254,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -1.119423313685466,
+          "seed_cluster_se": 2.060531932710129,
+          "t_statistic": -0.5432690927595268,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 1.4175348778459147,
+          "seed_cluster_se": 1.9966552047877546,
+          "t_statistic": 0.7099547655733577,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 40.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.5,
+        "enter_probability": 0.12114284785282838,
+        "recovery_probability": 0.12114284785282838,
+        "mean_miss_s": 0.8254717614157959
+      },
+      "measured": {
+        "miss_rate": 0.498771,
+        "enter_probability": 0.12099989225298997,
+        "recovery_probability": 0.12162389769131747,
+        "mean_miss_s_from_transitions": 0.8222068351550522,
+        "complete_mean_s": 0.8216066801986899
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0012289999999999979,
+          "seed_cluster_se": 0.0016205319584268706,
+          "t_statistic": -0.7583929422737508,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -0.7164562979340792,
+          "seed_cluster_se": 2.430415053920936,
+          "t_statistic": -0.29478763175789074,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 2.399120617503155,
+          "seed_cluster_se": 2.600982275148596,
+          "t_statistic": 0.9223902217350142,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 70.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.31800476767978364,
+        "enter_probability": 0.07916882378158441,
+        "recovery_probability": 0.1697860090632609,
+        "mean_miss_s": 0.5889766804209456
+      },
+      "measured": {
+        "miss_rate": 0.316981,
+        "enter_probability": 0.07892837219109144,
+        "recovery_probability": 0.1700768917678165,
+        "mean_miss_s_from_transitions": 0.5879693529237163,
+        "complete_mean_s": 0.5874663498134155
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.001023767679783642,
+          "seed_cluster_se": 0.0012995824465394782,
+          "t_statistic": -0.7877666265112503,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -1.6421905869466809,
+          "seed_cluster_se": 2.248016831822164,
+          "t_statistic": -0.7305063572925202,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 0.9219207349914984,
+          "seed_cluster_se": 2.0365332201873394,
+          "t_statistic": 0.45269123324523597,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 70.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.31800476767978364,
+        "enter_probability": 0.07916882378158441,
+        "recovery_probability": 0.1697860090632609,
+        "mean_miss_s": 0.5889766804209456
+      },
+      "measured": {
+        "miss_rate": 0.316981,
+        "enter_probability": 0.07892837219109144,
+        "recovery_probability": 0.1700768917678165,
+        "mean_miss_s_from_transitions": 0.5879693529237163,
+        "complete_mean_s": 0.5874663498134155
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.001023767679783642,
+          "seed_cluster_se": 0.0012995824465394782,
+          "t_statistic": -0.7877666265112503,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -1.6421905869466809,
+          "seed_cluster_se": 2.248016831822164,
+          "t_statistic": -0.7305063572925202,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 0.9219207349914984,
+          "seed_cluster_se": 2.0365332201873394,
+          "t_statistic": 0.45269123324523597,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 70.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.43878837435638113,
+        "enter_probability": 0.1210730300402894,
+        "recovery_probability": 0.1548527627017823,
+        "mean_miss_s": 0.6457747233905117
+      },
+      "measured": {
+        "miss_rate": 0.4366,
+        "enter_probability": 0.12076016955771565,
+        "recovery_probability": 0.15584168667191994,
+        "mean_miss_s_from_transitions": 0.6416768333014862,
+        "complete_mean_s": 0.6412447412550382
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0021883743563811263,
+          "seed_cluster_se": 0.0012687208224241157,
+          "t_statistic": -1.724866745861276,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -1.7624932713695023,
+          "seed_cluster_se": 2.2248627472124975,
+          "t_statistic": -0.7921806743259592,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 4.3171673701153175,
+          "seed_cluster_se": 2.502139044381901,
+          "t_statistic": 1.7253906731557278,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "asf",
+      "range_m": 70.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.5,
+        "enter_probability": 0.12114284785282838,
+        "recovery_probability": 0.12114284785282838,
+        "mean_miss_s": 0.8254717614157959
+      },
+      "measured": {
+        "miss_rate": 0.498771,
+        "enter_probability": 0.12099989225298997,
+        "recovery_probability": 0.12162389769131747,
+        "mean_miss_s_from_transitions": 0.8222068351550522,
+        "complete_mean_s": 0.8216066801986899
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0012289999999999979,
+          "seed_cluster_se": 0.0016205319584268706,
+          "t_statistic": -0.7583929422737508,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -0.7164562979340792,
+          "seed_cluster_se": 2.430415053920936,
+          "t_statistic": -0.29478763175789074,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 2.399120617503155,
+          "seed_cluster_se": 2.600982275148596,
+          "t_statistic": 0.9223902217350142,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 10.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.11938328340223534,
+        "enter_probability": 0.0238132704394243,
+        "recovery_probability": 0.17565578218489328,
+        "mean_miss_s": 0.5692952361496483
+      },
+      "measured": {
+        "miss_rate": 0.12058,
+        "enter_probability": 0.02398167712529198,
+        "recovery_probability": 0.17487267961712646,
+        "mean_miss_s_from_transitions": 0.5718446141440972,
+        "complete_mean_s": 0.5713621262458471
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0011967165977646642,
+          "seed_cluster_se": 0.001059335602720837,
+          "t_statistic": 1.1296859981775111,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 1.4808639833751496,
+          "seed_cluster_se": 1.5883066005842807,
+          "t_statistic": 0.9323539818007387,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.9441241177510338,
+          "seed_cluster_se": 1.375723383402597,
+          "t_statistic": -0.6862746749393164,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 10.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.11938328340223534,
+        "enter_probability": 0.0238132704394243,
+        "recovery_probability": 0.17565578218489328,
+        "mean_miss_s": 0.5692952361496483
+      },
+      "measured": {
+        "miss_rate": 0.12058,
+        "enter_probability": 0.02398167712529198,
+        "recovery_probability": 0.17487267961712646,
+        "mean_miss_s_from_transitions": 0.5718446141440972,
+        "complete_mean_s": 0.5713621262458471
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0011967165977646642,
+          "seed_cluster_se": 0.001059335602720837,
+          "t_statistic": 1.1296859981775111,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 1.4808639833751496,
+          "seed_cluster_se": 1.5883066005842807,
+          "t_statistic": 0.9323539818007387,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.9441241177510338,
+          "seed_cluster_se": 1.375723383402597,
+          "t_statistic": -0.6862746749393164,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 10.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.20803869118494367,
+        "enter_probability": 0.043582572499285425,
+        "recovery_probability": 0.16591005721804486,
+        "mean_miss_s": 0.602736215494016
+      },
+      "measured": {
+        "miss_rate": 0.209326,
+        "enter_probability": 0.043660455779843434,
+        "recovery_probability": 0.1649171759062394,
+        "mean_miss_s_from_transitions": 0.6063649795752818,
+        "complete_mean_s": 0.6058015134382884
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0012873088150563308,
+          "seed_cluster_se": 0.0012140645648715588,
+          "t_statistic": 1.0603297817134798,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.6157459949244333,
+          "seed_cluster_se": 1.822604685804911,
+          "t_statistic": 0.33783847902953423,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -2.0780906567957103,
+          "seed_cluster_se": 1.83946169110157,
+          "t_statistic": -1.1297276082717636,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 10.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.4444531119388325,
+        "enter_probability": 0.11399137158645795,
+        "recovery_probability": 0.14248421273152498,
+        "mean_miss_s": 0.7018321404380737
+      },
+      "measured": {
+        "miss_rate": 0.441306,
+        "enter_probability": 0.11342843282740497,
+        "recovery_probability": 0.14361018635398418,
+        "mean_miss_s_from_transitions": 0.6963294355284131,
+        "complete_mean_s": 0.6959142094540172
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.003147111938832524,
+          "seed_cluster_se": 0.0013937521626562924,
+          "t_statistic": -2.258014030869433,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -3.1448179717362597,
+          "seed_cluster_se": 2.3479147853222733,
+          "t_statistic": -1.3394089050402245,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 4.968437427254831,
+          "seed_cluster_se": 2.4225493135997835,
+          "t_statistic": 2.0509128129457928,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 20.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.11938328340223534,
+        "enter_probability": 0.0238132704394243,
+        "recovery_probability": 0.17565578218489328,
+        "mean_miss_s": 0.5692952361496483
+      },
+      "measured": {
+        "miss_rate": 0.12058,
+        "enter_probability": 0.02398167712529198,
+        "recovery_probability": 0.17487267961712646,
+        "mean_miss_s_from_transitions": 0.5718446141440972,
+        "complete_mean_s": 0.5713621262458471
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0011967165977646642,
+          "seed_cluster_se": 0.001059335602720837,
+          "t_statistic": 1.1296859981775111,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 1.4808639833751496,
+          "seed_cluster_se": 1.5883066005842807,
+          "t_statistic": 0.9323539818007387,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.9441241177510338,
+          "seed_cluster_se": 1.375723383402597,
+          "t_statistic": -0.6862746749393164,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 20.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.11938328340223534,
+        "enter_probability": 0.0238132704394243,
+        "recovery_probability": 0.17565578218489328,
+        "mean_miss_s": 0.5692952361496483
+      },
+      "measured": {
+        "miss_rate": 0.12058,
+        "enter_probability": 0.02398167712529198,
+        "recovery_probability": 0.17487267961712646,
+        "mean_miss_s_from_transitions": 0.5718446141440972,
+        "complete_mean_s": 0.5713621262458471
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0011967165977646642,
+          "seed_cluster_se": 0.001059335602720837,
+          "t_statistic": 1.1296859981775111,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 1.4808639833751496,
+          "seed_cluster_se": 1.5883066005842807,
+          "t_statistic": 0.9323539818007387,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.9441241177510338,
+          "seed_cluster_se": 1.375723383402597,
+          "t_statistic": -0.6862746749393164,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 20.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.20803869118494367,
+        "enter_probability": 0.043582572499285425,
+        "recovery_probability": 0.16591005721804486,
+        "mean_miss_s": 0.602736215494016
+      },
+      "measured": {
+        "miss_rate": 0.209326,
+        "enter_probability": 0.043660455779843434,
+        "recovery_probability": 0.1649171759062394,
+        "mean_miss_s_from_transitions": 0.6063649795752818,
+        "complete_mean_s": 0.6058015134382884
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0012873088150563308,
+          "seed_cluster_se": 0.0012140645648715588,
+          "t_statistic": 1.0603297817134798,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.6157459949244333,
+          "seed_cluster_se": 1.822604685804911,
+          "t_statistic": 0.33783847902953423,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -2.0780906567957103,
+          "seed_cluster_se": 1.83946169110157,
+          "t_statistic": -1.1297276082717636,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 20.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.4444531119388325,
+        "enter_probability": 0.11399137158645795,
+        "recovery_probability": 0.14248421273152498,
+        "mean_miss_s": 0.7018321404380737
+      },
+      "measured": {
+        "miss_rate": 0.441306,
+        "enter_probability": 0.11342843282740497,
+        "recovery_probability": 0.14361018635398418,
+        "mean_miss_s_from_transitions": 0.6963294355284131,
+        "complete_mean_s": 0.6959142094540172
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.003147111938832524,
+          "seed_cluster_se": 0.0013937521626562924,
+          "t_statistic": -2.258014030869433,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -3.1448179717362597,
+          "seed_cluster_se": 2.3479147853222733,
+          "t_statistic": -1.3394089050402245,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 4.968437427254831,
+          "seed_cluster_se": 2.4225493135997835,
+          "t_statistic": 2.0509128129457928,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 40.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.19674013460170595,
+        "enter_probability": 0.04302286684457724,
+        "recovery_probability": 0.17565578218489328,
+        "mean_miss_s": 0.5692952361496483
+      },
+      "measured": {
+        "miss_rate": 0.198122,
+        "enter_probability": 0.04313403666486656,
+        "recovery_probability": 0.17458113954274926,
+        "mean_miss_s_from_transitions": 0.5727995604904003,
+        "complete_mean_s": 0.5723177083333334
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0013818653982940548,
+          "seed_cluster_se": 0.0011687596637098454,
+          "t_statistic": 1.1823349497772493,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.8913629541743426,
+          "seed_cluster_se": 1.764469370727209,
+          "t_statistic": 0.5051733790125107,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -2.1288348348080373,
+          "seed_cluster_se": 1.9303829268630566,
+          "t_statistic": -1.1028044255796814,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 40.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.19674013460170595,
+        "enter_probability": 0.04302286684457724,
+        "recovery_probability": 0.17565578218489328,
+        "mean_miss_s": 0.5692952361496483
+      },
+      "measured": {
+        "miss_rate": 0.198122,
+        "enter_probability": 0.04313403666486656,
+        "recovery_probability": 0.17458113954274926,
+        "mean_miss_s_from_transitions": 0.5727995604904003,
+        "complete_mean_s": 0.5723177083333334
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0013818653982940548,
+          "seed_cluster_se": 0.0011687596637098454,
+          "t_statistic": 1.1823349497772493,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.8913629541743426,
+          "seed_cluster_se": 1.764469370727209,
+          "t_statistic": 0.5051733790125107,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -2.1288348348080373,
+          "seed_cluster_se": 1.9303829268630566,
+          "t_statistic": -1.1028044255796814,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 40.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.2853955423844143,
+        "enter_probability": 0.06626041898026415,
+        "recovery_probability": 0.16591005721804486,
+        "mean_miss_s": 0.602736215494016
+      },
+      "measured": {
+        "miss_rate": 0.28438,
+        "enter_probability": 0.06605036614679412,
+        "recovery_probability": 0.16620946753886193,
+        "mean_miss_s_from_transitions": 0.601650444350402,
+        "complete_mean_s": 0.6010842174364188
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0010155423844142792,
+          "seed_cluster_se": 0.0012982505711358438,
+          "t_statistic": -0.7822391200843284,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -1.5030540551781462,
+          "seed_cluster_se": 2.0248224245512767,
+          "t_statistic": -0.7423140108255368,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 0.8513433062112461,
+          "seed_cluster_se": 2.0677734103742518,
+          "t_statistic": 0.4117198247834898,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 40.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.5,
+        "enter_probability": 0.14248421273152498,
+        "recovery_probability": 0.14248421273152498,
+        "mean_miss_s": 0.7018321404380737
+      },
+      "measured": {
+        "miss_rate": 0.498941,
+        "enter_probability": 0.1424297222421818,
+        "recovery_probability": 0.14305014351918668,
+        "mean_miss_s_from_transitions": 0.6990555726816691,
+        "complete_mean_s": 0.6986789330491123
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0010589999999999987,
+          "seed_cluster_se": 0.0013470387237315502,
+          "t_statistic": -0.7861689358613017,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -0.2730038904679247,
+          "seed_cluster_se": 2.5176394067937022,
+          "t_statistic": -0.10843645429573423,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 2.8233607879496674,
+          "seed_cluster_se": 2.6638982989216378,
+          "t_statistic": 1.0598605769193896,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 70.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.3127754114009119,
+        "enter_probability": 0.07994593099444561,
+        "recovery_probability": 0.17565578218489328,
+        "mean_miss_s": 0.5692952361496483
+      },
+      "measured": {
+        "miss_rate": 0.311833,
+        "enter_probability": 0.0797537007379677,
+        "recovery_probability": 0.17601365003816621,
+        "mean_miss_s_from_transitions": 0.5681377551020409,
+        "complete_mean_s": 0.5677169948942379
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0009424114009119178,
+          "seed_cluster_se": 0.001240968223329321,
+          "t_statistic": -0.7594162229098642,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -1.3227479286398887,
+          "seed_cluster_se": 2.1542385826455064,
+          "t_statistic": -0.6140210927869892,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 1.1158104944338567,
+          "seed_cluster_se": 2.113088660115736,
+          "t_statistic": 0.5280471735496146,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 70.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.3127754114009119,
+        "enter_probability": 0.07994593099444561,
+        "recovery_probability": 0.17565578218489328,
+        "mean_miss_s": 0.5692952361496483
+      },
+      "measured": {
+        "miss_rate": 0.311833,
+        "enter_probability": 0.0797537007379677,
+        "recovery_probability": 0.17601365003816621,
+        "mean_miss_s_from_transitions": 0.5681377551020409,
+        "complete_mean_s": 0.5677169948942379
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0009424114009119178,
+          "seed_cluster_se": 0.001240968223329321,
+          "t_statistic": -0.7594162229098642,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -1.3227479286398887,
+          "seed_cluster_se": 2.1542385826455064,
+          "t_statistic": -0.6140210927869892,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 1.1158104944338567,
+          "seed_cluster_se": 2.113088660115736,
+          "t_statistic": 0.5280471735496146,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 70.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.4014308191836202,
+        "enter_probability": 0.11126769020918242,
+        "recovery_probability": 0.16591005721804486,
+        "mean_miss_s": 0.602736215494016
+      },
+      "measured": {
+        "miss_rate": 0.399025,
+        "enter_probability": 0.11080824268081828,
+        "recovery_probability": 0.1668934956476406,
+        "mean_miss_s_from_transitions": 0.5991845255079821,
+        "complete_mean_s": 0.598772185569799
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0024058191836202223,
+          "seed_cluster_se": 0.0011714606051826705,
+          "t_statistic": -2.0536919235496387,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -2.7609166819211146,
+          "seed_cluster_se": 2.2663339787233143,
+          "t_statistic": -1.2182302819624191,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 3.9237128120167983,
+          "seed_cluster_se": 2.311566764773204,
+          "t_statistic": 1.697425690579942,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "pvrcnn",
+      "range_m": 70.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.5,
+        "enter_probability": 0.14248421273152498,
+        "recovery_probability": 0.14248421273152498,
+        "mean_miss_s": 0.7018321404380737
+      },
+      "measured": {
+        "miss_rate": 0.498941,
+        "enter_probability": 0.1424297222421818,
+        "recovery_probability": 0.14305014351918668,
+        "mean_miss_s_from_transitions": 0.6990555726816691,
+        "complete_mean_s": 0.6986789330491123
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0010589999999999987,
+          "seed_cluster_se": 0.0013470387237315502,
+          "t_statistic": -0.7861689358613017,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -0.2730038904679247,
+          "seed_cluster_se": 2.5176394067937022,
+          "t_statistic": -0.10843645429573423,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 2.8233607879496674,
+          "seed_cluster_se": 2.6638982989216378,
+          "t_statistic": 1.0598605769193896,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 10.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.018406505606466513,
+        "enter_probability": 0.0030555525076012883,
+        "recovery_probability": 0.16294839049654078,
+        "mean_miss_s": 0.61369124110571
+      },
+      "measured": {
+        "miss_rate": 0.018792,
+        "enter_probability": 0.0030964927480099072,
+        "recovery_probability": 0.16168174560936668,
+        "mean_miss_s_from_transitions": 0.6184990125082291,
+        "complete_mean_s": 0.6185441370223979
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0003854943935334875,
+          "seed_cluster_se": 0.0005002982544786096,
+          "t_statistic": 0.7705291595215219,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.4016687926730007,
+          "seed_cluster_se": 0.5955065986290718,
+          "t_statistic": 0.6744993146972524,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.23800257430001245,
+          "seed_cluster_se": 0.5385602072653556,
+          "t_statistic": -0.44192380181320284,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 10.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.018406505606466513,
+        "enter_probability": 0.0030555525076012883,
+        "recovery_probability": 0.16294839049654078,
+        "mean_miss_s": 0.61369124110571
+      },
+      "measured": {
+        "miss_rate": 0.018792,
+        "enter_probability": 0.0030964927480099072,
+        "recovery_probability": 0.16168174560936668,
+        "mean_miss_s_from_transitions": 0.6184990125082291,
+        "complete_mean_s": 0.6185441370223979
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0003854943935334875,
+          "seed_cluster_se": 0.0005002982544786096,
+          "t_statistic": 0.7705291595215219,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.4016687926730007,
+          "seed_cluster_se": 0.5955065986290718,
+          "t_statistic": 0.6744993146972524,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.23800257430001245,
+          "seed_cluster_se": 0.5385602072653556,
+          "t_statistic": -0.44192380181320284,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 10.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.12303764855162977,
+        "enter_probability": 0.022068405812529224,
+        "recovery_probability": 0.15729462714781503,
+        "mean_miss_s": 0.6357496235775851
+      },
+      "measured": {
+        "miss_rate": 0.124326,
+        "enter_probability": 0.022239835722386365,
+        "recovery_probability": 0.15661778310500446,
+        "mean_miss_s_from_transitions": 0.6384970979505882,
+        "complete_mean_s": 0.6379831414473685
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0012883514483702316,
+          "seed_cluster_se": 0.001157805848939443,
+          "t_statistic": 1.1127525824389028,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 1.501024862017245,
+          "seed_cluster_se": 1.495810194554879,
+          "t_statistic": 1.003486182592784,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.8413780611773864,
+          "seed_cluster_se": 1.303507248731637,
+          "t_statistic": -0.6454724835600875,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 10.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.4020540297387318,
+        "enter_probability": 0.09625867205415868,
+        "recovery_probability": 0.14315858267827317,
+        "mean_miss_s": 0.6985260550164469
+      },
+      "measured": {
+        "miss_rate": 0.401305,
+        "enter_probability": 0.0961863557396766,
+        "recovery_probability": 0.14350296565817675,
+        "mean_miss_s_from_transitions": 0.6968497099788129,
+        "complete_mean_s": 0.6963796579532815
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0007490297387317795,
+          "seed_cluster_se": 0.0013176504763319358,
+          "t_statistic": -0.5684585951935617,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -0.4329143850155253,
+          "seed_cluster_se": 2.224617673279977,
+          "t_statistic": -0.1946017017734271,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 1.3818711451610926,
+          "seed_cluster_se": 2.138764643779675,
+          "t_statistic": 0.6461071577838585,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 20.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.018406505606466513,
+        "enter_probability": 0.0030555525076012883,
+        "recovery_probability": 0.16294839049654078,
+        "mean_miss_s": 0.61369124110571
+      },
+      "measured": {
+        "miss_rate": 0.018792,
+        "enter_probability": 0.0030964927480099072,
+        "recovery_probability": 0.16168174560936668,
+        "mean_miss_s_from_transitions": 0.6184990125082291,
+        "complete_mean_s": 0.6185441370223979
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0003854943935334875,
+          "seed_cluster_se": 0.0005002982544786096,
+          "t_statistic": 0.7705291595215219,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.4016687926730007,
+          "seed_cluster_se": 0.5955065986290718,
+          "t_statistic": 0.6744993146972524,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.23800257430001245,
+          "seed_cluster_se": 0.5385602072653556,
+          "t_statistic": -0.44192380181320284,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 20.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.018406505606466513,
+        "enter_probability": 0.0030555525076012883,
+        "recovery_probability": 0.16294839049654078,
+        "mean_miss_s": 0.61369124110571
+      },
+      "measured": {
+        "miss_rate": 0.018792,
+        "enter_probability": 0.0030964927480099072,
+        "recovery_probability": 0.16168174560936668,
+        "mean_miss_s_from_transitions": 0.6184990125082291,
+        "complete_mean_s": 0.6185441370223979
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0003854943935334875,
+          "seed_cluster_se": 0.0005002982544786096,
+          "t_statistic": 0.7705291595215219,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.4016687926730007,
+          "seed_cluster_se": 0.5955065986290718,
+          "t_statistic": 0.6744993146972524,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.23800257430001245,
+          "seed_cluster_se": 0.5385602072653556,
+          "t_statistic": -0.44192380181320284,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 20.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.12303764855162977,
+        "enter_probability": 0.022068405812529224,
+        "recovery_probability": 0.15729462714781503,
+        "mean_miss_s": 0.6357496235775851
+      },
+      "measured": {
+        "miss_rate": 0.124326,
+        "enter_probability": 0.022239835722386365,
+        "recovery_probability": 0.15661778310500446,
+        "mean_miss_s_from_transitions": 0.6384970979505882,
+        "complete_mean_s": 0.6379831414473685
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0012883514483702316,
+          "seed_cluster_se": 0.001157805848939443,
+          "t_statistic": 1.1127525824389028,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 1.501024862017245,
+          "seed_cluster_se": 1.495810194554879,
+          "t_statistic": 1.003486182592784,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.8413780611773864,
+          "seed_cluster_se": 1.303507248731637,
+          "t_statistic": -0.6454724835600875,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 20.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.4020540297387318,
+        "enter_probability": 0.09625867205415868,
+        "recovery_probability": 0.14315858267827317,
+        "mean_miss_s": 0.6985260550164469
+      },
+      "measured": {
+        "miss_rate": 0.401305,
+        "enter_probability": 0.0961863557396766,
+        "recovery_probability": 0.14350296565817675,
+        "mean_miss_s_from_transitions": 0.6968497099788129,
+        "complete_mean_s": 0.6963796579532815
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0007490297387317795,
+          "seed_cluster_se": 0.0013176504763319358,
+          "t_statistic": -0.5684585951935617,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -0.4329143850155253,
+          "seed_cluster_se": 2.224617673279977,
+          "t_statistic": -0.1946017017734271,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 1.3818711451610926,
+          "seed_cluster_se": 2.138764643779675,
+          "t_statistic": 0.6461071577838585,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 40.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.12328045439680552,
+        "enter_probability": 0.022913087456970755,
+        "recovery_probability": 0.16294839049654078,
+        "mean_miss_s": 0.61369124110571
+      },
+      "measured": {
+        "miss_rate": 0.124261,
+        "enter_probability": 0.02301702951844103,
+        "recovery_probability": 0.16218891857956924,
+        "mean_miss_s_from_transitions": 0.6165649347426927,
+        "complete_mean_s": 0.6160542258416923
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.000980545603194483,
+          "seed_cluster_se": 0.0011448275376269958,
+          "t_statistic": 0.8565007138341229,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.9101748977881655,
+          "seed_cluster_se": 1.5718226024370725,
+          "t_statistic": 0.5790570108719404,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.9435982885221256,
+          "seed_cluster_se": 1.3161797978793353,
+          "t_statistic": -0.7169220269468327,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 40.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.12328045439680552,
+        "enter_probability": 0.022913087456970755,
+        "recovery_probability": 0.16294839049654078,
+        "mean_miss_s": 0.61369124110571
+      },
+      "measured": {
+        "miss_rate": 0.124261,
+        "enter_probability": 0.02301702951844103,
+        "recovery_probability": 0.16218891857956924,
+        "mean_miss_s_from_transitions": 0.6165649347426927,
+        "complete_mean_s": 0.6160542258416923
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.000980545603194483,
+          "seed_cluster_se": 0.0011448275376269958,
+          "t_statistic": 0.8565007138341229,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.9101748977881655,
+          "seed_cluster_se": 1.5718226024370725,
+          "t_statistic": 0.5790570108719404,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -0.9435982885221256,
+          "seed_cluster_se": 1.3161797978793353,
+          "t_statistic": -0.7169220269468327,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 40.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.22791159734196875,
+        "enter_probability": 0.04643156094969357,
+        "recovery_probability": 0.15729462714781503,
+        "mean_miss_s": 0.6357496235775851
+      },
+      "measured": {
+        "miss_rate": 0.228983,
+        "enter_probability": 0.046477903150281406,
+        "recovery_probability": 0.15649936886609916,
+        "mean_miss_s_from_transitions": 0.6389802126650107,
+        "complete_mean_s": 0.6383079157588962
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": 0.0010714026580312468,
+          "seed_cluster_se": 0.0013350731489814756,
+          "t_statistic": 0.8025048356703284,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.3572738051659104,
+          "seed_cluster_se": 1.8317816995254321,
+          "t_statistic": 0.19504169370098573,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": -1.820767693736945,
+          "seed_cluster_se": 1.9230963946944961,
+          "t_statistic": -0.94678961427006,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 40.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.5,
+        "enter_probability": 0.14315858267827317,
+        "recovery_probability": 0.14315858267827317,
+        "mean_miss_s": 0.6985260550164469
+      },
+      "measured": {
+        "miss_rate": 0.499988,
+        "enter_probability": 0.14340632525541838,
+        "recovery_probability": 0.143430359085963,
+        "mean_miss_s_from_transitions": 0.6972024656235183,
+        "complete_mean_s": 0.6967548781509088
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -1.200000000000201e-05,
+          "seed_cluster_se": 0.001204763508374615,
+          "t_statistic": -0.009960461050311521,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 1.2386236983983474,
+          "seed_cluster_se": 2.3132885498637865,
+          "t_statistic": 0.5354384771719384,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 1.3587081015482636,
+          "seed_cluster_se": 2.5935136295533736,
+          "t_statistic": 0.5238870102958532,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 70.0,
+      "bearing_deg": 0.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.280591377582314,
+        "enter_probability": 0.06355485872630985,
+        "recovery_probability": 0.16294839049654078,
+        "mean_miss_s": 0.61369124110571
+      },
+      "measured": {
+        "miss_rate": 0.280325,
+        "enter_probability": 0.06349254876238862,
+        "recovery_probability": 0.16301090307112684,
+        "mean_miss_s_from_transitions": 0.6134558984460495,
+        "complete_mean_s": 0.6129170043589688
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0002663775823140052,
+          "seed_cluster_se": 0.001294031656990249,
+          "t_statistic": -0.2058509008454748,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -0.448389977572848,
+          "seed_cluster_se": 1.9753498152824058,
+          "t_statistic": -0.2269926947135406,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 0.17521524505578157,
+          "seed_cluster_se": 2.029121142919665,
+          "t_statistic": 0.08635031263025902,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 70.0,
+      "bearing_deg": 5.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.280591377582314,
+        "enter_probability": 0.06355485872630985,
+        "recovery_probability": 0.16294839049654078,
+        "mean_miss_s": 0.61369124110571
+      },
+      "measured": {
+        "miss_rate": 0.280325,
+        "enter_probability": 0.06349254876238862,
+        "recovery_probability": 0.16301090307112684,
+        "mean_miss_s_from_transitions": 0.6134558984460495,
+        "complete_mean_s": 0.6129170043589688
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0002663775823140052,
+          "seed_cluster_se": 0.001294031656990249,
+          "t_statistic": -0.2058509008454748,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": -0.448389977572848,
+          "seed_cluster_se": 1.9753498152824058,
+          "t_statistic": -0.2269926947135406,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 0.17521524505578157,
+          "seed_cluster_se": 2.029121142919665,
+          "t_statistic": 0.08635031263025902,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 70.0,
+      "bearing_deg": 20.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.38522252052747724,
+        "enter_probability": 0.09856156863016526,
+        "recovery_probability": 0.15729462714781503,
+        "mean_miss_s": 0.6357496235775851
+      },
+      "measured": {
+        "miss_rate": 0.384505,
+        "enter_probability": 0.0985740190694077,
+        "recovery_probability": 0.15780411169836447,
+        "mean_miss_s_from_transitions": 0.6336970496126587,
+        "complete_mean_s": 0.6332767010309279
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -0.0007175205274772412,
+          "seed_cluster_se": 0.001284426040114904,
+          "t_statistic": -0.5586312524565854,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 0.07662448525615786,
+          "seed_cluster_se": 2.3534187098152723,
+          "t_statistic": 0.0325587983713159,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 1.9587846824244242,
+          "seed_cluster_se": 2.2841668171461733,
+          "t_statistic": 0.8575488741543492,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    },
+    {
+      "detector": "l4dr",
+      "range_m": 70.0,
+      "bearing_deg": 60.0,
+      "frames": 10000,
+      "seeds": 100,
+      "theory": {
+        "miss_rate": 0.5,
+        "enter_probability": 0.14315858267827317,
+        "recovery_probability": 0.14315858267827317,
+        "mean_miss_s": 0.6985260550164469
+      },
+      "measured": {
+        "miss_rate": 0.499988,
+        "enter_probability": 0.14340632525541838,
+        "recovery_probability": 0.143430359085963,
+        "mean_miss_s_from_transitions": 0.6972024656235183,
+        "complete_mean_s": 0.6967548781509088
+      },
+      "checks": {
+        "miss_rate": {
+          "mean_residual": -1.200000000000201e-05,
+          "seed_cluster_se": 0.001204763508374615,
+          "t_statistic": -0.009960461050311521,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "enter_probability": {
+          "mean_residual": 1.2386236983983474,
+          "seed_cluster_se": 2.3132885498637865,
+          "t_statistic": 0.5354384771719384,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        },
+        "recovery_probability": {
+          "mean_residual": 1.3587081015482636,
+          "seed_cluster_se": 2.5935136295533736,
+          "t_statistic": 0.5238870102958532,
+          "simultaneous_t_threshold": 4.175255532102275,
+          "consistent": true
+        }
+      },
+      "all_consistent": true
+    }
+  ],
+  "dynamic": [
+    {
+      "detector": "asf",
+      "path": "approach",
+      "frames": 1000,
+      "seeds": 100,
+      "expected_miss": 0.18320362992030464,
+      "simulated_miss": 0.18079,
+      "consistency": {
+        "mean_residual": -0.002413629920304645,
+        "seed_cluster_se": 0.0032734714221320385,
+        "t_statistic": -0.737330377771445,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_probability_difference": 5.551115123125783e-17,
+      "time_s": [
+        0.9500000000000001,
+        2.95,
+        4.95,
+        6.95,
+        8.950000000000001,
+        10.950000000000001,
+        12.950000000000001,
+        14.950000000000001,
+        16.95,
+        18.95,
+        20.950000000000003,
+        22.950000000000003,
+        24.950000000000003,
+        26.950000000000003,
+        28.950000000000003,
+        30.950000000000003,
+        32.95,
+        34.95,
+        36.95,
+        38.95,
+        40.95,
+        42.95,
+        44.95,
+        46.95,
+        48.95,
+        50.95,
+        52.95,
+        54.95,
+        56.95,
+        58.95,
+        60.95,
+        62.95,
+        64.95,
+        66.95,
+        68.95,
+        70.95,
+        72.95,
+        74.95,
+        76.95,
+        78.95,
+        80.95,
+        82.95,
+        84.95,
+        86.95,
+        88.95,
+        90.95,
+        92.95,
+        94.95,
+        96.95,
+        98.95
+      ],
+      "expected_blocks": [
+        0.31602762788554833,
+        0.31061696939274547,
+        0.3050387363155124,
+        0.2994599368209267,
+        0.29388113530720983,
+        0.2883023337859096,
+        0.2827235322645794,
+        0.27714473074324897,
+        0.27156592922191863,
+        0.26598712770058835,
+        0.2604083261792579,
+        0.2548295246579276,
+        0.2492507231365973,
+        0.2436719216152668,
+        0.23809312009393646,
+        0.23251431857260613,
+        0.22693551705127576,
+        0.2213567155299454,
+        0.21577791400861507,
+        0.21019911248728468,
+        0.2046203109659543,
+        0.19904150944462393,
+        0.19346270792329362,
+        0.18788390640196323,
+        0.18230510488063287,
+        0.1767263033593025,
+        0.17114750183797217,
+        0.16556870031664178,
+        0.15998989879531145,
+        0.1544110972739811,
+        0.14883229575265072,
+        0.1432534942313203,
+        0.13767469270999,
+        0.1320958911886596,
+        0.12651708966732925,
+        0.12093828814599891,
+        0.11535948662466855,
+        0.10978068510333819,
+        0.10420188358200781,
+        0.09862308206067746,
+        0.09304428053934709,
+        0.08760687165858375,
+        0.08547486554066433,
+        0.08540616748943389,
+        0.08540503700097302,
+        0.08540501839776467,
+        0.0854050180916321,
+        0.08540501808659438,
+        0.08540501808651149,
+        0.0854050180865101
+      ],
+      "simulated_blocks": [
+        0.32999999999999996,
+        0.3335,
+        0.31900000000000006,
+        0.23700000000000002,
+        0.2945,
+        0.261,
+        0.231,
+        0.30800000000000005,
+        0.2675,
+        0.2705000000000001,
+        0.2715000000000001,
+        0.254,
+        0.23700000000000002,
+        0.25350000000000006,
+        0.2585,
+        0.22600000000000003,
+        0.21349999999999997,
+        0.186,
+        0.16950000000000004,
+        0.209,
+        0.211,
+        0.213,
+        0.20400000000000001,
+        0.1805,
+        0.17850000000000005,
+        0.16199999999999998,
+        0.142,
+        0.176,
+        0.14700000000000002,
+        0.13099999999999998,
+        0.15450000000000003,
+        0.16150000000000003,
+        0.14550000000000002,
+        0.14850000000000002,
+        0.12049999999999998,
+        0.09250000000000001,
+        0.0855,
+        0.11000000000000001,
+        0.11100000000000002,
+        0.1065,
+        0.135,
+        0.08850000000000001,
+        0.06150000000000001,
+        0.07400000000000002,
+        0.09200000000000001,
+        0.08850000000000001,
+        0.07850000000000001,
+        0.07300000000000001,
+        0.08250000000000002,
+        0.15450000000000003
+      ]
+    },
+    {
+      "detector": "asf",
+      "path": "bearing_sweep",
+      "frames": 1000,
+      "seeds": 100,
+      "expected_miss": 0.3480330611370372,
+      "simulated_miss": 0.35076,
+      "consistency": {
+        "mean_residual": 0.00272693886296281,
+        "seed_cluster_se": 0.004505308204795984,
+        "t_statistic": 0.6052724339835248,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_probability_difference": 1.1102230246251565e-16,
+      "time_s": [
+        0.9500000000000001,
+        2.95,
+        4.95,
+        6.95,
+        8.950000000000001,
+        10.950000000000001,
+        12.950000000000001,
+        14.950000000000001,
+        16.95,
+        18.95,
+        20.950000000000003,
+        22.950000000000003,
+        24.950000000000003,
+        26.950000000000003,
+        28.950000000000003,
+        30.950000000000003,
+        32.95,
+        34.95,
+        36.95,
+        38.95,
+        40.95,
+        42.95,
+        44.95,
+        46.95,
+        48.95,
+        50.95,
+        52.95,
+        54.95,
+        56.95,
+        58.95,
+        60.95,
+        62.95,
+        64.95,
+        66.95,
+        68.95,
+        70.95,
+        72.95,
+        74.95,
+        76.95,
+        78.95,
+        80.95,
+        82.95,
+        84.95,
+        86.95,
+        88.95,
+        90.95,
+        92.95,
+        94.95,
+        96.95,
+        98.95
+      ],
+      "expected_blocks": [
+        0.15518494296449215,
+        0.15518494296449215,
+        0.16032785301229796,
+        0.17836490313004355,
+        0.19773792568001308,
+        0.21712800406254926,
+        0.23652064465276829,
+        0.2559157572392158,
+        0.27531340420280154,
+        0.29471365084886425,
+        0.3141165639387468,
+        0.3335222117067868,
+        0.35293066389216954,
+        0.3723419917716669,
+        0.3917562681931561,
+        0.4111735676099407,
+        0.4305939661158952,
+        0.45001754148145895,
+        0.4694443731905019,
+        0.4888633584545195,
+        0.49969953398438294,
+        0.4999992348472465,
+        0.4999999978425026,
+        0.4999999999932775,
+        0.4999999999999769,
+        0.4999999999999999,
+        0.4999999999999999,
+        0.4999999999999999,
+        0.5,
+        0.5,
+        0.4937401739278394,
+        0.4751639852289641,
+        0.45590343254879356,
+        0.4366379072426142,
+        0.41736925162751176,
+        0.39809754395503794,
+        0.3788228557429819,
+        0.3595452571226683,
+        0.34026481687935267,
+        0.32098160247389335,
+        0.30169568006410685,
+        0.2824071145258801,
+        0.26311596947403854,
+        0.24382230728297066,
+        0.2245261891070065,
+        0.20522767490055321,
+        0.1859268234379832,
+        0.16665036096681957,
+        0.1557119360552664,
+        0.15519087250780947
+      ],
+      "simulated_blocks": [
+        0.18350000000000002,
+        0.16549999999999998,
+        0.16350000000000003,
+        0.18550000000000003,
+        0.18100000000000002,
+        0.2165,
+        0.2375,
+        0.28,
+        0.291,
+        0.2935,
+        0.3355,
+        0.35699999999999993,
+        0.34600000000000003,
+        0.41100000000000003,
+        0.41500000000000004,
+        0.4295,
+        0.4425,
+        0.4664999999999999,
+        0.47050000000000003,
+        0.5159999999999999,
+        0.4965,
+        0.47750000000000004,
+        0.5045,
+        0.49450000000000005,
+        0.5385000000000001,
+        0.525,
+        0.4929999999999999,
+        0.4454999999999999,
+        0.45249999999999996,
+        0.49149999999999994,
+        0.5010000000000001,
+        0.5130000000000001,
+        0.40499999999999997,
+        0.44300000000000006,
+        0.42749999999999994,
+        0.38099999999999995,
+        0.373,
+        0.3055,
+        0.35350000000000004,
+        0.335,
+        0.29400000000000004,
+        0.31549999999999995,
+        0.22199999999999998,
+        0.22850000000000006,
+        0.2105,
+        0.2555,
+        0.17,
+        0.1495,
+        0.13100000000000003,
+        0.21800000000000003
+      ]
+    },
+    {
+      "detector": "asf",
+      "path": "abrupt_geometry",
+      "frames": 1000,
+      "seeds": 100,
+      "expected_miss": 0.23372785202864443,
+      "simulated_miss": 0.23346,
+      "consistency": {
+        "mean_residual": -0.0002678520286444316,
+        "seed_cluster_se": 0.003399121098523006,
+        "t_statistic": -0.07880037835686976,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_probability_difference": 3.469446951953614e-17,
+      "time_s": [
+        0.9500000000000001,
+        2.95,
+        4.95,
+        6.95,
+        8.950000000000001,
+        10.950000000000001,
+        12.950000000000001,
+        14.950000000000001,
+        16.95,
+        18.95,
+        20.950000000000003,
+        22.950000000000003,
+        24.950000000000003,
+        26.950000000000003,
+        28.950000000000003,
+        30.950000000000003,
+        32.95,
+        34.95,
+        36.95,
+        38.95,
+        40.95,
+        42.95,
+        44.95,
+        46.95,
+        48.95,
+        50.95,
+        52.95,
+        54.95,
+        56.95,
+        58.95,
+        60.95,
+        62.95,
+        64.95,
+        66.95,
+        68.95,
+        70.95,
+        72.95,
+        74.95,
+        76.95,
+        78.95,
+        80.95,
+        82.95,
+        84.95,
+        86.95,
+        88.95,
+        90.95,
+        92.95,
+        94.95,
+        96.95,
+        98.95
+      ],
+      "expected_blocks": [
+        0.25896732237488446,
+        0.25896732237488446,
+        0.25896732237488446,
+        0.25896732237488446,
+        0.25896732237488446,
+        0.25896732237488446,
+        0.25896732237488446,
+        0.25896732237488446,
+        0.25896732237488446,
+        0.25896732237488446,
+        0.25896732237488446,
+        0.25896732237488446,
+        0.2053714238619262,
+        0.09020813442532279,
+        0.08548405770262672,
+        0.08540631875475865,
+        0.0854050394901805,
+        0.08540501843872682,
+        0.08540501809230618,
+        0.08540501808660549,
+        0.08540501808651169,
+        0.0854050180865101,
+        0.0854050180865101,
+        0.0854050180865101,
+        0.0854050180865101,
+        0.4354229158160045,
+        0.4997487025091469,
+        0.49999902209228386,
+        0.4999999961945362,
+        0.4999999999851913,
+        0.49999999999994243,
+        0.4999999999999997,
+        0.4999999999999999,
+        0.4999999999999999,
+        0.4999999999999999,
+        0.4999999999999999,
+        0.4999999999999999,
+        0.3719734065197843,
+        0.09687840765565177,
+        0.08559382307125998,
+        0.08540812504300728,
+        0.08540506921428455,
+        0.08540501892786381,
+        0.08540501810035536,
+        0.08540501808673795,
+        0.08540501808651388,
+        0.08540501808651016,
+        0.0854050180865101,
+        0.0854050180865101,
+        0.0854050180865101
+      ],
+      "simulated_blocks": [
+        0.2915,
+        0.284,
+        0.258,
+        0.22200000000000006,
+        0.23700000000000002,
+        0.24450000000000002,
+        0.23349999999999999,
+        0.29700000000000004,
+        0.2725000000000001,
+        0.26549999999999996,
+        0.2755,
+        0.2485,
+        0.19349999999999998,
+        0.08950000000000001,
+        0.09650000000000002,
+        0.08750000000000001,
+        0.08750000000000001,
+        0.09250000000000001,
+        0.06450000000000002,
+        0.08450000000000002,
+        0.085,
+        0.06600000000000002,
+        0.10000000000000002,
+        0.09400000000000001,
+        0.08950000000000002,
+        0.434,
+        0.45599999999999996,
+        0.5045,
+        0.49749999999999994,
+        0.475,
+        0.476,
+        0.5045,
+        0.4750000000000001,
+        0.4955,
+        0.5195000000000001,
+        0.4779999999999999,
+        0.5015000000000001,
+        0.37,
+        0.10800000000000001,
+        0.098,
+        0.127,
+        0.08850000000000001,
+        0.06150000000000001,
+        0.07400000000000002,
+        0.09200000000000001,
+        0.08850000000000001,
+        0.07850000000000001,
+        0.07300000000000001,
+        0.08250000000000002,
+        0.15450000000000003
+      ]
+    },
+    {
+      "detector": "pvrcnn",
+      "path": "approach",
+      "frames": 1000,
+      "seeds": 100,
+      "expected_miss": 0.20065017312907113,
+      "simulated_miss": 0.19691,
+      "consistency": {
+        "mean_residual": -0.003740173129071128,
+        "seed_cluster_se": 0.003501373323642475,
+        "t_statistic": -1.0682017549560325,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_probability_difference": 5.551115123125783e-17,
+      "time_s": [
+        0.9500000000000001,
+        2.95,
+        4.95,
+        6.95,
+        8.950000000000001,
+        10.950000000000001,
+        12.950000000000001,
+        14.950000000000001,
+        16.95,
+        18.95,
+        20.950000000000003,
+        22.950000000000003,
+        24.950000000000003,
+        26.950000000000003,
+        28.950000000000003,
+        30.950000000000003,
+        32.95,
+        34.95,
+        36.95,
+        38.95,
+        40.95,
+        42.95,
+        44.95,
+        46.95,
+        48.95,
+        50.95,
+        52.95,
+        54.95,
+        56.95,
+        58.95,
+        60.95,
+        62.95,
+        64.95,
+        66.95,
+        68.95,
+        70.95,
+        72.95,
+        74.95,
+        76.95,
+        78.95,
+        80.95,
+        82.95,
+        84.95,
+        86.95,
+        88.95,
+        90.95,
+        92.95,
+        94.95,
+        96.95,
+        98.95
+      ],
+      "expected_blocks": [
+        0.3111151285623198,
+        0.30660680720267813,
+        0.30196725674483527,
+        0.2973273369518677,
+        0.29268741607090576,
+        0.28804749518659156,
+        0.28340757430226654,
+        0.2787676534179414,
+        0.2741277325336164,
+        0.26948781164929136,
+        0.26484789076496623,
+        0.26020796988064115,
+        0.2555680489963162,
+        0.25092812811199117,
+        0.24628820722766612,
+        0.24164828634334104,
+        0.23700836545901605,
+        0.2323684445746909,
+        0.22772852369036584,
+        0.22308860280604087,
+        0.2184486819217158,
+        0.21380876103739074,
+        0.20916884015306572,
+        0.20452891926874064,
+        0.19988899838441562,
+        0.19524907750009052,
+        0.1906091566157655,
+        0.18596923573144047,
+        0.18132931484711537,
+        0.17668939396279032,
+        0.17204947307846524,
+        0.16740955219414025,
+        0.16276963130981517,
+        0.15812971042549012,
+        0.15348978954116504,
+        0.14884986865684,
+        0.14420994777251495,
+        0.1395700268881899,
+        0.13493010600386485,
+        0.13029018511953977,
+        0.12565026423521478,
+        0.12113450557706609,
+        0.11942703473675402,
+        0.11938379455865575,
+        0.1193832893741877,
+        0.11938328347200693,
+        0.11938328340305046,
+        0.11938328340224484,
+        0.11938328340223545,
+        0.11938328340223536
+      ],
+      "simulated_blocks": [
+        0.315,
+        0.3185,
+        0.319,
+        0.24200000000000005,
+        0.292,
+        0.268,
+        0.23149999999999998,
+        0.29499999999999993,
+        0.261,
+        0.267,
+        0.2825000000000001,
+        0.2805,
+        0.24699999999999997,
+        0.266,
+        0.28250000000000003,
+        0.2305,
+        0.22799999999999998,
+        0.20350000000000001,
+        0.18300000000000005,
+        0.21550000000000002,
+        0.23149999999999998,
+        0.22749999999999998,
+        0.20549999999999996,
+        0.179,
+        0.21149999999999997,
+        0.1875,
+        0.15199999999999997,
+        0.20049999999999998,
+        0.16999999999999998,
+        0.15600000000000003,
+        0.17800000000000002,
+        0.2105,
+        0.1845,
+        0.165,
+        0.1395,
+        0.11100000000000002,
+        0.1365,
+        0.11600000000000002,
+        0.13000000000000003,
+        0.14,
+        0.14150000000000001,
+        0.11750000000000001,
+        0.08550000000000002,
+        0.11700000000000002,
+        0.11599999999999999,
+        0.11200000000000002,
+        0.11649999999999998,
+        0.10300000000000001,
+        0.097,
+        0.17950000000000002
+      ]
+    },
+    {
+      "detector": "pvrcnn",
+      "path": "bearing_sweep",
+      "frames": 1000,
+      "seeds": 100,
+      "expected_miss": 0.3262397892684517,
+      "simulated_miss": 0.32525,
+      "consistency": {
+        "mean_residual": -0.000989789268451708,
+        "seed_cluster_se": 0.003618984036237996,
+        "t_statistic": -0.27349920821441726,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_probability_difference": 1.1102230246251565e-16,
+      "time_s": [
+        0.9500000000000001,
+        2.95,
+        4.95,
+        6.95,
+        8.950000000000001,
+        10.950000000000001,
+        12.950000000000001,
+        14.950000000000001,
+        16.95,
+        18.95,
+        20.950000000000003,
+        22.950000000000003,
+        24.950000000000003,
+        26.950000000000003,
+        28.950000000000003,
+        30.950000000000003,
+        32.95,
+        34.95,
+        36.95,
+        38.95,
+        40.95,
+        42.95,
+        44.95,
+        46.95,
+        48.95,
+        50.95,
+        52.95,
+        54.95,
+        56.95,
+        58.95,
+        60.95,
+        62.95,
+        64.95,
+        66.95,
+        68.95,
+        70.95,
+        72.95,
+        74.95,
+        76.95,
+        78.95,
+        80.95,
+        82.95,
+        84.95,
+        86.95,
+        88.95,
+        90.95,
+        92.95,
+        94.95,
+        96.95,
+        98.95
+      ],
+      "expected_blocks": [
+        0.17740092180183833,
+        0.17740092180183833,
+        0.18128060505109345,
+        0.1946166367932016,
+        0.2088369422861589,
+        0.22306514571345368,
+        0.23729421858477645,
+        0.25152411994097496,
+        0.2657548622367122,
+        0.27998645848431636,
+        0.29421892187219506,
+        0.308452265764424,
+        0.32268650370299556,
+        0.3369216494101165,
+        0.35115771679053603,
+        0.36539471993390704,
+        0.3796326731171787,
+        0.3938715908070224,
+        0.40811148766229116,
+        0.42235237853651275,
+        0.4365942784804175,
+        0.4508372027445008,
+        0.4650811667816222,
+        0.47932618624963946,
+        0.4934852200528187,
+        0.49629150725981563,
+        0.4830048716576207,
+        0.46885294630847196,
+        0.4546987790492082,
+        0.44054358544708305,
+        0.4263873819921171,
+        0.4122301832006623,
+        0.3980720034120448,
+        0.38391285679344234,
+        0.36975275734167384,
+        0.3555917188849703,
+        0.3414297550847284,
+        0.32726687943725163,
+        0.3131031052754766,
+        0.29893844577068496,
+        0.2847729139342009,
+        0.2706065226190745,
+        0.25643928452175124,
+        0.2422712121837264,
+        0.22810231799318698,
+        0.21393261418663786,
+        0.1997621128505152,
+        0.18561156761877337,
+        0.17772576206366217,
+        0.17740358393526273
+      ],
+      "simulated_blocks": [
+        0.20800000000000002,
+        0.1715,
+        0.177,
+        0.192,
+        0.188,
+        0.21250000000000005,
+        0.20700000000000002,
+        0.281,
+        0.27149999999999996,
+        0.268,
+        0.31499999999999995,
+        0.3325,
+        0.31000000000000005,
+        0.33499999999999996,
+        0.359,
+        0.39249999999999996,
+        0.41749999999999987,
+        0.41150000000000003,
+        0.42049999999999993,
+        0.38900000000000007,
+        0.475,
+        0.43899999999999995,
+        0.4694999999999999,
+        0.43550000000000005,
+        0.483,
+        0.479,
+        0.4499999999999999,
+        0.46299999999999997,
+        0.4425,
+        0.4185,
+        0.4085,
+        0.43400000000000005,
+        0.4335000000000001,
+        0.4025,
+        0.41450000000000004,
+        0.36050000000000004,
+        0.31999999999999995,
+        0.2905,
+        0.3155,
+        0.272,
+        0.2915,
+        0.3065,
+        0.198,
+        0.21100000000000002,
+        0.202,
+        0.264,
+        0.188,
+        0.16449999999999998,
+        0.14550000000000002,
+        0.22600000000000003
+      ]
+    },
+    {
+      "detector": "pvrcnn",
+      "path": "abrupt_geometry",
+      "frames": 1000,
+      "seeds": 100,
+      "expected_miss": 0.2497727386212595,
+      "simulated_miss": 0.24832,
+      "consistency": {
+        "mean_residual": -0.0014527386212595072,
+        "seed_cluster_se": 0.0033896419762672173,
+        "t_statistic": -0.4285817297021173,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_probability_difference": 4.163336342344337e-17,
+      "time_s": [
+        0.9500000000000001,
+        2.95,
+        4.95,
+        6.95,
+        8.950000000000001,
+        10.950000000000001,
+        12.950000000000001,
+        14.950000000000001,
+        16.95,
+        18.95,
+        20.950000000000003,
+        22.950000000000003,
+        24.950000000000003,
+        26.950000000000003,
+        28.950000000000003,
+        30.950000000000003,
+        32.95,
+        34.95,
+        36.95,
+        38.95,
+        40.95,
+        42.95,
+        44.95,
+        46.95,
+        48.95,
+        50.95,
+        52.95,
+        54.95,
+        56.95,
+        58.95,
+        60.95,
+        62.95,
+        64.95,
+        66.95,
+        68.95,
+        70.95,
+        72.95,
+        74.95,
+        76.95,
+        78.95,
+        80.95,
+        82.95,
+        84.95,
+        86.95,
+        88.95,
+        90.95,
+        92.95,
+        94.95,
+        96.95,
+        98.95
+      ],
+      "expected_blocks": [
+        0.25584373979017816,
+        0.25584373979017816,
+        0.25584373979017816,
+        0.25584373979017816,
+        0.25584373979017816,
+        0.25584373979017816,
+        0.25584373979017816,
+        0.25584373979017816,
+        0.25584373979017816,
+        0.25584373979017816,
+        0.25584373979017816,
+        0.25584373979017816,
+        0.21203662206923252,
+        0.12230849207151524,
+        0.1194174592555863,
+        0.11938368268621273,
+        0.11938328806715748,
+        0.11938328345673663,
+        0.11938328340287205,
+        0.11938328340224277,
+        0.11938328340223543,
+        0.11938328340223536,
+        0.11938328340223536,
+        0.11938328340223536,
+        0.11938328340223536,
+        0.4523068507404505,
+        0.49994179498591224,
+        0.4999999289662411,
+        0.4999999999133099,
+        0.49999999999989414,
+        0.4999999999999997,
+        0.49999999999999983,
+        0.49999999999999983,
+        0.49999999999999983,
+        0.49999999999999983,
+        0.49999999999999983,
+        0.49999999999999983,
+        0.37781279828673264,
+        0.1275423013956927,
+        0.11947860699585133,
+        0.11938439708865042,
+        0.11938329641367754,
+        0.11938328355425085,
+        0.11938328340401134,
+        0.11938328340225605,
+        0.11938328340223558,
+        0.11938328340223536,
+        0.11938328340223536,
+        0.11938328340223536,
+        0.11938328340223536
+      ],
+      "simulated_blocks": [
+        0.28350000000000003,
+        0.288,
+        0.2585,
+        0.22249999999999998,
+        0.24100000000000002,
+        0.23299999999999996,
+        0.20550000000000002,
+        0.2965000000000001,
+        0.2750000000000001,
+        0.28,
+        0.26250000000000007,
+        0.25,
+        0.20400000000000001,
+        0.10800000000000001,
+        0.133,
+        0.11950000000000001,
+        0.1305,
+        0.11599999999999999,
+        0.094,
+        0.1275,
+        0.124,
+        0.1145,
+        0.148,
+        0.1155,
+        0.11000000000000001,
+        0.4655,
+        0.47399999999999987,
+        0.48450000000000004,
+        0.4870000000000001,
+        0.485,
+        0.47350000000000003,
+        0.5065,
+        0.48749999999999993,
+        0.5345000000000001,
+        0.5330000000000001,
+        0.5015,
+        0.434,
+        0.37350000000000005,
+        0.12100000000000002,
+        0.1315,
+        0.139,
+        0.11750000000000001,
+        0.08550000000000002,
+        0.11700000000000002,
+        0.11599999999999999,
+        0.11200000000000002,
+        0.11649999999999998,
+        0.10300000000000001,
+        0.097,
+        0.17950000000000002
+      ]
+    },
+    {
+      "detector": "l4dr",
+      "path": "approach",
+      "frames": 1000,
+      "seeds": 100,
+      "expected_miss": 0.12878074410352183,
+      "simulated_miss": 0.13039,
+      "consistency": {
+        "mean_residual": 0.0016092558964781677,
+        "seed_cluster_se": 0.0030262119201831493,
+        "t_statistic": 0.531772373819998,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_probability_difference": 5.551115123125783e-17,
+      "time_s": [
+        0.9500000000000001,
+        2.95,
+        4.95,
+        6.95,
+        8.950000000000001,
+        10.950000000000001,
+        12.950000000000001,
+        14.950000000000001,
+        16.95,
+        18.95,
+        20.950000000000003,
+        22.950000000000003,
+        24.950000000000003,
+        26.950000000000003,
+        28.950000000000003,
+        30.950000000000003,
+        32.95,
+        34.95,
+        36.95,
+        38.95,
+        40.95,
+        42.95,
+        44.95,
+        46.95,
+        48.95,
+        50.95,
+        52.95,
+        54.95,
+        56.95,
+        58.95,
+        60.95,
+        62.95,
+        64.95,
+        66.95,
+        68.95,
+        70.95,
+        72.95,
+        74.95,
+        76.95,
+        78.95,
+        80.95,
+        82.95,
+        84.95,
+        86.95,
+        88.95,
+        90.95,
+        92.95,
+        94.95,
+        96.95,
+        98.95
+      ],
+      "expected_blocks": [
+        0.27844270016122846,
+        0.27239064580111,
+        0.2661054876998815,
+        0.2598189115002981,
+        0.25353232623008604,
+        0.24724574089893187,
+        0.24095915556734818,
+        0.23467257023576127,
+        0.22838598490417436,
+        0.22209939957258737,
+        0.21581281424100046,
+        0.20952622890941353,
+        0.20323964357782662,
+        0.1969530582462397,
+        0.1906664729146528,
+        0.18437988758306587,
+        0.17809330225147896,
+        0.17180671691989205,
+        0.16552013158830509,
+        0.15923354625671818,
+        0.15294696092513127,
+        0.14666037559354433,
+        0.14037379026195743,
+        0.13408720493037052,
+        0.12780061959878358,
+        0.12151403426719662,
+        0.1152274489356097,
+        0.1089408636040228,
+        0.1026542782724359,
+        0.09636769294084896,
+        0.09008110760926201,
+        0.0837945222776751,
+        0.07750793694608818,
+        0.07122135161450126,
+        0.06493476628291435,
+        0.05864818095132742,
+        0.0523615956197405,
+        0.04607501028815357,
+        0.039788424956566634,
+        0.033501839624979726,
+        0.027215254293392794,
+        0.02107477068442025,
+        0.01852566641058713,
+        0.018409663615533416,
+        0.018406589300272877,
+        0.0184065078245264,
+        0.01840650566524971,
+        0.01840650560802439,
+        0.018406505606507802,
+        0.01840650560646761
+      ],
+      "simulated_blocks": [
+        0.3145,
+        0.313,
+        0.272,
+        0.23900000000000002,
+        0.23000000000000004,
+        0.24050000000000002,
+        0.2325,
+        0.268,
+        0.24250000000000002,
+        0.22549999999999998,
+        0.21000000000000005,
+        0.19499999999999998,
+        0.20149999999999996,
+        0.198,
+        0.202,
+        0.175,
+        0.17850000000000002,
+        0.16350000000000003,
+        0.1275,
+        0.16650000000000004,
+        0.158,
+        0.14350000000000002,
+        0.17650000000000002,
+        0.15200000000000002,
+        0.11700000000000002,
+        0.11299999999999999,
+        0.1085,
+        0.12800000000000003,
+        0.10799999999999998,
+        0.07700000000000001,
+        0.09200000000000001,
+        0.09050000000000001,
+        0.07750000000000001,
+        0.06750000000000002,
+        0.054000000000000006,
+        0.06400000000000002,
+        0.05300000000000001,
+        0.056000000000000015,
+        0.05050000000000001,
+        0.044500000000000005,
+        0.027500000000000004,
+        0.029000000000000005,
+        0.014500000000000002,
+        0.013500000000000002,
+        0.028000000000000004,
+        0.013000000000000001,
+        0.007999999999999998,
+        0.024000000000000004,
+        0.0125,
+        0.0235
+      ]
+    },
+    {
+      "detector": "l4dr",
+      "path": "bearing_sweep",
+      "frames": 1000,
+      "seeds": 100,
+      "expected_miss": 0.2727375035326164,
+      "simulated_miss": 0.27035,
+      "consistency": {
+        "mean_residual": -0.002387503532616387,
+        "seed_cluster_se": 0.003863514258320063,
+        "t_statistic": -0.6179616206863757,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_probability_difference": 1.1102230246251565e-16,
+      "time_s": [
+        0.9500000000000001,
+        2.95,
+        4.95,
+        6.95,
+        8.950000000000001,
+        10.950000000000001,
+        12.950000000000001,
+        14.950000000000001,
+        16.95,
+        18.95,
+        20.950000000000003,
+        22.950000000000003,
+        24.950000000000003,
+        26.950000000000003,
+        28.950000000000003,
+        30.950000000000003,
+        32.95,
+        34.95,
+        36.95,
+        38.95,
+        40.95,
+        42.95,
+        44.95,
+        46.95,
+        48.95,
+        50.95,
+        52.95,
+        54.95,
+        56.95,
+        58.95,
+        60.95,
+        62.95,
+        64.95,
+        66.95,
+        68.95,
+        70.95,
+        72.95,
+        74.95,
+        76.95,
+        78.95,
+        80.95,
+        82.95,
+        84.95,
+        86.95,
+        88.95,
+        90.95,
+        92.95,
+        94.95,
+        96.95,
+        98.95
+      ],
+      "expected_blocks": [
+        0.09706196719922075,
+        0.09706196719922076,
+        0.10129809861866139,
+        0.11670966831605274,
+        0.1335034968562156,
+        0.15032318508499945,
+        0.16714415774362318,
+        0.18396600475025585,
+        0.20078872738507564,
+        0.21761233357099669,
+        0.23443683139512445,
+        0.25126222901210843,
+        0.2680885346433194,
+        0.28491575657737434,
+        0.30174390317068417,
+        0.31857298284800706,
+        0.3354030041030053,
+        0.3522339754988089,
+        0.3690659056685827,
+        0.3858988033160997,
+        0.4027326772163187,
+        0.4195675362159673,
+        0.43640338923413086,
+        0.45324024526284534,
+        0.47007811336769717,
+        0.47387042130740503,
+        0.4578822725082404,
+        0.441204430960939,
+        0.42452436836899593,
+        0.4078433337067732,
+        0.3911613379530066,
+        0.3744783893363401,
+        0.35779449601927504,
+        0.34110966610546606,
+        0.32442390764010115,
+        0.3077372286102606,
+        0.2910496369452729,
+        0.27436114051707045,
+        0.2576717471405425,
+        0.2409814645738873,
+        0.22429030051896234,
+        0.207598262621633,
+        0.1909053584721197,
+        0.1742115956053432,
+        0.157516981501269,
+        0.14082152358524938,
+        0.12412522922836403,
+        0.10744891493118361,
+        0.09767623313892775,
+        0.09707344107979715
+      ],
+      "simulated_blocks": [
+        0.1265,
+        0.1105,
+        0.09150000000000001,
+        0.126,
+        0.125,
+        0.1285,
+        0.163,
+        0.21000000000000002,
+        0.21450000000000005,
+        0.22749999999999998,
+        0.2325,
+        0.2385,
+        0.26349999999999996,
+        0.315,
+        0.3085,
+        0.29200000000000004,
+        0.3545,
+        0.3555,
+        0.33649999999999997,
+        0.33299999999999996,
+        0.40800000000000003,
+        0.43999999999999995,
+        0.4149999999999999,
+        0.45750000000000013,
+        0.43149999999999994,
+        0.45099999999999996,
+        0.41050000000000003,
+        0.4795,
+        0.39549999999999996,
+        0.384,
+        0.38049999999999995,
+        0.40700000000000003,
+        0.376,
+        0.3404999999999999,
+        0.3375,
+        0.29500000000000004,
+        0.304,
+        0.23750000000000004,
+        0.246,
+        0.2725000000000001,
+        0.2355,
+        0.23399999999999999,
+        0.14400000000000004,
+        0.16049999999999998,
+        0.14150000000000001,
+        0.1165,
+        0.126,
+        0.08800000000000001,
+        0.08500000000000003,
+        0.16499999999999998
+      ]
+    },
+    {
+      "detector": "l4dr",
+      "path": "abrupt_geometry",
+      "frames": 1000,
+      "seeds": 100,
+      "expected_miss": 0.18455828206492306,
+      "simulated_miss": 0.18625,
+      "consistency": {
+        "mean_residual": 0.001691717935076942,
+        "seed_cluster_se": 0.0027476482138495658,
+        "t_statistic": 0.6156966989259434,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_probability_difference": 4.85722573273506e-17,
+      "time_s": [
+        0.9500000000000001,
+        2.95,
+        4.95,
+        6.95,
+        8.950000000000001,
+        10.950000000000001,
+        12.950000000000001,
+        14.950000000000001,
+        16.95,
+        18.95,
+        20.950000000000003,
+        22.950000000000003,
+        24.950000000000003,
+        26.950000000000003,
+        28.950000000000003,
+        30.950000000000003,
+        32.95,
+        34.95,
+        36.95,
+        38.95,
+        40.95,
+        42.95,
+        44.95,
+        46.95,
+        48.95,
+        50.95,
+        52.95,
+        54.95,
+        56.95,
+        58.95,
+        60.95,
+        62.95,
+        64.95,
+        66.95,
+        68.95,
+        70.95,
+        72.95,
+        74.95,
+        76.95,
+        78.95,
+        80.95,
+        82.95,
+        84.95,
+        86.95,
+        88.95,
+        90.95,
+        92.95,
+        94.95,
+        96.95,
+        98.95
+      ],
+      "expected_blocks": [
+        0.19303454969358108,
+        0.19303454969358108,
+        0.19303454969358108,
+        0.19303454969358108,
+        0.19303454969358108,
+        0.19303454969358108,
+        0.19303454969358108,
+        0.19303454969358108,
+        0.19303454969358108,
+        0.19303454969358108,
+        0.19303454969358108,
+        0.19303454969358108,
+        0.14244551143763381,
+        0.025358422787285978,
+        0.018590745866100582,
+        0.018411388356416945,
+        0.018406635009492356,
+        0.01840650903591575,
+        0.018406505697354053,
+        0.018406505608875228,
+        0.01840650560653035,
+        0.018406505606468213,
+        0.018406505606466558,
+        0.01840650560646652,
+        0.01840650560646652,
+        0.4400488102148974,
+        0.49992954645783333,
+        0.49999991720428516,
+        0.4999999999026999,
+        0.4999999999998856,
+        0.4999999999999997,
+        0.49999999999999983,
+        0.49999999999999983,
+        0.49999999999999983,
+        0.49999999999999983,
+        0.49999999999999983,
+        0.49999999999999983,
+        0.3604843120184296,
+        0.037578672971377916,
+        0.018914607904175807,
+        0.018419971373795977,
+        0.01840686247729861,
+        0.018406515064285568,
+        0.018406505857118387,
+        0.01840650561310931,
+        0.018406505606642563,
+        0.018406505606471182,
+        0.018406505606466637,
+        0.01840650560646652,
+        0.01840650560646652
+      ],
+      "simulated_blocks": [
+        0.23349999999999999,
+        0.1985,
+        0.189,
+        0.20050000000000004,
+        0.1715,
+        0.18950000000000006,
+        0.2,
+        0.22300000000000003,
+        0.21100000000000002,
+        0.21150000000000002,
+        0.21150000000000002,
+        0.1945,
+        0.148,
+        0.028000000000000004,
+        0.0245,
+        0.025500000000000002,
+        0.017500000000000005,
+        0.014000000000000002,
+        0.022500000000000003,
+        0.027000000000000003,
+        0.0245,
+        0.014500000000000002,
+        0.0075000000000000015,
+        0.02,
+        0.03500000000000001,
+        0.45150000000000007,
+        0.4640000000000001,
+        0.47750000000000004,
+        0.5235000000000001,
+        0.4845,
+        0.4725,
+        0.5045000000000001,
+        0.5005,
+        0.5399999999999999,
+        0.561,
+        0.4715000000000001,
+        0.43500000000000005,
+        0.37,
+        0.020500000000000008,
+        0.008499999999999999,
+        0.019,
+        0.029000000000000005,
+        0.014500000000000002,
+        0.013500000000000002,
+        0.028000000000000004,
+        0.013000000000000001,
+        0.007999999999999998,
+        0.024000000000000004,
+        0.0125,
+        0.0235
+      ]
+    }
+  ],
+  "heldout": {
+    "asf": {
+      "detector": "asf",
+      "rows": 13653,
+      "recordings": [
+        "kradar_001",
+        "kradar_004",
+        "kradar_008",
+        "kradar_013",
+        "kradar_018",
+        "kradar_019",
+        "kradar_023",
+        "kradar_024",
+        "kradar_036",
+        "kradar_041",
+        "kradar_044",
+        "kradar_055"
+      ],
+      "segments": 253,
+      "seeds": 100,
+      "observed": {
+        "miss_rate": 0.1902146048487512,
+        "enter_probability": 0.03893740902474527,
+        "recovery_probability": 0.1553156146179402,
+        "initial_miss_rate": 0.5335968379446641,
+        "all_missed_segment_fraction": 0.16996047430830039,
+        "complete_mean_s": 0.2936170212765958,
+        "complete_single_fraction": 0.5638297872340425,
+        "complete_ge_0.5s": 0.16312056737588654,
+        "known_onset_ge_0.5s": 0.3116567152888603,
+        "complete_ge_1s": 0.06028368794326241,
+        "known_onset_ge_1s": 0.19499297717496608,
+        "complete_ge_2s": 0.014184397163120567,
+        "known_onset_ge_2s": 0.10428687997022036,
+        "recovery_age1": 0.4428969359331476,
+        "recovery_age2_5": 0.1797979797979798,
+        "recovery_age6_10": 0.07171314741035857,
+        "recovery_age11_plus": 0.06694560669456066
+      },
+      "simulated": {
+        "miss_rate": 0.24179374496447667,
+        "enter_probability": 0.05055229356538523,
+        "recovery_probability": 0.15569249211001956,
+        "initial_miss_rate": 0.3204347826086956,
+        "all_missed_segment_fraction": 0.0848221343873518,
+        "complete_mean_s": 0.5660176709022179,
+        "complete_single_fraction": 0.1800564740173976,
+        "complete_ge_0.5s": 0.45848704285649206,
+        "known_onset_ge_0.5s": 0.5084987090646003,
+        "complete_ge_1s": 0.17372591884137176,
+        "known_onset_ge_1s": 0.2185430465157565,
+        "complete_ge_2s": 0.02580042810948672,
+        "known_onset_ge_2s": 0.040822771365865096,
+        "recovery_age1": 0.15748799968131935,
+        "recovery_age2_5": 0.15574516314411596,
+        "recovery_age6_10": 0.15430622009569375,
+        "recovery_age11_plus": 0.1548306271340493
+      },
+      "counts_observed": {
+        "frames": 13653.0,
+        "misses": 2597.0,
+        "d_exposure": 10992.0,
+        "d_to_m": 428.0,
+        "m_exposure": 2408.0,
+        "m_to_d": 374.0,
+        "segments": 253.0,
+        "initial_misses": 135.0,
+        "all_missed_segments": 43.0,
+        "spells": 563.0,
+        "left_censored": 135.0,
+        "right_censored": 189.0,
+        "both_censored": 43.0,
+        "complete": 282.0,
+        "complete_frames": 828.0,
+        "complete_single": 159.0,
+        "complete_ge5": 46.0,
+        "complete_ge10": 17.0,
+        "complete_ge20": 4.0,
+        "known_onset": 428.0,
+        "known_exposure": 1344.0
+      },
+      "counts_simulated_mean": {
+        "frames": 13653.0,
+        "misses": 3301.21,
+        "d_exposure": 10196.57,
+        "d_to_m": 515.46,
+        "m_exposure": 3203.43,
+        "m_to_d": 498.74999999999994,
+        "segments": 253.0,
+        "initial_misses": 81.07,
+        "all_missed_segments": 21.460000000000004,
+        "spells": 596.5300000000001,
+        "left_censored": 81.07,
+        "right_censored": 97.78,
+        "both_censored": 21.460000000000004,
+        "complete": 439.1400000000001,
+        "complete_frames": 2485.61,
+        "complete_single": 79.07000000000001,
+        "complete_ge5": 201.33999999999997,
+        "complete_ge10": 76.29,
+        "complete_ge20": 11.33,
+        "known_onset": 515.46,
+        "known_exposure": 2822.4799999999996
+      },
+      "exact_expected_miss_rate": 0.24050812809531832,
+      "exact_initial_miss_rate": 0.3223050267935463,
+      "simulation_seed_range_95": {
+        "miss_rate": [
+          0.2206621255401743,
+          0.26481542518127876
+        ],
+        "enter_probability": [
+          0.04684307778263293,
+          0.05587618987156484
+        ],
+        "recovery_probability": [
+          0.14622908186341022,
+          0.16693737187473953
+        ],
+        "initial_miss_rate": [
+          0.27065217391304347,
+          0.375691699604743
+        ],
+        "all_missed_segment_fraction": [
+          0.05928853754940711,
+          0.10879446640316202
+        ],
+        "complete_mean_s": [
+          0.5294974963361017,
+          0.6067088452088453
+        ],
+        "complete_single_fraction": [
+          0.14132769414628263,
+          0.2113955212734178
+        ],
+        "complete_ge_0.5s": [
+          0.4130844409097166,
+          0.5111611863846661
+        ],
+        "complete_ge_1s": [
+          0.1402246061265838,
+          0.20420111972437552
+        ],
+        "complete_ge_2s": [
+          0.01278561033290886,
+          0.03621572315118965
+        ],
+        "known_onset_ge_0.5s": [
+          0.464491443940805,
+          0.5572051464554822
+        ],
+        "known_onset_ge_1s": [
+          0.18536482836841256,
+          0.25347170746055453
+        ],
+        "known_onset_ge_2s": [
+          0.020795513907184725,
+          0.05690020624532735
+        ],
+        "recovery_age1": [
+          0.12222704279437285,
+          0.1839493426518743
+        ],
+        "recovery_age2_5": [
+          0.13644253491817157,
+          0.17017239761998534
+        ],
+        "recovery_age6_10": [
+          0.12377649329786498,
+          0.18082914174370127
+        ],
+        "recovery_age11_plus": [
+          0.12274416759710877,
+          0.19623840877716664
+        ]
+      },
+      "paired_recording_bootstrap": {
+        "miss_rate": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.10226702498468042,
+            0.3056259282253374
+          ],
+          "model_95": [
+            0.2232960466376053,
+            0.2589796286722333
+          ],
+          "difference_95": [
+            -0.05557039893423876,
+            0.13379332880039665
+          ]
+        },
+        "enter_probability": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.027527507864948883,
+            0.059949902157575036
+          ],
+          "model_95": [
+            0.046544366891289025,
+            0.05474425009438033
+          ],
+          "difference_95": [
+            -0.0075262406178959185,
+            0.02200520452488391
+          ]
+        },
+        "recovery_probability": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.09959345852130291,
+            0.26929454807400666
+          ],
+          "model_95": [
+            0.14941770975035207,
+            0.16119097489911297
+          ],
+          "difference_95": [
+            -0.11084651213590527,
+            0.05248962864314381
+          ]
+        },
+        "initial_miss_rate": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.356162712996993,
+            0.6933766816143495
+          ],
+          "model_95": [
+            0.3037807951499437,
+            0.3370128187952357
+          ],
+          "difference_95": [
+            -0.3618638081484701,
+            -0.04204210421085003
+          ]
+        },
+        "all_missed_segment_fraction": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.05659712994950837,
+            0.26873755825663365
+          ],
+          "model_95": [
+            0.03044595827157679,
+            0.15123084832904887
+          ],
+          "difference_95": [
+            -0.1443487291867634,
+            -0.018622241749076618
+          ]
+        },
+        "complete_mean_s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.23133281190546656,
+            0.34464369034994696
+          ],
+          "model_95": [
+            0.5487314185687036,
+            0.5883597568821174
+          ],
+          "difference_95": [
+            0.2236456330848061,
+            0.33472907318462713
+          ]
+        },
+        "complete_single_fraction": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.5043447642375994,
+            0.6330315291855294
+          ],
+          "model_95": [
+            0.1736192037164745,
+            0.18668195158035544
+          ],
+          "difference_95": [
+            -0.45134246325911254,
+            -0.32757455631785604
+          ]
+        },
+        "complete_ge_0.5s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.11615936147186147,
+            0.20051084742474698
+          ],
+          "model_95": [
+            0.444492816063699,
+            0.4726350948651877
+          ],
+          "difference_95": [
+            0.2602293986152771,
+            0.3392193990199224
+          ]
+        },
+        "complete_ge_1s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.02520932833565081,
+            0.09427768248522965
+          ],
+          "model_95": [
+            0.16274882192944956,
+            0.18846022889022027
+          ],
+          "difference_95": [
+            0.08036960482346177,
+            0.15014396004830463
+          ]
+        },
+        "complete_ge_2s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.0,
+            0.02884754335260115
+          ],
+          "model_95": [
+            0.0224074967215272,
+            0.030840545083775248
+          ],
+          "difference_95": [
+            -0.0016840398879432578,
+            0.025077238030824095
+          ]
+        },
+        "known_onset_ge_0.5s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.22565703766281955,
+            0.40079818554396485
+          ],
+          "model_95": [
+            0.4958313921610641,
+            0.5232521723801996
+          ],
+          "difference_95": [
+            0.11848525230377255,
+            0.2759875471383648
+          ]
+        },
+        "known_onset_ge_1s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.10561020434842994,
+            0.288951568005267
+          ],
+          "model_95": [
+            0.2053504714360113,
+            0.23438960131553346
+          ],
+          "difference_95": [
+            -0.058034304426329855,
+            0.10296896788245931
+          ]
+        },
+        "known_onset_ge_2s": {
+          "valid_replicates": 1999,
+          "observed_95": [
+            0.041259955758007776,
+            0.17457663810731994
+          ],
+          "model_95": [
+            0.03503436531946783,
+            0.04800355155597048
+          ],
+          "difference_95": [
+            -0.12891981515447767,
+            -0.004647938511774359
+          ]
+        },
+        "recovery_age1": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.3618345141700405,
+            0.5249409970968483
+          ],
+          "model_95": [
+            0.150198055635374,
+            0.16384522525038078
+          ],
+          "difference_95": [
+            -0.3621977694786451,
+            -0.20918684454858452
+          ]
+        },
+        "recovery_age2_5": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.13916692657975172,
+            0.2536471399249474
+          ],
+          "model_95": [
+            0.14983734447605812,
+            0.16119150231145468
+          ],
+          "difference_95": [
+            -0.09730228746806241,
+            0.014577164438143997
+          ]
+        },
+        "recovery_age6_10": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.03845238095238095,
+            0.13157894736842105
+          ],
+          "model_95": [
+            0.14695852135995388,
+            0.16064967673832978
+          ],
+          "difference_95": [
+            0.027978481911567377,
+            0.11430742291084649
+          ]
+        },
+        "recovery_age11_plus": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.03714883614264419,
+            0.11652110330259569
+          ],
+          "model_95": [
+            0.1475409769116167,
+            0.16180825969502532
+          ],
+          "difference_95": [
+            0.04433419438420638,
+            0.11726888151970549
+          ]
+        }
+      },
+      "marginal_consistency": {
+        "mean_residual": 0.0012856168691583476,
+        "seed_cluster_se": 0.001054711860068894,
+        "t_statistic": 1.2189271002170876,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_plugin_probability_difference": 1.1102230246251565e-16,
+      "max_fit_formula_difference": 2.220446049250313e-16,
+      "survival_observed": [
+        1.0,
+        0.5571030640668524,
+        0.4170662282904851,
+        0.3612384654484517,
+        0.3116567152888603,
+        0.2665979130784227,
+        0.23428301452346234,
+        0.21784210122357026,
+        0.20450482972008638,
+        0.19499297717496608,
+        0.18957650558677258,
+        0.17180370818801266,
+        0.1590775075814932,
+        0.14582104861636874,
+        0.14582104861636874,
+        0.1381462565839283,
+        0.12189375580934848,
+        0.11376750542205859,
+        0.11376750542205859,
+        0.10428687997022036,
+        0.10428687997022036,
+        0.10428687997022036,
+        0.10428687997022036,
+        0.10428687997022036,
+        0.0834295039761763,
+        0.0834295039761763,
+        0.0834295039761763,
+        0.0834295039761763,
+        0.05561966931745087,
+        0.05561966931745087,
+        0.05561966931745087
+      ],
+      "survival_simulated": [
+        1.0,
+        0.8425120003186807,
+        0.7128284965688096,
+        0.6009194517526475,
+        0.5084987090646003,
+        0.42737426564791264,
+        0.36191746615272463,
+        0.30508416350952783,
+        0.25727157108407456,
+        0.2185430465157565,
+        0.18512267058681023,
+        0.15565839098851791,
+        0.13098961295405487,
+        0.11079948464158776,
+        0.09440138554612723,
+        0.07935814220650976,
+        0.06749426226340194,
+        0.05743545955778013,
+        0.04869528092942228,
+        0.040822771365865096,
+        0.03476415371077242,
+        0.029113326444097434,
+        0.02460042152910331,
+        0.02117022190743961,
+        0.01801946981753639,
+        0.01528597739012568,
+        0.013171169838579164,
+        0.010950449342539654,
+        0.009286600149150236,
+        0.007562505606691965,
+        0.006493460311505142
+      ],
+      "survival_risk_observed": [
+        359.0,
+        183.0,
+        127.0,
+        102.0,
+        83.0,
+        66.0,
+        57.0,
+        49.0,
+        43.0,
+        36.0,
+        32.0,
+        27.0,
+        24.0,
+        20.0,
+        19.0,
+        17.0,
+        15.0,
+        12.0,
+        12.0,
+        10.0,
+        10.0,
+        9.0,
+        7.0,
+        5.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0
+      ],
+      "survival_risk_simulated_mean": [
+        502.07,
+        410.7199999999999,
+        337.34000000000003,
+        276.66,
+        228.16000000000003,
+        187.32000000000002,
+        154.68,
+        127.17,
+        104.55999999999999,
+        86.71000000000001,
+        71.5,
+        58.42999999999999,
+        47.88,
+        39.46,
+        32.82000000000001,
+        26.89,
+        22.210000000000004,
+        18.400000000000002,
+        15.34,
+        12.599999999999998,
+        10.520000000000001,
+        8.58,
+        7.1000000000000005,
+        5.98,
+        5.01,
+        4.12,
+        3.4400000000000004,
+        2.83,
+        2.37,
+        1.9100000000000004
+      ],
+      "recovery_by_observed_age": [
+        {
+          "age": "1 frame",
+          "exposures": 359,
+          "recoveries": 159,
+          "observed_recovery": 0.4428969359331476,
+          "conditional_model_recovery": 0.15516503939811802
+        },
+        {
+          "age": "2-5 frames",
+          "exposures": 495,
+          "recoveries": 89,
+          "observed_recovery": 0.1797979797979798,
+          "conditional_model_recovery": 0.14787962188726664
+        },
+        {
+          "age": "6-10 frames",
+          "exposures": 251,
+          "recoveries": 18,
+          "observed_recovery": 0.07171314741035857,
+          "conditional_model_recovery": 0.1392320035910832
+        },
+        {
+          "age": "11+ frames",
+          "exposures": 239,
+          "recoveries": 16,
+          "observed_recovery": 0.06694560669456066,
+          "conditional_model_recovery": 0.1377382728833694
+        }
+      ],
+      "spatial_bins": [
+        {
+          "dimension": "range",
+          "bin": "[0, 20)",
+          "rows": 3692,
+          "recordings": 12,
+          "observed_miss": 0.3125677139761647,
+          "expected_miss": 0.2794584447126478,
+          "simulated_miss": 0.28297670639219935,
+          "paired_difference_95": [
+            -0.1703885080196113,
+            0.119809637215731
+          ]
+        },
+        {
+          "dimension": "range",
+          "bin": "[20, 40)",
+          "rows": 4233,
+          "recordings": 12,
+          "observed_miss": 0.1582801795416962,
+          "expected_miss": 0.18089156429304,
+          "simulated_miss": 0.1822206472950626,
+          "paired_difference_95": [
+            -0.05968990203336716,
+            0.09942884108239497
+          ]
+        },
+        {
+          "dimension": "range",
+          "bin": "[40, 60)",
+          "rows": 4146,
+          "recordings": 12,
+          "observed_miss": 0.1300048239266763,
+          "expected_miss": 0.23983604170430323,
+          "simulated_miss": 0.23979980704293294,
+          "paired_difference_95": [
+            -0.021588503700107037,
+            0.17711114059055882
+          ]
+        },
+        {
+          "dimension": "range",
+          "bin": "[60, 80)",
+          "rows": 1582,
+          "recordings": 12,
+          "observed_miss": 0.14791403286978508,
+          "expected_miss": 0.31088664630076207,
+          "simulated_miss": 0.3103097345132743,
+          "paired_difference_95": [
+            0.04381380085190473,
+            0.21077550658815097
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[0, 5)",
+          "rows": 5997,
+          "recordings": 12,
+          "observed_miss": 0.0783725195931299,
+          "expected_miss": 0.21110768568241225,
+          "simulated_miss": 0.21092713023178256,
+          "paired_difference_95": [
+            0.053695191142400414,
+            0.17522798038406806
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[15, 30)",
+          "rows": 1642,
+          "recordings": 12,
+          "observed_miss": 0.2874543239951279,
+          "expected_miss": 0.236483262569432,
+          "simulated_miss": 0.23867844092570037,
+          "paired_difference_95": [
+            -0.17147639377631618,
+            0.09090905281703518
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[30, 90)",
+          "rows": 2441,
+          "recordings": 12,
+          "observed_miss": 0.4018844735764031,
+          "expected_miss": 0.3585318471558189,
+          "simulated_miss": 0.3646415403523146,
+          "paired_difference_95": [
+            -0.22565113645110943,
+            0.15476278428179796
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[5, 15)",
+          "rows": 3573,
+          "recordings": 12,
+          "observed_miss": 0.18863699972012316,
+          "expected_miss": 0.21107274721567132,
+          "simulated_miss": 0.21110551357402743,
+          "paired_difference_95": [
+            -0.11210003160738201,
+            0.12080829459816304
+          ]
+        },
+        {
+          "dimension": "class",
+          "bin": "BusOrTruck",
+          "rows": 1339,
+          "recordings": 6,
+          "observed_miss": 0.3121732636295743,
+          "expected_miss": 0.2720960456799055,
+          "simulated_miss": 0.27559372666168785,
+          "paired_difference_95": [
+            -0.17980749213896396,
+            0.12154964029530493
+          ]
+        },
+        {
+          "dimension": "class",
+          "bin": "Sedan",
+          "rows": 12314,
+          "recordings": 12,
+          "observed_miss": 0.17695306155595258,
+          "expected_miss": 0.23707332042553092,
+          "simulated_miss": 0.23811840181906774,
+          "paired_difference_95": [
+            -0.055466089085135756,
+            0.1461024790142359
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_001",
+          "rows": 1283,
+          "recordings": 1,
+          "observed_miss": 0.151987529228371,
+          "expected_miss": 0.2620801153769682,
+          "simulated_miss": 0.27084957131722526,
+          "paired_difference_95": [
+            0.1100925861485972,
+            0.1100925861485972
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_004",
+          "rows": 386,
+          "recordings": 1,
+          "observed_miss": 0.16580310880829016,
+          "expected_miss": 0.27971459701096374,
+          "simulated_miss": 0.28686528497409325,
+          "paired_difference_95": [
+            0.11391148820267358,
+            0.11391148820267359
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_008",
+          "rows": 868,
+          "recordings": 1,
+          "observed_miss": 0.2707373271889401,
+          "expected_miss": 0.2125208230041934,
+          "simulated_miss": 0.20831797235023042,
+          "paired_difference_95": [
+            -0.05821650418474671,
+            -0.05821650418474669
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_013",
+          "rows": 886,
+          "recordings": 1,
+          "observed_miss": 0.19977426636568849,
+          "expected_miss": 0.2608571841454582,
+          "simulated_miss": 0.2563431151241535,
+          "paired_difference_95": [
+            0.06108291777976972,
+            0.06108291777976974
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_018",
+          "rows": 2030,
+          "recordings": 1,
+          "observed_miss": 0.041379310344827586,
+          "expected_miss": 0.23054568359652336,
+          "simulated_miss": 0.2313103448275862,
+          "paired_difference_95": [
+            0.18916637325169577,
+            0.18916637325169577
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_019",
+          "rows": 1819,
+          "recordings": 1,
+          "observed_miss": 0.43760307861462344,
+          "expected_miss": 0.2736706469579524,
+          "simulated_miss": 0.27785596481583286,
+          "paired_difference_95": [
+            -0.16393243165667107,
+            -0.16393243165667104
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_023",
+          "rows": 1676,
+          "recordings": 1,
+          "observed_miss": 0.06264916467780429,
+          "expected_miss": 0.19687513381188337,
+          "simulated_miss": 0.198263723150358,
+          "paired_difference_95": [
+            0.13422596913407908,
+            0.13422596913407908
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_024",
+          "rows": 2081,
+          "recordings": 1,
+          "observed_miss": 0.05862566074002883,
+          "expected_miss": 0.23590937741549475,
+          "simulated_miss": 0.23438250840941854,
+          "paired_difference_95": [
+            0.1772837166754659,
+            0.17728371667546594
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_036",
+          "rows": 621,
+          "recordings": 1,
+          "observed_miss": 0.43478260869565216,
+          "expected_miss": 0.2675929774462712,
+          "simulated_miss": 0.27492753623188404,
+          "paired_difference_95": [
+            -0.16718963124938097,
+            -0.16718963124938097
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_041",
+          "rows": 490,
+          "recordings": 1,
+          "observed_miss": 0.3469387755102041,
+          "expected_miss": 0.23830103816490678,
+          "simulated_miss": 0.23646938775510204,
+          "paired_difference_95": [
+            -0.10863773734529734,
+            -0.10863773734529732
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_044",
+          "rows": 716,
+          "recordings": 1,
+          "observed_miss": 0.05865921787709497,
+          "expected_miss": 0.28874486516626735,
+          "simulated_miss": 0.29025139664804467,
+          "paired_difference_95": [
+            0.23008564728917238,
+            0.2300856472891724
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_055",
+          "rows": 797,
+          "recordings": 1,
+          "observed_miss": 0.4228356336260979,
+          "expected_miss": 0.18502190282080033,
+          "simulated_miss": 0.18268506900878292,
+          "paired_difference_95": [
+            -0.23781373080529755,
+            -0.23781373080529752
+          ]
+        }
+      ],
+      "original_one_step_scores": {
+        "iid": {
+          "nll": 0.49526806686129266,
+          "brier": 0.15709060779127007,
+          "transition_nll": 0.48798928666741664,
+          "free_expected_miss_rate": 0.24551016380501287,
+          "observed_miss_rate": 0.1902146048487512,
+          "capped_fraction": 0.0
+        },
+        "fixed_markov": {
+          "nll": 0.22669307119727355,
+          "brier": 0.05923853908151743,
+          "transition_nll": 0.21569976539881447,
+          "free_expected_miss_rate": 0.2998590922840388,
+          "observed_miss_rate": 0.1902146048487512,
+          "capped_fraction": 0.0
+        },
+        "spatial_markov": {
+          "nll": 0.21428232563159316,
+          "brier": 0.05731015270396486,
+          "transition_nll": 0.2036846736511267,
+          "free_expected_miss_rate": 0.24050812809531832,
+          "observed_miss_rate": 0.1902146048487512,
+          "capped_fraction": 0.04885373178056105
+        }
+      }
+    },
+    "pvrcnn": {
+      "detector": "pvrcnn",
+      "rows": 13653,
+      "recordings": [
+        "kradar_001",
+        "kradar_004",
+        "kradar_008",
+        "kradar_013",
+        "kradar_018",
+        "kradar_019",
+        "kradar_023",
+        "kradar_024",
+        "kradar_036",
+        "kradar_041",
+        "kradar_044",
+        "kradar_055"
+      ],
+      "segments": 253,
+      "seeds": 100,
+      "observed": {
+        "miss_rate": 0.1986376620522962,
+        "enter_probability": 0.04586480014735679,
+        "recovery_probability": 0.17820613690007867,
+        "initial_miss_rate": 0.49407114624505927,
+        "all_missed_segment_fraction": 0.13438735177865613,
+        "complete_mean_s": 0.3052486187845304,
+        "complete_single_fraction": 0.56353591160221,
+        "complete_ge_0.5s": 0.13535911602209943,
+        "known_onset_ge_0.5s": 0.2427602699025305,
+        "complete_ge_1s": 0.04143646408839779,
+        "known_onset_ge_1s": 0.1330812530968318,
+        "complete_ge_2s": 0.024861878453038673,
+        "known_onset_ge_2s": 0.10284802187727239,
+        "recovery_age1": 0.48226950354609927,
+        "recovery_age2_5": 0.22388059701492538,
+        "recovery_age6_10": 0.11659192825112108,
+        "recovery_age11_plus": 0.030927835051546393
+      },
+      "simulated": {
+        "miss_rate": 0.24506189115945215,
+        "enter_probability": 0.054844160258525974,
+        "recovery_probability": 0.16591849606941217,
+        "initial_miss_rate": 0.309407114624506,
+        "all_missed_segment_fraction": 0.07604743083003952,
+        "complete_mean_s": 0.5423181042022406,
+        "complete_single_fraction": 0.18862188163758276,
+        "complete_ge_0.5s": 0.4410478530673442,
+        "known_onset_ge_0.5s": 0.4851997522264582,
+        "complete_ge_1s": 0.160593061513473,
+        "known_onset_ge_1s": 0.19712160027555736,
+        "complete_ge_2s": 0.02167756444962725,
+        "known_onset_ge_2s": 0.03221498403574088,
+        "recovery_age1": 0.16765070610227842,
+        "recovery_age2_5": 0.16538283133217246,
+        "recovery_age6_10": 0.16425723956374577,
+        "recovery_age11_plus": 0.16612137203166222
+      },
+      "counts_observed": {
+        "frames": 13653.0,
+        "misses": 2712.0,
+        "d_exposure": 10858.0,
+        "d_to_m": 498.0,
+        "m_exposure": 2542.0,
+        "m_to_d": 453.0,
+        "segments": 253.0,
+        "initial_misses": 125.0,
+        "all_missed_segments": 34.0,
+        "spells": 623.0,
+        "left_censored": 125.0,
+        "right_censored": 170.0,
+        "both_censored": 34.0,
+        "complete": 362.0,
+        "complete_frames": 1105.0,
+        "complete_single": 204.0,
+        "complete_ge5": 49.0,
+        "complete_ge10": 15.0,
+        "complete_ge20": 9.0,
+        "known_onset": 498.0,
+        "known_exposure": 1570.0
+      },
+      "counts_simulated_mean": {
+        "frames": 13653.0,
+        "misses": 3345.8300000000004,
+        "d_exposure": 10149.850000000002,
+        "d_to_m": 556.66,
+        "m_exposure": 3250.1499999999996,
+        "m_to_d": 539.2599999999999,
+        "segments": 253.0,
+        "initial_misses": 78.28000000000002,
+        "all_missed_segments": 19.24,
+        "spells": 634.9399999999998,
+        "left_censored": 78.28000000000002,
+        "right_censored": 95.68,
+        "both_censored": 19.24,
+        "complete": 480.22,
+        "complete_frames": 2604.3199999999997,
+        "complete_single": 90.58,
+        "complete_ge5": 211.80000000000004,
+        "complete_ge10": 77.12,
+        "complete_ge20": 10.409999999999998,
+        "known_onset": 556.66,
+        "known_exposure": 2899.1099999999997
+      },
+      "exact_expected_miss_rate": 0.24349886136308296,
+      "exact_initial_miss_rate": 0.3112809214559255,
+      "simulation_seed_range_95": {
+        "miss_rate": [
+          0.22482238335896873,
+          0.26351168241412143
+        ],
+        "enter_probability": [
+          0.050276590091170636,
+          0.059893045354579025
+        ],
+        "recovery_probability": [
+          0.15532609682070295,
+          0.1771076767811197
+        ],
+        "initial_miss_rate": [
+          0.2627470355731225,
+          0.36571146245059283
+        ],
+        "all_missed_segment_fraction": [
+          0.05138339920948617,
+          0.10088932806324108
+        ],
+        "complete_mean_s": [
+          0.5074875751503006,
+          0.5794615326007063
+        ],
+        "complete_single_fraction": [
+          0.15440281747652104,
+          0.2217866180928279
+        ],
+        "complete_ge_0.5s": [
+          0.3956701030927835,
+          0.49354215593123096
+        ],
+        "complete_ge_1s": [
+          0.1299810491206792,
+          0.18948870819637226
+        ],
+        "complete_ge_2s": [
+          0.012718007559395249,
+          0.03450150006997411
+        ],
+        "known_onset_ge_0.5s": [
+          0.4419833969386785,
+          0.5318397371904319
+        ],
+        "known_onset_ge_1s": [
+          0.16647967373635505,
+          0.22933892022406976
+        ],
+        "known_onset_ge_2s": [
+          0.0181405528600769,
+          0.04983148794647587
+        ],
+        "recovery_age1": [
+          0.13639003348838527,
+          0.19636408112435508
+        ],
+        "recovery_age2_5": [
+          0.1458198635821912,
+          0.18076980887285612
+        ],
+        "recovery_age6_10": [
+          0.13535276695877962,
+          0.19631212801503603
+        ],
+        "recovery_age11_plus": [
+          0.1356952349975606,
+          0.21160987673706522
+        ]
+      },
+      "paired_recording_bootstrap": {
+        "miss_rate": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.10576694127468574,
+            0.31829683413648024
+          ],
+          "model_95": [
+            0.23081585075531685,
+            0.25680022827009735
+          ],
+          "difference_95": [
+            -0.06898185144369114,
+            0.1381650105429907
+          ]
+        },
+        "enter_probability": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.02947494837373768,
+            0.07002020889582837
+          ],
+          "model_95": [
+            0.05111160388522607,
+            0.058688416524466845
+          ],
+          "difference_95": [
+            -0.014203986400558111,
+            0.024720211025599986
+          ]
+        },
+        "recovery_probability": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.13335402079354977,
+            0.27784441450320846
+          ],
+          "model_95": [
+            0.16133693871048568,
+            0.1697713127906552
+          ],
+          "difference_95": [
+            -0.10892812673588798,
+            0.03074825246060626
+          ]
+        },
+        "initial_miss_rate": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.3566580459770115,
+            0.6125011531365314
+          ],
+          "model_95": [
+            0.29684555794541617,
+            0.32217921558073076
+          ],
+          "difference_95": [
+            -0.2992959647217438,
+            -0.05022819382557191
+          ]
+        },
+        "all_missed_segment_fraction": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.04144756562326039,
+            0.21542574570705342
+          ],
+          "model_95": [
+            0.026759051353674252,
+            0.1356561388174807
+          ],
+          "difference_95": [
+            -0.10596285147431073,
+            -0.007878916921099204
+          ]
+        },
+        "complete_mean_s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.24159426580549576,
+            0.4142623526108926
+          ],
+          "model_95": [
+            0.5303959657743589,
+            0.5563636138172202
+          ],
+          "difference_95": [
+            0.12971115038942585,
+            0.29866337567197143
+          ]
+        },
+        "complete_single_fraction": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.5232804515496259,
+            0.6250124501992032
+          ],
+          "model_95": [
+            0.18360780559184964,
+            0.19417259912246773
+          ],
+          "difference_95": [
+            -0.43514667179341554,
+            -0.3362087400382534
+          ]
+        },
+        "complete_ge_0.5s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.10713724168912847,
+            0.16244067516817295
+          ],
+          "model_95": [
+            0.43040262136447793,
+            0.45117998964715006
+          ],
+          "difference_95": [
+            0.2785295203144801,
+            0.3351709004026548
+          ]
+        },
+        "complete_ge_1s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.021275654302391263,
+            0.06993279094446408
+          ],
+          "model_95": [
+            0.1527410980950051,
+            0.17051463807993675
+          ],
+          "difference_95": [
+            0.09231095346900482,
+            0.13875503175555629
+          ]
+        },
+        "complete_ge_2s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.010443727958050115,
+            0.05185555555555554
+          ],
+          "model_95": [
+            0.019432954802031804,
+            0.024472605909054583
+          ],
+          "difference_95": [
+            -0.0302042051836757,
+            0.011328077957151749
+          ]
+        },
+        "known_onset_ge_0.5s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.18274465541926752,
+            0.2994349025839535
+          ],
+          "model_95": [
+            0.4758007215042555,
+            0.4962158317076417
+          ],
+          "difference_95": [
+            0.19376130930023688,
+            0.29554815981465443
+          ]
+        },
+        "known_onset_ge_1s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.08434622304116025,
+            0.1814708251551301
+          ],
+          "model_95": [
+            0.18878545506095637,
+            0.20668209378364438
+          ],
+          "difference_95": [
+            0.018840188211541372,
+            0.10862167747168298
+          ]
+        },
+        "known_onset_ge_2s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.04453102901566307,
+            0.16608805016519207
+          ],
+          "model_95": [
+            0.029196459204312044,
+            0.03619949273090443
+          ],
+          "difference_95": [
+            -0.13136936526299298,
+            -0.013628112363266005
+          ]
+        },
+        "recovery_age1": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.43091973049585375,
+            0.55
+          ],
+          "model_95": [
+            0.16137771894074038,
+            0.17253136157521679
+          ],
+          "difference_95": [
+            -0.3788925754727065,
+            -0.26753422537453986
+          ]
+        },
+        "recovery_age2_5": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.1740874914559125,
+            0.2793108719579306
+          ],
+          "model_95": [
+            0.1609222439372222,
+            0.16962666387513475
+          ],
+          "difference_95": [
+            -0.11271747734452164,
+            -0.010292242310468954
+          ]
+        },
+        "recovery_age6_10": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.0776255707762557,
+            0.17391304347826086
+          ],
+          "model_95": [
+            0.15920170607023257,
+            0.16896071133559773
+          ],
+          "difference_95": [
+            -0.007731351709607873,
+            0.08740084792920545
+          ]
+        },
+        "recovery_age11_plus": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.017816921457968444,
+            0.0625
+          ],
+          "model_95": [
+            0.16115584213397413,
+            0.1707647160756887
+          ],
+          "difference_95": [
+            0.10517834830651164,
+            0.1455726051277814
+          ]
+        }
+      },
+      "marginal_consistency": {
+        "mean_residual": 0.0015630297963691697,
+        "seed_cluster_se": 0.0010871326883138853,
+        "t_statistic": 1.4377543911345252,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_plugin_probability_difference": 1.1102230246251565e-16,
+      "max_fit_formula_difference": 1.1102230246251565e-16,
+      "survival_observed": [
+        1.0,
+        0.5177304964539007,
+        0.35501519756838906,
+        0.28094727865124314,
+        0.2427602699025305,
+        0.2109702345581515,
+        0.18220156620931266,
+        0.15183463850776055,
+        0.1373741967451167,
+        0.1330812530968318,
+        0.11931422691440093,
+        0.11434280079296756,
+        0.10889790551711195,
+        0.10889790551711195,
+        0.10284802187727239,
+        0.10284802187727239,
+        0.10284802187727239,
+        0.10284802187727239,
+        0.10284802187727239,
+        0.10284802187727239,
+        0.10284802187727239,
+        0.09550173460032436,
+        0.08815544732337634,
+        0.08815544732337634,
+        0.08815544732337634,
+        0.07052435785870108,
+        0.07052435785870108,
+        0.06044944959317236,
+        0.06044944959317236,
+        0.06044944959317236,
+        0.06044944959317236
+      ],
+      "survival_simulated": [
+        1.0,
+        0.8323492938977216,
+        0.6958732831452926,
+        0.5794631086096619,
+        0.4851997522264582,
+        0.4034638887953538,
+        0.3375556476826784,
+        0.2815735478174597,
+        0.23520062691758933,
+        0.19712160027555736,
+        0.16447931446218006,
+        0.1362565880557538,
+        0.11314379203563926,
+        0.0943526013338394,
+        0.07921459999110837,
+        0.06581343893240318,
+        0.05542742119427836,
+        0.04646202219087739,
+        0.03948025141443069,
+        0.03221498403574088,
+        0.026683407595440176,
+        0.022065687551541438,
+        0.01845276712699947,
+        0.015946090086834237,
+        0.01350473133322977,
+        0.011160159921210711,
+        0.00960218887807873,
+        0.008082650570773342,
+        0.006970058994229643,
+        0.005516586976475595,
+        0.004680740464888383
+      ],
+      "survival_risk_observed": [
+        423.0,
+        210.0,
+        139.0,
+        103.0,
+        84.0,
+        66.0,
+        54.0,
+        42.0,
+        32.0,
+        29.0,
+        24.0,
+        21.0,
+        20.0,
+        18.0,
+        16.0,
+        16.0,
+        16.0,
+        16.0,
+        14.0,
+        14.0,
+        14.0,
+        13.0,
+        12.0,
+        11.0,
+        10.0,
+        7.0,
+        7.0,
+        6.0,
+        6.0,
+        5.0
+      ],
+      "survival_risk_simulated_mean": [
+        540.29,
+        436.74,
+        354.9599999999999,
+        287.99999999999994,
+        235.37,
+        191.3,
+        156.29,
+        127.45,
+        104.2,
+        85.50999999999999,
+        69.75999999999999,
+        56.3,
+        45.63999999999999,
+        37.209999999999994,
+        30.560000000000002,
+        24.84,
+        20.340000000000003,
+        16.77,
+        14.019999999999998,
+        11.239999999999998,
+        9.13,
+        7.39,
+        6.11,
+        5.16,
+        4.32,
+        3.51,
+        2.97,
+        2.47,
+        2.1100000000000003,
+        1.65
+      ],
+      "recovery_by_observed_age": [
+        {
+          "age": "1 frame",
+          "exposures": 423,
+          "recoveries": 204,
+          "observed_recovery": 0.48226950354609927,
+          "conditional_model_recovery": 0.1664523099205823
+        },
+        {
+          "age": "2-5 frames",
+          "exposures": 536,
+          "recoveries": 120,
+          "observed_recovery": 0.22388059701492538,
+          "conditional_model_recovery": 0.16239715115710035
+        },
+        {
+          "age": "6-10 frames",
+          "exposures": 223,
+          "recoveries": 26,
+          "observed_recovery": 0.11659192825112108,
+          "conditional_model_recovery": 0.15960275439145372
+        },
+        {
+          "age": "11+ frames",
+          "exposures": 388,
+          "recoveries": 12,
+          "observed_recovery": 0.030927835051546393,
+          "conditional_model_recovery": 0.16497199165451398
+        }
+      ],
+      "spatial_bins": [
+        {
+          "dimension": "range",
+          "bin": "[0, 20)",
+          "rows": 3692,
+          "recordings": 12,
+          "observed_miss": 0.28927410617551463,
+          "expected_miss": 0.2693194984746377,
+          "simulated_miss": 0.27313921993499457,
+          "paired_difference_95": [
+            -0.15753382418264386,
+            0.12426453378599998
+          ]
+        },
+        {
+          "dimension": "range",
+          "bin": "[20, 40)",
+          "rows": 4233,
+          "recordings": 12,
+          "observed_miss": 0.16442239546420978,
+          "expected_miss": 0.1944531597849475,
+          "simulated_miss": 0.19564611386723363,
+          "paired_difference_95": [
+            -0.06334089372239958,
+            0.11944919481593207
+          ]
+        },
+        {
+          "dimension": "range",
+          "bin": "[40, 60)",
+          "rows": 4146,
+          "recordings": 12,
+          "observed_miss": 0.1661842739990352,
+          "expected_miss": 0.24667695588057223,
+          "simulated_miss": 0.2474891461649783,
+          "paired_difference_95": [
+            -0.054966853265347775,
+            0.16326630286124763
+          ]
+        },
+        {
+          "dimension": "range",
+          "bin": "[60, 80)",
+          "rows": 1582,
+          "recordings": 12,
+          "observed_miss": 0.16371681415929204,
+          "expected_miss": 0.3061437935343073,
+          "simulated_miss": 0.3053982300884956,
+          "paired_difference_95": [
+            -0.0031219755210535427,
+            0.20584613118820203
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[0, 5)",
+          "rows": 5997,
+          "recordings": 12,
+          "observed_miss": 0.10938802734700684,
+          "expected_miss": 0.22371893755906347,
+          "simulated_miss": 0.2239102884775721,
+          "paired_difference_95": [
+            0.025457607747778842,
+            0.17613090089856498
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[15, 30)",
+          "rows": 1642,
+          "recordings": 12,
+          "observed_miss": 0.28319123020706455,
+          "expected_miss": 0.2343421320714747,
+          "simulated_miss": 0.2370341047503045,
+          "paired_difference_95": [
+            -0.2140186535849344,
+            0.1156009686310484
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[30, 90)",
+          "rows": 2441,
+          "recordings": 12,
+          "observed_miss": 0.32978287587054483,
+          "expected_miss": 0.33126316144575235,
+          "simulated_miss": 0.33812781646866036,
+          "paired_difference_95": [
+            -0.15360330636217448,
+            0.16690320713164505
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[5, 15)",
+          "rows": 3573,
+          "recordings": 12,
+          "observed_miss": 0.21998320738874896,
+          "expected_miss": 0.22094719498965157,
+          "simulated_miss": 0.22067170445004197,
+          "paired_difference_95": [
+            -0.14449357862866707,
+            0.12028630394067263
+          ]
+        },
+        {
+          "dimension": "class",
+          "bin": "BusOrTruck",
+          "rows": 1339,
+          "recordings": 6,
+          "observed_miss": 0.18521284540702015,
+          "expected_miss": 0.26694812663561673,
+          "simulated_miss": 0.2705078416728902,
+          "paired_difference_95": [
+            -0.04023360994900475,
+            0.1925484413265275
+          ]
+        },
+        {
+          "dimension": "class",
+          "bin": "Sedan",
+          "rows": 12314,
+          "recordings": 12,
+          "observed_miss": 0.20009745005684587,
+          "expected_miss": 0.240949034645532,
+          "simulated_miss": 0.24229494883872016,
+          "paired_difference_95": [
+            -0.08613307267040175,
+            0.14062494802978034
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_001",
+          "rows": 1283,
+          "recordings": 1,
+          "observed_miss": 0.14886983632112236,
+          "expected_miss": 0.260796690354413,
+          "simulated_miss": 0.2695946999220577,
+          "paired_difference_95": [
+            0.11192685403329061,
+            0.11192685403329063
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_004",
+          "rows": 386,
+          "recordings": 1,
+          "observed_miss": 0.12694300518134716,
+          "expected_miss": 0.27436434386254943,
+          "simulated_miss": 0.27865284974093263,
+          "paired_difference_95": [
+            0.14742133868120227,
+            0.1474213386812023
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_008",
+          "rows": 868,
+          "recordings": 1,
+          "observed_miss": 0.39631336405529954,
+          "expected_miss": 0.22016023162846077,
+          "simulated_miss": 0.21549539170506912,
+          "paired_difference_95": [
+            -0.17615313242683878,
+            -0.17615313242683878
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_013",
+          "rows": 886,
+          "recordings": 1,
+          "observed_miss": 0.12641083521444696,
+          "expected_miss": 0.26148836381345775,
+          "simulated_miss": 0.2567945823927765,
+          "paired_difference_95": [
+            0.13507752859901082,
+            0.13507752859901084
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_018",
+          "rows": 2030,
+          "recordings": 1,
+          "observed_miss": 0.03300492610837438,
+          "expected_miss": 0.23745350676872667,
+          "simulated_miss": 0.23896551724137932,
+          "paired_difference_95": [
+            0.2044485806603523,
+            0.2044485806603523
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_019",
+          "rows": 1819,
+          "recordings": 1,
+          "observed_miss": 0.48213304013194064,
+          "expected_miss": 0.26788334395836944,
+          "simulated_miss": 0.2759428257284222,
+          "paired_difference_95": [
+            -0.2142496961735712,
+            -0.21424969617357117
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_023",
+          "rows": 1676,
+          "recordings": 1,
+          "observed_miss": 0.13365155131264916,
+          "expected_miss": 0.21108611635432886,
+          "simulated_miss": 0.21100835322195705,
+          "paired_difference_95": [
+            0.07743456504167968,
+            0.07743456504167968
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_024",
+          "rows": 2081,
+          "recordings": 1,
+          "observed_miss": 0.06102835175396444,
+          "expected_miss": 0.24286531863206418,
+          "simulated_miss": 0.24220086496876503,
+          "paired_difference_95": [
+            0.18183696687809972,
+            0.18183696687809972
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_036",
+          "rows": 621,
+          "recordings": 1,
+          "observed_miss": 0.23027375201288244,
+          "expected_miss": 0.25947429381434484,
+          "simulated_miss": 0.26296296296296295,
+          "paired_difference_95": [
+            0.029200541801462376,
+            0.029200541801462376
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_041",
+          "rows": 490,
+          "recordings": 1,
+          "observed_miss": 0.40816326530612246,
+          "expected_miss": 0.2424704804015754,
+          "simulated_miss": 0.24316326530612245,
+          "paired_difference_95": [
+            -0.16569278490454706,
+            -0.16569278490454703
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_044",
+          "rows": 716,
+          "recordings": 1,
+          "observed_miss": 0.0782122905027933,
+          "expected_miss": 0.27026399455455863,
+          "simulated_miss": 0.27252793296089384,
+          "paired_difference_95": [
+            0.19205170405176533,
+            0.19205170405176536
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_055",
+          "rows": 797,
+          "recordings": 1,
+          "observed_miss": 0.40401505646173147,
+          "expected_miss": 0.19982286060448473,
+          "simulated_miss": 0.19513174404015057,
+          "paired_difference_95": [
+            -0.20419219585724677,
+            -0.20419219585724677
+          ]
+        }
+      ],
+      "original_one_step_scores": {
+        "iid": {
+          "nll": 0.5056903697648705,
+          "brier": 0.16173736313295317,
+          "transition_nll": 0.4995385501819625,
+          "free_expected_miss_rate": 0.2492007104795738,
+          "observed_miss_rate": 0.1986376620522962,
+          "capped_fraction": 0.0
+        },
+        "fixed_markov": {
+          "nll": 0.2521397705967534,
+          "brier": 0.06781174718140157,
+          "transition_nll": 0.24210010903540186,
+          "free_expected_miss_rate": 0.29100137704683643,
+          "observed_miss_rate": 0.1986376620522962,
+          "capped_fraction": 0.0
+        },
+        "spatial_markov": {
+          "nll": 0.24090167156057715,
+          "brier": 0.06598554127315141,
+          "transition_nll": 0.231193201583659,
+          "free_expected_miss_rate": 0.24349886136308296,
+          "observed_miss_rate": 0.1986376620522962,
+          "capped_fraction": 0.026587563172929027
+        }
+      }
+    },
+    "l4dr": {
+      "detector": "l4dr",
+      "rows": 13653,
+      "recordings": [
+        "kradar_001",
+        "kradar_004",
+        "kradar_008",
+        "kradar_013",
+        "kradar_018",
+        "kradar_019",
+        "kradar_023",
+        "kradar_024",
+        "kradar_036",
+        "kradar_041",
+        "kradar_044",
+        "kradar_055"
+      ],
+      "segments": 253,
+      "seeds": 100,
+      "observed": {
+        "miss_rate": 0.13974950560316415,
+        "enter_probability": 0.026999228593468757,
+        "recovery_probability": 0.13675706866705137,
+        "initial_miss_rate": 0.383399209486166,
+        "all_missed_segment_fraction": 0.1225296442687747,
+        "complete_mean_s": 0.27309941520467834,
+        "complete_single_fraction": 0.49122807017543857,
+        "complete_ge_0.5s": 0.14619883040935672,
+        "known_onset_ge_0.5s": 0.33750366222858813,
+        "complete_ge_1s": 0.029239766081871343,
+        "known_onset_ge_1s": 0.1605625217970484,
+        "complete_ge_2s": 0.0,
+        "known_onset_ge_2s": 0.06422500871881937,
+        "recovery_age1": 0.35294117647058826,
+        "recovery_age2_5": 0.1867816091954023,
+        "recovery_age6_10": 0.1452991452991453,
+        "recovery_age11_plus": 0.045871559633027525
+      },
+      "simulated": {
+        "miss_rate": 0.17835054566761885,
+        "enter_probability": 0.03504640331330698,
+        "recovery_probability": 0.1572672910233836,
+        "initial_miss_rate": 0.26225296442687746,
+        "all_missed_segment_fraction": 0.06747035573122531,
+        "complete_mean_s": 0.5648506973696528,
+        "complete_single_fraction": 0.1857156229523542,
+        "complete_ge_0.5s": 0.45520921089581584,
+        "known_onset_ge_0.5s": 0.5060472577805408,
+        "complete_ge_1s": 0.17379637430185024,
+        "known_onset_ge_1s": 0.21592970686053356,
+        "complete_ge_2s": 0.02680270835283472,
+        "known_onset_ge_2s": 0.04024471238130257,
+        "recovery_age1": 0.1607128392061563,
+        "recovery_age2_5": 0.15669710974989495,
+        "recovery_age6_10": 0.1548220119648691,
+        "recovery_age11_plus": 0.1558122306034485
+      },
+      "counts_observed": {
+        "frames": 13653.0,
+        "misses": 1908.0,
+        "d_exposure": 11667.0,
+        "d_to_m": 315.0,
+        "m_exposure": 1733.0,
+        "m_to_d": 237.0,
+        "segments": 253.0,
+        "initial_misses": 97.0,
+        "all_missed_segments": 31.0,
+        "spells": 412.0,
+        "left_censored": 97.0,
+        "right_censored": 175.0,
+        "both_censored": 31.0,
+        "complete": 171.0,
+        "complete_frames": 467.0,
+        "complete_single": 84.0,
+        "complete_ge5": 25.0,
+        "complete_ge10": 5.0,
+        "complete_ge20": 0.0,
+        "known_onset": 315.0,
+        "known_exposure": 812.0
+      },
+      "counts_simulated_mean": {
+        "frames": 13653.0,
+        "misses": 2435.02,
+        "d_exposure": 11048.78,
+        "d_to_m": 387.21999999999997,
+        "m_exposure": 2351.22,
+        "m_to_d": 369.77,
+        "segments": 253.0,
+        "initial_misses": 66.35,
+        "all_missed_segments": 17.070000000000004,
+        "spells": 453.57000000000005,
+        "left_censored": 66.35,
+        "right_censored": 83.8,
+        "both_censored": 17.070000000000004,
+        "complete": 320.49,
+        "complete_frames": 1810.29,
+        "complete_single": 59.519999999999996,
+        "complete_ge5": 145.89000000000001,
+        "complete_ge10": 55.69999999999999,
+        "complete_ge20": 8.59,
+        "known_onset": 387.21999999999997,
+        "known_exposure": 2043.11
+      },
+      "exact_expected_miss_rate": 0.17832366843707956,
+      "exact_initial_miss_rate": 0.265818340250228,
+      "simulation_seed_range_95": {
+        "miss_rate": [
+          0.16244964476671794,
+          0.1992657291437779
+        ],
+        "enter_probability": [
+          0.03181136467055039,
+          0.03898863732620191
+        ],
+        "recovery_probability": [
+          0.14450073885926937,
+          0.17252905701754384
+        ],
+        "initial_miss_rate": [
+          0.20553359683794467,
+          0.3105731225296442
+        ],
+        "all_missed_segment_fraction": [
+          0.04535573122529644,
+          0.08695652173913043
+        ],
+        "complete_mean_s": [
+          0.5124395272127543,
+          0.6165541984451568
+        ],
+        "complete_single_fraction": [
+          0.14040546911834043,
+          0.2253201219512195
+        ],
+        "complete_ge_0.5s": [
+          0.40483553732842315,
+          0.5122897557456456
+        ],
+        "complete_ge_1s": [
+          0.14176331360946745,
+          0.2136240252689764
+        ],
+        "complete_ge_2s": [
+          0.012792938716092921,
+          0.046511795166858445
+        ],
+        "known_onset_ge_0.5s": [
+          0.457804072074755,
+          0.5590399831565696
+        ],
+        "known_onset_ge_1s": [
+          0.1791092043718749,
+          0.26137028224392217
+        ],
+        "known_onset_ge_2s": [
+          0.01993403768598807,
+          0.0641530637138942
+        ],
+        "recovery_age1": [
+          0.11994277929155313,
+          0.1986730250881194
+        ],
+        "recovery_age2_5": [
+          0.13512133717334157,
+          0.1758510499543498
+        ],
+        "recovery_age6_10": [
+          0.12348590416979312,
+          0.18874840124246298
+        ],
+        "recovery_age11_plus": [
+          0.12445423580109927,
+          0.2077613353263577
+        ]
+      },
+      "paired_recording_bootstrap": {
+        "miss_rate": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.07571371604185119,
+            0.2225485435460764
+          ],
+          "model_95": [
+            0.16331154590860814,
+            0.19226007693038358
+          ],
+          "difference_95": [
+            -0.04506283588393714,
+            0.10187889145824547
+          ]
+        },
+        "enter_probability": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.018501332093633496,
+            0.03899472918494237
+          ],
+          "model_95": [
+            0.03126308709653503,
+            0.03881507723617384
+          ],
+          "difference_95": [
+            -0.0022428024749561815,
+            0.01504575443267814
+          ]
+        },
+        "recovery_probability": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.08473555237900755,
+            0.23939835571745943
+          ],
+          "model_95": [
+            0.1535798294786681,
+            0.16041698997439455
+          ],
+          "difference_95": [
+            -0.07942163166088159,
+            0.07229133881391907
+          ]
+        },
+        "initial_miss_rate": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.2595383975205188,
+            0.4911654107888664
+          ],
+          "model_95": [
+            0.24900431915462262,
+            0.2772625178933805
+          ],
+          "difference_95": [
+            -0.22834916445830172,
+            0.0018673049255435734
+          ]
+        },
+        "all_missed_segment_fraction": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.05263157894736842,
+            0.19335389160588207
+          ],
+          "model_95": [
+            0.024279230656003136,
+            0.11856266666666665
+          ],
+          "difference_95": [
+            -0.11054255276542913,
+            -0.012472747385358019
+          ]
+        },
+        "complete_mean_s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.2152766280353201,
+            0.32332457354481514
+          ],
+          "model_95": [
+            0.5487069787650432,
+            0.5816463242194743
+          ],
+          "difference_95": [
+            0.24328572131368975,
+            0.3487851683131687
+          ]
+        },
+        "complete_single_fraction": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.41092798706240485,
+            0.5812942230183609
+          ],
+          "model_95": [
+            0.1799729974125234,
+            0.1933789645754127
+          ],
+          "difference_95": [
+            -0.393716223918513,
+            -0.22488477959142372
+          ]
+        },
+        "complete_ge_0.5s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.08839372765680857,
+            0.20515267175572505
+          ],
+          "model_95": [
+            0.44085398568779444,
+            0.46845233177383416
+          ],
+          "difference_95": [
+            0.24708873398883757,
+            0.36855710149779797
+          ]
+        },
+        "complete_ge_1s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.006944444444444444,
+            0.05142962184873949
+          ],
+          "model_95": [
+            0.16371524200073548,
+            0.1850819693508906
+          ],
+          "difference_95": [
+            0.12191907609796249,
+            0.16851842502938183
+          ]
+        },
+        "complete_ge_2s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.0,
+            0.0
+          ],
+          "model_95": [
+            0.023432829938444526,
+            0.031041778166569164
+          ],
+          "difference_95": [
+            0.023432829938444526,
+            0.031041778166569164
+          ]
+        },
+        "known_onset_ge_0.5s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.22257613973781049,
+            0.4414272630008602
+          ],
+          "model_95": [
+            0.49792991140791193,
+            0.5143733306830297
+          ],
+          "difference_95": [
+            0.06726605981913349,
+            0.27818744895896697
+          ]
+        },
+        "known_onset_ge_1s": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.09449979117324987,
+            0.24554699320296142
+          ],
+          "model_95": [
+            0.2078387026255049,
+            0.22606317502686446
+          ],
+          "difference_95": [
+            -0.02441959472988612,
+            0.11779656454230608
+          ]
+        },
+        "known_onset_ge_2s": {
+          "valid_replicates": 1998,
+          "observed_95": [
+            0.0,
+            0.14203023290549727
+          ],
+          "model_95": [
+            0.036568455991291694,
+            0.04496318016802792
+          ],
+          "difference_95": [
+            -0.099732436417836,
+            0.03739238738492905
+          ]
+        },
+        "recovery_age1": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.28569703243616285,
+            0.4440880847953216
+          ],
+          "model_95": [
+            0.15506356762522142,
+            0.16639048384138935
+          ],
+          "difference_95": [
+            -0.28137789254514795,
+            -0.1252582537858825
+          ]
+        },
+        "recovery_age2_5": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.13644991769026213,
+            0.2545468488566648
+          ],
+          "model_95": [
+            0.15324678233908653,
+            0.15966145680639449
+          ],
+          "difference_95": [
+            -0.09519291440695674,
+            0.019500680579653776
+          ]
+        },
+        "recovery_age6_10": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.08472992238238555,
+            0.1919212121212121
+          ],
+          "model_95": [
+            0.15027633346000957,
+            0.15943181212905075
+          ],
+          "difference_95": [
+            -0.037434523461951294,
+            0.07065361219427227
+          ]
+        },
+        "recovery_age11_plus": {
+          "valid_replicates": 2000,
+          "observed_95": [
+            0.01218436154949785,
+            0.09302325581395349
+          ],
+          "model_95": [
+            0.15082433030703132,
+            0.1603024350512248
+          ],
+          "difference_95": [
+            0.06276689324817786,
+            0.1442049428625062
+          ]
+        }
+      },
+      "marginal_consistency": {
+        "mean_residual": 2.6877230539278928e-05,
+        "seed_cluster_se": 0.0009580155339795058,
+        "t_statistic": 0.028055109323367085,
+        "simultaneous_t_threshold": 4.175255532102275,
+        "consistent": true
+      },
+      "max_plugin_probability_difference": 1.1102230246251565e-16,
+      "max_fit_formula_difference": 1.1102230246251565e-16,
+      "survival_observed": [
+        1.0,
+        0.6470588235294117,
+        0.5027507405840034,
+        0.37182606855691913,
+        0.33750366222858813,
+        0.31640968333930136,
+        0.2649011302375546,
+        0.2081366023295072,
+        0.18732294209655648,
+        0.1605625217970484,
+        0.1605625217970484,
+        0.1605625217970484,
+        0.1605625217970484,
+        0.1605625217970484,
+        0.1605625217970484,
+        0.1605625217970484,
+        0.14272224159737637,
+        0.12488196139770433,
+        0.10704168119803228,
+        0.06422500871881937,
+        0.06422500871881937,
+        0.06422500871881937,
+        0.06422500871881937,
+        0.06422500871881937,
+        0.06422500871881937,
+        0.06422500871881937,
+        0.06422500871881937,
+        0.06422500871881937,
+        0.06422500871881937,
+        0.06422500871881937,
+        0.06422500871881937
+      ],
+      "survival_simulated": [
+        1.0,
+        0.8392871607938437,
+        0.7085745876052657,
+        0.5972691717231677,
+        0.5060472577805408,
+        0.4237249632808241,
+        0.35834626870696445,
+        0.30098485146566817,
+        0.25512778790423585,
+        0.21592970686053356,
+        0.18318256733504576,
+        0.15328102117075534,
+        0.12880420888956143,
+        0.10860621555354616,
+        0.09229427252105786,
+        0.07762886904843215,
+        0.0659825512649244,
+        0.056434055905621804,
+        0.04768491130893834,
+        0.04024471238130257,
+        0.034390936034931284,
+        0.029289467262486234,
+        0.02449745962168191,
+        0.020574216553777547,
+        0.017920980482362795,
+        0.01556295673468348,
+        0.013128261049196187,
+        0.010657628896026426,
+        0.009190982717674165,
+        0.007609738379149577,
+        0.00625800853548485
+      ],
+      "survival_risk_observed": [
+        238.0,
+        139.0,
+        96.0,
+        65.0,
+        48.0,
+        43.0,
+        28.0,
+        20.0,
+        14.0,
+        12.0,
+        11.0,
+        10.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        8.0,
+        7.0,
+        5.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "survival_risk_simulated_mean": [
+        370.35,
+        298.57,
+        243.30999999999997,
+        198.78,
+        163.76,
+        133.64,
+        110.2,
+        90.38,
+        74.98,
+        62.18,
+        51.459999999999994,
+        42.02,
+        34.5,
+        28.429999999999996,
+        23.6,
+        19.529999999999998,
+        16.169999999999998,
+        13.610000000000001,
+        11.280000000000001,
+        9.35,
+        7.819999999999999,
+        6.539999999999998,
+        5.370000000000001,
+        4.420000000000001,
+        3.8,
+        3.26,
+        2.71,
+        2.1799999999999997,
+        1.86,
+        1.52
+      ],
+      "recovery_by_observed_age": [
+        {
+          "age": "1 frame",
+          "exposures": 238,
+          "recoveries": 84,
+          "observed_recovery": 0.35294117647058826,
+          "conditional_model_recovery": 0.1550308013424683
+        },
+        {
+          "age": "2-5 frames",
+          "exposures": 348,
+          "recoveries": 65,
+          "observed_recovery": 0.1867816091954023,
+          "conditional_model_recovery": 0.15232081596062463
+        },
+        {
+          "age": "6-10 frames",
+          "exposures": 117,
+          "recoveries": 17,
+          "observed_recovery": 0.1452991452991453,
+          "conditional_model_recovery": 0.15239986197502783
+        },
+        {
+          "age": "11+ frames",
+          "exposures": 109,
+          "recoveries": 5,
+          "observed_recovery": 0.045871559633027525,
+          "conditional_model_recovery": 0.15293252722891187
+        }
+      ],
+      "spatial_bins": [
+        {
+          "dimension": "range",
+          "bin": "[0, 20)",
+          "rows": 3692,
+          "recordings": 12,
+          "observed_miss": 0.2047670639219935,
+          "expected_miss": 0.19614759474747578,
+          "simulated_miss": 0.19700975081256772,
+          "paired_difference_95": [
+            -0.08782545510603511,
+            0.06803829359715
+          ]
+        },
+        {
+          "dimension": "range",
+          "bin": "[20, 40)",
+          "rows": 4233,
+          "recordings": 12,
+          "observed_miss": 0.12497047011575714,
+          "expected_miss": 0.11618770603552352,
+          "simulated_miss": 0.11795653201039452,
+          "paired_difference_95": [
+            -0.09234716067170438,
+            0.06639952175736381
+          ]
+        },
+        {
+          "dimension": "range",
+          "bin": "[40, 60)",
+          "rows": 4146,
+          "recordings": 12,
+          "observed_miss": 0.1049204052098408,
+          "expected_miss": 0.1905544810765836,
+          "simulated_miss": 0.18874819102749638,
+          "paired_difference_95": [
+            -0.03321623943295218,
+            0.1468812221518761
+          ]
+        },
+        {
+          "dimension": "range",
+          "bin": "[60, 80)",
+          "rows": 1582,
+          "recordings": 12,
+          "observed_miss": 0.11883691529709228,
+          "expected_miss": 0.2709321663539064,
+          "simulated_miss": 0.26915297092288243,
+          "paired_difference_95": [
+            0.01308744337159217,
+            0.20592790194492094
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[0, 5)",
+          "rows": 5997,
+          "recordings": 12,
+          "observed_miss": 0.06169751542437885,
+          "expected_miss": 0.16036823727301963,
+          "simulated_miss": 0.1591078872769718,
+          "paired_difference_95": [
+            0.016925836923264628,
+            0.14253462105718237
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[15, 30)",
+          "rows": 1642,
+          "recordings": 12,
+          "observed_miss": 0.17965895249695493,
+          "expected_miss": 0.16062167172432174,
+          "simulated_miss": 0.16095615103532276,
+          "paired_difference_95": [
+            -0.10677009066442003,
+            0.06658457488046599
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[30, 90)",
+          "rows": 2441,
+          "recordings": 12,
+          "observed_miss": 0.2720196640721016,
+          "expected_miss": 0.2696264125193956,
+          "simulated_miss": 0.27343711593609177,
+          "paired_difference_95": [
+            -0.10341340880742919,
+            0.09799398861949457
+          ]
+        },
+        {
+          "dimension": "abs_bearing",
+          "bin": "[5, 15)",
+          "rows": 3573,
+          "recordings": 12,
+          "observed_miss": 0.16204869857262805,
+          "expected_miss": 0.15421938659780784,
+          "simulated_miss": 0.15368038063252168,
+          "paired_difference_95": [
+            -0.1441588121683655,
+            0.08665131474457269
+          ]
+        },
+        {
+          "dimension": "class",
+          "bin": "BusOrTruck",
+          "rows": 1339,
+          "recordings": 6,
+          "observed_miss": 0.17326362957430919,
+          "expected_miss": 0.20536208879421233,
+          "simulated_miss": 0.20935026138909635,
+          "paired_difference_95": [
+            -0.08641849750230145,
+            0.1542137009353072
+          ]
+        },
+        {
+          "dimension": "class",
+          "bin": "Sedan",
+          "rows": 12314,
+          "recordings": 12,
+          "observed_miss": 0.13610524606139354,
+          "expected_miss": 0.17538356409582562,
+          "simulated_miss": 0.1749796979048238,
+          "paired_difference_95": [
+            -0.055263638908190645,
+            0.10657830760332526
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_001",
+          "rows": 1283,
+          "recordings": 1,
+          "observed_miss": 0.14731098986749805,
+          "expected_miss": 0.20020844589248474,
+          "simulated_miss": 0.20518316445830087,
+          "paired_difference_95": [
+            0.052897456024986696,
+            0.052897456024986696
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_004",
+          "rows": 386,
+          "recordings": 1,
+          "observed_miss": 0.16321243523316062,
+          "expected_miss": 0.21551219526915882,
+          "simulated_miss": 0.22365284974093264,
+          "paired_difference_95": [
+            0.052299760035998205,
+            0.052299760035998205
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_008",
+          "rows": 868,
+          "recordings": 1,
+          "observed_miss": 0.17511520737327188,
+          "expected_miss": 0.14564757214374952,
+          "simulated_miss": 0.14154377880184332,
+          "paired_difference_95": [
+            -0.029467635229522386,
+            -0.029467635229522376
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_013",
+          "rows": 886,
+          "recordings": 1,
+          "observed_miss": 0.11286681715575621,
+          "expected_miss": 0.20242034035373127,
+          "simulated_miss": 0.1969525959367946,
+          "paired_difference_95": [
+            0.08955352319797505,
+            0.08955352319797506
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_018",
+          "rows": 2030,
+          "recordings": 1,
+          "observed_miss": 0.04187192118226601,
+          "expected_miss": 0.17536706947199465,
+          "simulated_miss": 0.17663054187192118,
+          "paired_difference_95": [
+            0.13349514828972867,
+            0.13349514828972867
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_019",
+          "rows": 1819,
+          "recordings": 1,
+          "observed_miss": 0.2770753161077515,
+          "expected_miss": 0.20214570042568134,
+          "simulated_miss": 0.20884002199010446,
+          "paired_difference_95": [
+            -0.07492961568207017,
+            -0.07492961568207017
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_023",
+          "rows": 1676,
+          "recordings": 1,
+          "observed_miss": 0.035202863961813845,
+          "expected_miss": 0.14086326378598116,
+          "simulated_miss": 0.1380489260143198,
+          "paired_difference_95": [
+            0.10566039982416733,
+            0.10566039982416733
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_024",
+          "rows": 2081,
+          "recordings": 1,
+          "observed_miss": 0.03411821239788563,
+          "expected_miss": 0.18345113532309967,
+          "simulated_miss": 0.17999519461797212,
+          "paired_difference_95": [
+            0.14933292292521405,
+            0.14933292292521405
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_036",
+          "rows": 621,
+          "recordings": 1,
+          "observed_miss": 0.2028985507246377,
+          "expected_miss": 0.18964266146421954,
+          "simulated_miss": 0.19423510466988728,
+          "paired_difference_95": [
+            -0.013255889260418126,
+            -0.01325588926041811
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_041",
+          "rows": 490,
+          "recordings": 1,
+          "observed_miss": 0.29183673469387755,
+          "expected_miss": 0.17824120351113923,
+          "simulated_miss": 0.18253061224489797,
+          "paired_difference_95": [
+            -0.11359553118273834,
+            -0.11359553118273834
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_044",
+          "rows": 716,
+          "recordings": 1,
+          "observed_miss": 0.06843575418994413,
+          "expected_miss": 0.1988766012901732,
+          "simulated_miss": 0.19717877094972067,
+          "paired_difference_95": [
+            0.13044084710022907,
+            0.13044084710022907
+          ]
+        },
+        {
+          "dimension": "recording",
+          "bin": "kradar_055",
+          "rows": 797,
+          "recordings": 1,
+          "observed_miss": 0.4604767879548306,
+          "expected_miss": 0.12519778634212367,
+          "simulated_miss": 0.11601003764115433,
+          "paired_difference_95": [
+            -0.33527900161270696,
+            -0.33527900161270696
+          ]
+        }
+      ],
+      "original_one_step_scores": {
+        "iid": {
+          "nll": 0.4091627242512153,
+          "brier": 0.12148981023124547,
+          "transition_nll": 0.40204199427078463,
+          "free_expected_miss_rate": 0.1753897769883561,
+          "observed_miss_rate": 0.13974950560316415,
+          "capped_fraction": 0.0
+        },
+        "fixed_markov": {
+          "nll": 0.1723137898535269,
+          "brier": 0.04238810631283422,
+          "transition_nll": 0.16192396733928235,
+          "free_expected_miss_rate": 0.23236510291654258,
+          "observed_miss_rate": 0.13974950560316415,
+          "capped_fraction": 0.0
+        },
+        "spatial_markov": {
+          "nll": 0.15735723262707224,
+          "brier": 0.04076141182508372,
+          "transition_nll": 0.1467183544384085,
+          "free_expected_miss_rate": 0.17832366843707956,
+          "observed_miss_rate": 0.13974950560316415,
+          "capped_fraction": 0.01999560536145902
+        }
+      }
+    }
+  },
+  "input_and_code_unchanged": true,
+  "total_plugin_frames": 52995900,
+  "elapsed_s": 40.54318429203704
+}

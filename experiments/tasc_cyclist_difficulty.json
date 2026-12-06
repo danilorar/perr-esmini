@@ -1,0 +1,46 @@
+{
+  "name": "tasc_cyclist_difficulty",
+  "description": "No-error difficulty mapping on all 21 tasc_cyclist scenarios x 4 controllers.",
+  "scenarios": [
+    "tasc_cyclist_1543798",
+    "tasc_cyclist_1545541",
+    "tasc_cyclist_1555620",
+    "tasc_cyclist_1556646",
+    "tasc_cyclist_1559558",
+    "tasc_cyclist_1573754",
+    "tasc_cyclist_1576838",
+    "tasc_cyclist_1578866",
+    "tasc_cyclist_1582908",
+    "tasc_cyclist_1584185",
+    "tasc_cyclist_1587562",
+    "tasc_cyclist_1588522",
+    "tasc_cyclist_1598752",
+    "tasc_cyclist_1605754",
+    "tasc_cyclist_1605833",
+    "tasc_cyclist_1609518",
+    "tasc_cyclist_1609758",
+    "tasc_cyclist_1610752",
+    "tasc_cyclist_1613679",
+    "tasc_cyclist_1618544",
+    "tasc_cyclist_1624263"
+  ],
+  "base": {
+    "errors": []
+  },
+  "groups": [
+    {
+      "name": "no_error",
+      "vary": {
+        "controller": [
+          "hidrive",
+          "acc",
+          "alks_r157sm",
+          "ece_alks_refdriver"
+        ]
+      },
+      "seeds": [
+        1
+      ]
+    }
+  ]
+}

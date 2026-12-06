@@ -1,0 +1,970 @@
+<?xml version='1.0' encoding='ASCII'?>
+<OpenDRIVE>
+  <header name="template" revMajor="1" revMinor="3" date="2021-03-10 13:12:23.353255" north="0.0" south="0.0" east="0.0" west="0.0"/>
+  <road id="0" junction="-1" length="314.22">
+    <link/>
+    <planView>
+      <geometry s="0" x="122.758" y="36.968" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="1.05" x="121.738" y="36.718" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="2.1" x="120.718" y="36.468" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="3.1500000000000004" x="119.698" y="36.218" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="4.2" x="118.678" y="35.968" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="5.25" x="117.658" y="35.718" hdg="-2.910502" length="1.048">
+        <line/>
+      </geometry>
+      <geometry s="6.298" x="116.638" y="35.478" hdg="-2.912668" length="1.058">
+        <line/>
+      </geometry>
+      <geometry s="7.356" x="115.608" y="35.238" hdg="-2.910502" length="1.048">
+        <line/>
+      </geometry>
+      <geometry s="8.404" x="114.588" y="34.998" hdg="-2.910502" length="1.048">
+        <line/>
+      </geometry>
+      <geometry s="9.452" x="113.568" y="34.758" hdg="-2.912668" length="1.058">
+        <line/>
+      </geometry>
+      <geometry s="10.51" x="112.538" y="34.518" hdg="-2.919812" length="1.046">
+        <line/>
+      </geometry>
+      <geometry s="11.556" x="111.518" y="34.288" hdg="-2.912668" length="1.058">
+        <line/>
+      </geometry>
+      <geometry s="12.613999999999999" x="110.488" y="34.048" hdg="-2.919812" length="1.046">
+        <line/>
+      </geometry>
+      <geometry s="13.659999999999998" x="109.468" y="33.818" hdg="-2.921896" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="14.714999999999998" x="108.438" y="33.588" hdg="-2.919812" length="1.046">
+        <line/>
+      </geometry>
+      <geometry s="15.760999999999997" x="107.418" y="33.358" hdg="-2.921896" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="16.816" x="106.388" y="33.128" hdg="-2.919812" length="1.046">
+        <line/>
+      </geometry>
+      <geometry s="17.862" x="105.368" y="32.898" hdg="-2.921896" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="18.916999999999998" x="104.338" y="32.668" hdg="-2.919812" length="1.046">
+        <line/>
+      </geometry>
+      <geometry s="19.962999999999997" x="103.318" y="32.438" hdg="-2.921896" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="21.017999999999997" x="102.288" y="32.208" hdg="-2.919812" length="1.046">
+        <line/>
+      </geometry>
+      <geometry s="22.063999999999997" x="101.268" y="31.978" hdg="-2.921896" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="23.118999999999996" x="100.238" y="31.748" hdg="-2.910502" length="1.048">
+        <line/>
+      </geometry>
+      <geometry s="24.166999999999994" x="99.218" y="31.508" hdg="-2.919812" length="1.046">
+        <line/>
+      </geometry>
+      <geometry s="25.212999999999994" x="98.198" y="31.278" hdg="-2.921896" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="26.267999999999994" x="97.168" y="31.048" hdg="-2.910502" length="1.048">
+        <line/>
+      </geometry>
+      <geometry s="27.315999999999995" x="96.148" y="30.808" hdg="-2.912668" length="1.058">
+        <line/>
+      </geometry>
+      <geometry s="28.373999999999995" x="95.118" y="30.568" hdg="-2.919812" length="1.046">
+        <line/>
+      </geometry>
+      <geometry s="29.419999999999995" x="94.098" y="30.338" hdg="-2.910502" length="1.048">
+        <line/>
+      </geometry>
+      <geometry s="30.467999999999996" x="93.078" y="30.098" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="31.517999999999997" x="92.058" y="29.848" hdg="-2.910502" length="1.048">
+        <line/>
+      </geometry>
+      <geometry s="32.565999999999995" x="91.038" y="29.608" hdg="-2.912668" length="1.058">
+        <line/>
+      </geometry>
+      <geometry s="33.623999999999995" x="90.008" y="29.368" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="34.67399999999999" x="88.988" y="29.118" hdg="-2.910502" length="1.048">
+        <line/>
+      </geometry>
+      <geometry s="35.721999999999994" x="87.968" y="28.878" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="36.77199999999999" x="86.948" y="28.628" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="37.82199999999999" x="85.928" y="28.378" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="38.871999999999986" x="84.908" y="28.128" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="39.92499999999998" x="83.888" y="27.868" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="40.97499999999998" x="82.868" y="27.618" hdg="-2.898945" length="1.04">
+        <line/>
+      </geometry>
+      <geometry s="42.01499999999998" x="81.858" y="27.368" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="43.06799999999998" x="80.838" y="27.108" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="44.120999999999974" x="79.818" y="26.848" hdg="-2.901233" length="1.05">
+        <line/>
+      </geometry>
+      <geometry s="45.17099999999997" x="78.798" y="26.598" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="46.22399999999997" x="77.778" y="26.338" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="47.26699999999997" x="76.768" y="26.078" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="48.319999999999965" x="75.748" y="25.818" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="49.37299999999996" x="74.728" y="25.558" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="50.41599999999996" x="73.718" y="25.298" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="51.47099999999996" x="72.698" y="25.028" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="52.52399999999996" x="71.678" y="24.768" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="53.56699999999996" x="70.668" y="24.508" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="54.62199999999996" x="69.648" y="24.238" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="55.674999999999955" x="68.628" y="23.978" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="56.717999999999954" x="67.618" y="23.718" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="57.77299999999995" x="66.598" y="23.448" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="58.81599999999995" x="65.588" y="23.188" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="59.87099999999995" x="64.568" y="22.918" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="60.915999999999954" x="63.558" y="22.648" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="61.96899999999995" x="62.538" y="22.388" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="63.02399999999995" x="61.518" y="22.118" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="64.06699999999995" x="60.508" y="21.858" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="65.12199999999996" x="59.488" y="21.588" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="66.16699999999996" x="58.478" y="21.318" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="67.21999999999996" x="57.458" y="21.058" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="68.26499999999996" x="56.448" y="20.788" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="69.31999999999996" x="55.428" y="20.518" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="70.36499999999997" x="54.418" y="20.248" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="71.41799999999996" x="53.398" y="19.988" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="72.46299999999997" x="52.388" y="19.718" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="73.51799999999997" x="51.368" y="19.448" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="74.56099999999998" x="50.358" y="19.188" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="75.61599999999999" x="49.338" y="18.918" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="76.66099999999999" x="48.328" y="18.648" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="77.71399999999998" x="47.308" y="18.388" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="78.76899999999999" x="46.288" y="18.118" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="79.814" x="45.278" y="17.848" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="80.86699999999999" x="44.258" y="17.588" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="81.91199999999999" x="43.248" y="17.318" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="82.96499999999999" x="42.228" y="17.058" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="84.00999999999999" x="41.218" y="16.788" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="85.065" x="40.198" y="16.518" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="86.108" x="39.188" y="16.258" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="87.16300000000001" x="38.168" y="15.988" hdg="-2.892006" length="1.053">
+        <line/>
+      </geometry>
+      <geometry s="88.21600000000001" x="37.148" y="15.728" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="89.26100000000001" x="36.138" y="15.458" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="90.31600000000002" x="35.118" y="15.188" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="91.35900000000002" x="34.108" y="14.928" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="92.41400000000003" x="33.088" y="14.658" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="93.45700000000004" x="32.078" y="14.398" hdg="-2.882822" length="1.055">
+        <line/>
+      </geometry>
+      <geometry s="94.51200000000004" x="31.058" y="14.128" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="95.55700000000004" x="30.048" y="13.858" hdg="-2.889637" length="1.043">
+        <line/>
+      </geometry>
+      <geometry s="96.60000000000005" x="29.038" y="13.598" hdg="-2.884766" length="1.024">
+        <line/>
+      </geometry>
+      <geometry s="97.62400000000005" x="28.048" y="13.338" hdg="-2.884766" length="1.024">
+        <line/>
+      </geometry>
+      <geometry s="98.64800000000005" x="27.058" y="13.078" hdg="-2.88935" length="1.002">
+        <line/>
+      </geometry>
+      <geometry s="99.65000000000005" x="26.088" y="12.828" hdg="-2.88935" length="1.002">
+        <line/>
+      </geometry>
+      <geometry s="100.65200000000004" x="25.118" y="12.578" hdg="-2.878899" length="1.232">
+        <line/>
+      </geometry>
+      <geometry s="101.88400000000004" x="23.928" y="12.258" hdg="-2.884686" length="1.22">
+        <line/>
+      </geometry>
+      <geometry s="103.10400000000004" x="22.748" y="11.948" hdg="-2.888517" length="1.198">
+        <line/>
+      </geometry>
+      <geometry s="104.30200000000004" x="21.588" y="11.648" hdg="-2.888517" length="1.198">
+        <line/>
+      </geometry>
+      <geometry s="105.50000000000003" x="20.428" y="11.348" hdg="-2.884269" length="1.179">
+        <line/>
+      </geometry>
+      <geometry s="106.67900000000003" x="19.288" y="11.048" hdg="-2.879879" length="1.159">
+        <line/>
+      </geometry>
+      <geometry s="107.83800000000004" x="18.168" y="10.748" hdg="-2.886044" length="1.147">
+        <line/>
+      </geometry>
+      <geometry s="108.98500000000004" x="17.058" y="10.458" hdg="-2.883822" length="1.138">
+        <line/>
+      </geometry>
+      <geometry s="110.12300000000005" x="15.958" y="10.168" hdg="-2.887919" length="1.116">
+        <line/>
+      </geometry>
+      <geometry s="111.23900000000005" x="14.878" y="9.888" hdg="-2.88565" length="1.106">
+        <line/>
+      </geometry>
+      <geometry s="112.34500000000004" x="13.808" y="9.608" hdg="-2.88099" length="1.087">
+        <line/>
+      </geometry>
+      <geometry s="113.43200000000004" x="12.758" y="9.328" hdg="-2.887585" length="1.074">
+        <line/>
+      </geometry>
+      <geometry s="114.50600000000004" x="11.718" y="9.058" hdg="-2.885225" length="1.065">
+        <line/>
+      </geometry>
+      <geometry s="115.57100000000004" x="10.688" y="8.788" hdg="-2.880374" length="1.045">
+        <line/>
+      </geometry>
+      <geometry s="116.61600000000004" x="9.678" y="8.518" hdg="-2.887225" length="1.033">
+        <line/>
+      </geometry>
+      <geometry s="117.64900000000004" x="8.678" y="8.258" hdg="-2.882261" length="1.014">
+        <line/>
+      </geometry>
+      <geometry s="118.66300000000004" x="7.698" y="7.998" hdg="-2.88641" length="1.188">
+        <line/>
+      </geometry>
+      <geometry s="119.85100000000004" x="6.548" y="7.698" hdg="-2.876083" length="1.181">
+        <line/>
+      </geometry>
+      <geometry s="121.03200000000004" x="5.408" y="7.388" hdg="-2.888228" length="1.157">
+        <line/>
+      </geometry>
+      <geometry s="122.18900000000004" x="4.288" y="7.098" hdg="-2.881561" length="1.128">
+        <line/>
+      </geometry>
+      <geometry s="123.31700000000004" x="3.198" y="6.808" hdg="-2.887919" length="1.116">
+        <line/>
+      </geometry>
+      <geometry s="124.43300000000004" x="2.118" y="6.528" hdg="-2.88099" length="1.087">
+        <line/>
+      </geometry>
+      <geometry s="125.52000000000004" x="1.068" y="6.248" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="126.58700000000003" x="0.038" y="5.968" hdg="-2.887585" length="1.074">
+        <line/>
+      </geometry>
+      <geometry s="127.66100000000003" x="-1.002" y="5.698" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="128.72800000000004" x="-2.032" y="5.418" hdg="-2.887585" length="1.074">
+        <line/>
+      </geometry>
+      <geometry s="129.80200000000005" x="-3.072" y="5.148" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="130.86900000000006" x="-4.102" y="4.868" hdg="-2.885225" length="1.065">
+        <line/>
+      </geometry>
+      <geometry s="131.93400000000005" x="-5.132" y="4.598" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="133.00100000000006" x="-6.162" y="4.318" hdg="-2.887585" length="1.074">
+        <line/>
+      </geometry>
+      <geometry s="134.07500000000007" x="-7.202" y="4.048" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="135.14200000000008" x="-8.232" y="3.768" hdg="-2.885225" length="1.065">
+        <line/>
+      </geometry>
+      <geometry s="136.20700000000008" x="-9.262" y="3.498" hdg="-2.878598" length="1.077">
+        <line/>
+      </geometry>
+      <geometry s="137.28400000000008" x="-10.302" y="3.218" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="138.35100000000008" x="-11.332" y="2.938" hdg="-2.885225" length="1.065">
+        <line/>
+      </geometry>
+      <geometry s="139.41600000000008" x="-12.362" y="2.668" hdg="-2.878598" length="1.077">
+        <line/>
+      </geometry>
+      <geometry s="140.49300000000008" x="-13.402" y="2.388" hdg="-2.885225" length="1.065">
+        <line/>
+      </geometry>
+      <geometry s="141.55800000000008" x="-14.432" y="2.118" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="142.62500000000009" x="-15.462" y="1.838" hdg="-2.878598" length="1.077">
+        <line/>
+      </geometry>
+      <geometry s="143.70200000000008" x="-16.502" y="1.558" hdg="-2.885225" length="1.065">
+        <line/>
+      </geometry>
+      <geometry s="144.76700000000008" x="-17.532" y="1.288" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="145.8340000000001" x="-18.562" y="1.008" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="146.9010000000001" x="-19.592" y="0.728" hdg="-2.887585" length="1.074">
+        <line/>
+      </geometry>
+      <geometry s="147.9750000000001" x="-20.632" y="0.458" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="149.04200000000012" x="-21.662" y="0.178" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="150.10900000000012" x="-22.692" y="-0.102" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="151.17600000000013" x="-23.722" y="-0.382" hdg="-2.887585" length="1.074">
+        <line/>
+      </geometry>
+      <geometry s="152.25000000000014" x="-24.762" y="-0.652" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="153.31700000000015" x="-25.792" y="-0.932" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="154.38400000000016" x="-26.822" y="-1.212" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="155.45100000000016" x="-27.852" y="-1.492" hdg="-2.887585" length="1.074">
+        <line/>
+      </geometry>
+      <geometry s="156.52500000000018" x="-28.892" y="-1.762" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="157.59200000000018" x="-29.922" y="-2.042" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="158.6590000000002" x="-30.952" y="-2.322" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="159.7260000000002" x="-31.982" y="-2.602" hdg="-2.878598" length="1.077">
+        <line/>
+      </geometry>
+      <geometry s="160.8030000000002" x="-33.022" y="-2.882" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="161.8700000000002" x="-34.052" y="-3.162" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="162.9370000000002" x="-35.082" y="-3.442" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="164.00400000000022" x="-36.112" y="-3.722" hdg="-2.887585" length="1.074">
+        <line/>
+      </geometry>
+      <geometry s="165.07800000000023" x="-37.152" y="-3.992" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="166.14500000000024" x="-38.182" y="-4.272" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="167.21200000000024" x="-39.212" y="-4.552" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="168.27900000000025" x="-40.242" y="-4.832" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="169.34600000000026" x="-41.272" y="-5.112" hdg="-2.878598" length="1.077">
+        <line/>
+      </geometry>
+      <geometry s="170.42300000000026" x="-42.312" y="-5.392" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="171.49000000000026" x="-43.342" y="-5.672" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="172.55700000000027" x="-44.372" y="-5.952" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="173.62400000000028" x="-45.402" y="-6.232" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="174.6910000000003" x="-46.432" y="-6.512" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="175.7580000000003" x="-47.462" y="-6.792" hdg="-2.878598" length="1.077">
+        <line/>
+      </geometry>
+      <geometry s="176.8350000000003" x="-48.502" y="-7.072" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="177.9020000000003" x="-49.532" y="-7.352" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="178.9720000000003" x="-50.562" y="-7.642" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="180.0390000000003" x="-51.592" y="-7.922" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="181.1060000000003" x="-52.622" y="-8.202" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="182.17300000000031" x="-53.652" y="-8.482" hdg="-2.878598" length="1.077">
+        <line/>
+      </geometry>
+      <geometry s="183.2500000000003" x="-54.692" y="-8.762" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="184.31700000000032" x="-55.722" y="-9.042" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="185.38400000000033" x="-56.752" y="-9.322" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="186.45400000000032" x="-57.782" y="-9.612" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="187.52100000000033" x="-58.812" y="-9.892" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="188.58800000000033" x="-59.842" y="-10.172" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="189.65500000000034" x="-60.872" y="-10.452" hdg="-2.878598" length="1.077">
+        <line/>
+      </geometry>
+      <geometry s="190.73200000000034" x="-61.912" y="-10.732" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="191.80200000000033" x="-62.942" y="-11.022" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="192.86900000000034" x="-63.972" y="-11.302" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="193.93600000000035" x="-65.002" y="-11.582" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="195.00600000000034" x="-66.032" y="-11.872" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="196.07300000000035" x="-67.062" y="-12.152" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="197.14000000000036" x="-68.092" y="-12.432" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="198.21000000000035" x="-69.122" y="-12.722" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="199.27700000000036" x="-70.152" y="-13.002" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="200.34400000000036" x="-71.182" y="-13.282" hdg="-2.869654" length="1.08">
+        <line/>
+      </geometry>
+      <geometry s="201.42400000000038" x="-72.222" y="-13.572" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="202.49100000000038" x="-73.252" y="-13.852" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="203.56100000000038" x="-74.282" y="-14.142" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="204.62800000000038" x="-75.312" y="-14.422" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="205.69800000000038" x="-76.342" y="-14.712" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="206.76500000000038" x="-77.372" y="-14.992" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="207.8320000000004" x="-78.402" y="-15.272" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="208.90200000000038" x="-79.432" y="-15.562" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="209.97200000000038" x="-80.462" y="-15.852" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="211.03900000000039" x="-81.492" y="-16.132" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="212.10900000000038" x="-82.522" y="-16.422" hdg="-2.876162" length="1.067">
+        <line/>
+      </geometry>
+      <geometry s="213.17600000000039" x="-83.552" y="-16.702" hdg="-2.867144" length="1.07">
+        <line/>
+      </geometry>
+      <geometry s="214.24600000000038" x="-84.582" y="-16.992" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="215.24500000000037" x="-85.545" y="-17.258" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="216.24500000000037" x="-86.509" y="-17.525" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="217.24500000000037" x="-87.473" y="-17.792" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="218.24500000000037" x="-88.437" y="-18.058" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="219.24500000000037" x="-89.401" y="-18.325" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="220.24400000000037" x="-90.364" y="-18.592" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="221.24400000000037" x="-91.328" y="-18.858" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="222.24400000000037" x="-92.292" y="-19.125" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="223.24400000000037" x="-93.256" y="-19.392" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="224.24300000000036" x="-94.219" y="-19.658" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="225.24300000000036" x="-95.183" y="-19.925" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="226.24300000000036" x="-96.147" y="-20.192" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="227.24300000000036" x="-97.111" y="-20.458" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="228.24300000000036" x="-98.075" y="-20.725" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="229.24200000000036" x="-99.038" y="-20.992" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="230.24200000000036" x="-100.002" y="-21.259" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="231.24200000000036" x="-100.966" y="-21.525" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="232.24200000000036" x="-101.93" y="-21.792" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="233.24200000000036" x="-102.894" y="-22.059" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="234.24100000000035" x="-103.857" y="-22.325" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="235.24100000000035" x="-104.821" y="-22.592" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="236.24100000000035" x="-105.785" y="-22.859" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="237.24100000000035" x="-106.749" y="-23.125" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="238.24000000000035" x="-107.712" y="-23.392" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="239.24000000000035" x="-108.676" y="-23.659" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="240.24000000000035" x="-109.64" y="-23.925" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="241.24000000000035" x="-110.604" y="-24.192" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="242.24000000000035" x="-111.568" y="-24.459" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="243.23900000000035" x="-112.531" y="-24.725" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="244.23900000000035" x="-113.495" y="-24.992" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="245.23900000000035" x="-114.459" y="-25.259" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="246.23900000000035" x="-115.423" y="-25.525" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="247.23900000000035" x="-116.387" y="-25.792" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="248.23800000000034" x="-117.35" y="-26.059" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="249.23800000000034" x="-118.314" y="-26.325" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="250.23800000000034" x="-119.278" y="-26.592" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="251.23800000000034" x="-120.242" y="-26.859" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="252.23700000000034" x="-121.205" y="-27.125" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="253.23700000000034" x="-122.169" y="-27.392" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="254.23700000000034" x="-123.133" y="-27.659" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="255.23700000000034" x="-124.097" y="-27.925" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="256.2370000000003" x="-125.061" y="-28.192" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="257.23600000000033" x="-126.024" y="-28.459" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="258.23600000000033" x="-126.988" y="-28.726" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="259.23600000000033" x="-127.952" y="-28.992" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="260.23600000000033" x="-128.916" y="-29.259" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="261.23600000000033" x="-129.88" y="-29.526" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="262.23500000000035" x="-130.843" y="-29.792" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="263.23500000000035" x="-131.807" y="-30.059" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="264.23500000000035" x="-132.771" y="-30.326" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="265.23500000000035" x="-133.735" y="-30.592" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="266.2340000000004" x="-134.698" y="-30.859" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="267.2340000000004" x="-135.662" y="-31.126" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="268.2340000000004" x="-136.626" y="-31.392" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="269.2340000000004" x="-137.59" y="-31.659" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="270.2340000000004" x="-138.554" y="-31.926" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="271.2330000000004" x="-139.517" y="-32.192" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="272.2330000000004" x="-140.481" y="-32.459" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="273.2330000000004" x="-141.445" y="-32.726" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="274.2330000000004" x="-142.409" y="-32.992" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="275.2330000000004" x="-143.373" y="-33.259" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="276.2320000000004" x="-144.336" y="-33.526" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="277.2320000000004" x="-145.3" y="-33.792" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="278.2320000000004" x="-146.264" y="-34.059" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="279.2320000000004" x="-147.228" y="-34.326" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="280.23100000000045" x="-148.191" y="-34.592" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="281.23100000000045" x="-149.155" y="-34.859" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="282.23100000000045" x="-150.119" y="-35.126" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="283.23100000000045" x="-151.083" y="-35.392" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="284.23100000000045" x="-152.047" y="-35.659" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="285.2300000000005" x="-153.01" y="-35.926" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="286.2300000000005" x="-153.974" y="-36.193" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="287.2300000000005" x="-154.938" y="-36.459" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="288.2300000000005" x="-155.902" y="-36.726" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="289.2300000000005" x="-156.866" y="-36.993" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="290.2290000000005" x="-157.829" y="-37.259" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="291.2290000000005" x="-158.793" y="-37.526" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="292.2290000000005" x="-159.757" y="-37.793" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="293.2290000000005" x="-160.721" y="-38.059" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="294.2280000000005" x="-161.684" y="-38.326" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="295.2280000000005" x="-162.648" y="-38.593" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="296.2280000000005" x="-163.612" y="-38.859" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="297.2280000000005" x="-164.576" y="-39.126" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="298.2280000000005" x="-165.54" y="-39.393" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="299.22700000000054" x="-166.503" y="-39.659" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="300.22700000000054" x="-167.467" y="-39.926" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="301.22700000000054" x="-168.431" y="-40.193" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="302.22700000000054" x="-169.395" y="-40.459" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="303.22700000000054" x="-170.359" y="-40.726" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="304.22600000000057" x="-171.322" y="-40.993" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="305.22600000000057" x="-172.286" y="-41.259" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="306.22600000000057" x="-173.25" y="-41.526" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="307.22600000000057" x="-174.214" y="-41.793" hdg="-2.872092" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="308.2250000000006" x="-175.177" y="-42.059" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="309.2250000000006" x="-176.141" y="-42.326" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="310.2250000000006" x="-177.105" y="-42.593" hdg="-2.872359" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="311.2250000000006" x="-178.069" y="-42.859" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="312.2250000000006" x="-179.033" y="-43.126" hdg="-2.871128" length="0.999">
+        <line/>
+      </geometry>
+      <geometry s="313.2240000000006" x="-179.996" y="-43.393" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+      <geometry s="314.2240000000006" x="-180.96" y="-43.66" hdg="-2.871395" length="1.0">
+        <line/>
+      </geometry>
+    </planView>
+    <lanes>
+      <laneSection s="0.0">
+        <left>
+          <lane id="2" type="driving" level="false">
+            <link/>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+            <roadMark sOffset="0.0" type="solid" weight="standard" color="standard" width="0.13">
+              <type name="solid" width="0.15">
+                <line length="0" space="0" tOffset="0" width="0.15" sOffset="0" rule="none"/>
+              </type>
+            </roadMark>
+          </lane>
+          <lane id="1" type="driving" level="false">
+            <link/>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+            <roadMark sOffset="0.0" type="solid" weight="standard" color="standard" width="0.13">
+              <type name="solid" width="0.15">
+                <line length="0" space="0" tOffset="0" width="0.15" sOffset="0" rule="none"/>
+              </type>
+            </roadMark>
+          </lane>
+        </left>
+        <center>
+          <lane id="0" type="none" level="false">
+            <link/>
+            <width sOffset="0.0" a="0" b="0.0" c="0.0" d="0.0"/>
+            <roadMark sOffset="0.0" type="solid" weight="standard" color="standard" width="0.13">
+              <type name="solid" width="0.15">
+                <line length="0" space="0" tOffset="0" width="0.15" sOffset="0" rule="none"/>
+              </type>
+            </roadMark>
+          </lane>
+        </center>
+        <right>
+          <lane id="-1" type="driving" level="false">
+            <link/>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+            <roadMark sOffset="0.0" type="solid" weight="standard" color="standard" width="0.13">
+              <type name="solid" width="0.15">
+                <line length="0" space="0" tOffset="0" width="0.15" sOffset="0" rule="none"/>
+              </type>
+            </roadMark>
+          </lane>
+          <lane id="-2" type="driving" level="false">
+            <link/>
+            <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+            <roadMark sOffset="0.0" type="solid" weight="standard" color="standard" width="0.13">
+              <type name="solid" width="0.15">
+                <line length="0" space="0" tOffset="0" width="0.15" sOffset="0" rule="none"/>
+              </type>
+            </roadMark>
+          </lane>
+        </right>
+      </laneSection>
+    </lanes>
+  </road>
+</OpenDRIVE>

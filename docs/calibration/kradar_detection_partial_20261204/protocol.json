@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-04",
+  "method": "two-state Markov with informative three-way observation model",
+  "label_order": [
+    "associated_D",
+    "no_export_M",
+    "unresolved_U"
+  ],
+  "state_model": "existing spatial generator, unchanged",
+  "fit_scope": "offline reference profiles conditional on association and observation assumptions",
+  "unknown_handling": "marginalize both states; retain all frames; no hard imputation or complete-case deletion",
+  "emissions": {
+    "D": [
+      "s_D(x)",
+      0,
+      "1-s_D(x)"
+    ],
+    "M": [
+      0,
+      "s_M(x)",
+      "1-s_M(x)"
+    ]
+  },
+  "emission_models": {
+    "constant": [
+      "intercept"
+    ],
+    "context": [
+      "intercept",
+      "range_excess/50",
+      "bearing_excess/30",
+      "log_reference_count"
+    ]
+  },
+  "state_hinges": {
+    "range_m": 20,
+    "absolute_bearing_deg": 5
+  },
+  "period_s": 0.1,
+  "split": "original recording split: 35 train / 11 validation / 12 test",
+  "test_status": "retrospective held-out recordings previously inspected; not a new blind test",
+  "selection": "minimum validation three-way forward NLL, all four predeclared state/emission specifications",
+  "specifications": [
+    [
+      "fixed_markov",
+      "constant"
+    ],
+    [
+      "spatial_markov",
+      "constant"
+    ],
+    [
+      "fixed_markov",
+      "context"
+    ],
+    [
+      "spatial_markov",
+      "context"
+    ]
+  ],
+  "bootstrap_recordings": 100,
+  "simulation_seeds": 100,
+  "limitations": [
+    "Accepted associations treated as correct anchors; remaining identity error unmodelled.",
+    "Conditional independent emissions are a working approximation; no-export labels share frame-level causes.",
+    "Recovery association uses future anchors and is not an independent noisy annotation process.",
+    "Observation-model sensitivity and parameter bootstrap do not remove structural uncertainty.",
+    "Not measured sensor risk; no controller runs or runtime/default changes."
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2109.02770",
+    "https://www.cs.cmu.edu/~tom/10601_sp09/lectures/Rabiner_HMM_tutorial.pdf"
+  ]
+}
