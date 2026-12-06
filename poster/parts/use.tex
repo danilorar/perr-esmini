@@ -1,8 +1,16 @@
-% Who benefits
-ADAS validation teams can place the model in front of their own controller to
-see how it copes with realistic perception before road testing. It also enables
-realistic safety-benefit assessment of ADAS in virtual simulations, and gives
-perception-uncertainty research, such as SENSI\rref{4}, a closed-loop test bench.
+% Who benefits: one card per user group, then the invitation
+\newcommand{\usercard}[2]{%
+  \begin{minipage}[t]{0.32\linewidth}\centering
+  \colorbox{ChalmersBlue!7}{\parbox[c][4.2em][c]{\dimexpr\linewidth-2\fboxsep}{\centering
+    {\mytitlefont\bfseries\color{ChalmersBlue}\strut#1}\\{\small #2}}}
+  \end{minipage}}
+\noindent\usercard{Developers}{test your ADAS\\before the road}\hfill
+\usercard{Safety analysts}{assess the real\\benefit of ADAS}\hfill
+\usercard{Researchers}{study perception,\\like SENSI\rref{4}}
 
-\smallskip
-\textbf{\color{ChalmersBlue}See the full presentation:} 16 December, 10:30--11:15, room \href{https://maps.chalmers.se/\#ec631799-6bfa-4995-95e3-efe03c13ad70}{EC}.
+\vspace{0.5em}
+\noindent\begin{minipage}[c]{0.8\linewidth}\raggedright
+\textbf{\color{ChalmersBlue}Code:} {\small\href{https://github.com/danilorar/perr-esmini}{github.com/danilorar/perr-esmini}}\\[0.3em]
+\textbf{\color{ChalmersBlue}Presentation:} 16 December,\\10:30--11:15, room \href{https://maps.chalmers.se/\#ec631799-6bfa-4995-95e3-efe03c13ad70}{EC}.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.17\linewidth}\raggedleft\qrcode[height=\linewidth]{https://github.com/danilorar/perr-esmini}\end{minipage}

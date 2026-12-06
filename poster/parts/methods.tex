@@ -1,65 +1,57 @@
-% Architecture figure only. Change 0.76 to make it larger or smaller.
-\begin{center}
-\begin{minipage}{0.76\linewidth}
-\centering
-\resizebox{\linewidth}{!}{%
+% Architecture figure only. Text is sized for an A4 print.
+\vspace{-0.5em}
+\noindent\hfil\resizebox{0.9\linewidth}{!}{%
 \begin{tikzpicture}[
-  font=\footnotesize,
+  font=\small,
   >={Stealth[length=2mm]},
   io/.style={draw=black!70, line width=0.6pt, fill=black!4, rounded corners=1.5pt,
-             text width=25mm, align=center, minimum height=12mm, inner sep=2pt},
+             text width=21mm, align=center, minimum height=12mm, inner sep=2pt},
   mod/.style={draw=Navy, line width=0.6pt, fill=white, rounded corners=1.5pt,
-              text width=19.5mm, align=center, minimum height=11mm, inner sep=2pt},
+              text width=23mm, align=center, minimum height=11mm, inner sep=3pt},
   flow/.style={->, line width=0.7pt, Navy},
   aux/.style={->, line width=0.6pt, black!55},
-  lab/.style={font=\scriptsize, text=black!60, align=center, inner sep=1pt},
+  lab/.style={font=\footnotesize, text=black!60, align=center, inner sep=1pt},
 ]
 \node[mod] (det) at (0,0) {\textbf{Detection}\\seen / missed,\\in bursts};
-\node[mod, anchor=west] (pos) at ($(det.east)+(9mm,9mm)$)
+\node[mod, anchor=west] (pos) at ($(det.east)+(7mm,8.5mm)$)
      {\textbf{Position error}\\range, lateral};
-\node[mod, anchor=west] (size) at ($(det.east)+(9mm,-9mm)$)
+\node[mod, anchor=west] (size) at ($(det.east)+(7mm,-8.5mm)$)
      {\textbf{Size error}\\length, width};
-\node[mod, right=8mm of size, dashed] (id) {\textbf{Identification}\\class\\(logged only)};
+\node[mod, right=5mm of size, dashed] (id) {\textbf{Identification}\\class\\(logged only)};
 \node[draw=Navy, line width=0.8pt, fill=Navy!10, rounded corners=1.5pt,
-      text width=19mm, align=center, inner sep=3pt, minimum height=31mm,
-      anchor=west] (out) at ($(id.east |- det)+(10mm,0)$)
-     {\textbf{Perceived\\object list}\\[3pt]seen?\\range, $x$, $y$\\length, width\\speed (true)};
-\draw[flow] (det.east) -- ++(4mm,0) |- (pos.west);
-\draw[flow] (det.east) -- ++(4mm,0) |- (size.west);
+      text width=21mm, align=center, inner sep=3pt, minimum height=31mm,
+      anchor=west] (out) at ($(id.east |- det)+(5mm,0)$)
+     {\textbf{Perceived\\object list}\\[3pt]seen?\\range, \textit{x}, \textit{y}\\length, width\\speed (true)};
+\draw[flow] (det.east) -- ++(3mm,0) |- (pos.west);
+\draw[flow] (det.east) -- ++(3mm,0) |- (size.west);
 \draw[flow] (size) -- (id);
-\draw[flow] (pos.east) -- node[lab, above]{seen, range, $x$, $y$} (pos.east -| out.west);
+\draw[flow] (pos.east) -- node[lab, above]{seen, range, \textit{x}, \textit{y}} (pos.east -| out.west);
 \draw[flow] (id.east) -- (id.east -| out.west);
-\coordinate (titlepad) at ($(out.north)+(0,2.5mm)$);
+\coordinate (titlepad) at ($(out.north)+(0,3mm)$);
 \begin{scope}[on background layer]
   \node[draw=Navy, line width=0.9pt, fill=Navy!4, rounded corners=3pt,
-        inner sep=3.5mm,
+        inner sep=2.5mm,
         fit=(det)(pos)(size)(id)(out)(titlepad)] (pem) {};
 \end{scope}
-\node[anchor=north west, font=\footnotesize\bfseries, text=Navy]
+\node[anchor=north west, font=\small\bfseries, text=Navy]
   at ($(pem.north west)+(1.5mm,-1mm)$) {Perception error model \textmd{(fitted to K-Radar)}};
-\node[io, anchor=east] (sim) at ($(pem.west |- pos)+(-7mm,0)$)
-     {\textbf{esmini}\\true state: range,\\position, speed, size};
-\node[io, anchor=east] (pre) at ($(pem.west |- size)+(-7mm,0)$)
-     {\textbf{Pre-settings}\\seed};
+\node[io, anchor=east] (sim) at ($(pem.west |- det)+(-5mm,0)$)
+     {\textbf{esmini}\rref{3}\\true range,\\position,\\speed, size};
 \draw[flow] (sim.east) -- (sim.east -| pem.west);
-\draw[aux]  (pre.east) -- (pre.east -| pem.west);
 \node[draw=black!70, line width=0.6pt, rounded corners=1.5pt,
       rectangle split, rectangle split parts=4,
       rectangle split part fill={black!4,white,white,white},
-      text width=25mm, align=center, inner sep=2.5pt, anchor=west] (ctl)
-      at ($(pem.east |- out)+(7mm,0)$)
+      text width=24mm, align=center, inner sep=2.5pt, anchor=west] (ctl)
+      at ($(pem.east |- out)+(5mm,0)$)
   {\textbf{Controller}\\under test
    \nodepart{two}\ctrl{AEBcol}{AEB}
    \nodepart{three}\ctrl{ACCcol}{ACC}
-   \nodepart{four}\ctrl{ALKScol}{ALKS (R157)}};
+   \nodepart{four}\ctrl{ALKScol}{ALKS (R157)\rref{5}}};
 \draw[flow] (out.east) -- (out.east -| ctl.west);
-\coordinate (low) at ($(pem.south)+(0,-5mm)$);
+\coordinate (low) at ($(pem.south)+(0,-4mm)$);
 \draw[aux] (ctl.south) -- (ctl.south |- low) -- ($(low -| sim.west)+(-4mm,0)$)
            |- (sim.west);
 \node[lab, below=0.5mm] at (low) {brake, throttle and steering commands, every frame};
 \end{tikzpicture}}
-\captionof{figure}{The perception error model sits between the simulator and the
-controller under test. Speed passes through unchanged, and the class is logged for
-analysis but not sent to the controller.}
-\end{minipage}
-\end{center}
+
+\vspace{-0.6em}

@@ -1,10 +1,10 @@
-% Testing setup: fitted baseline, sweep, KPIs
-\begin{itemize}[topsep=0pt,itemsep=0.25em,leftmargin=1.2em]
-  \item \textbf{Errors from real data:} miss rate, range, lateral and size error fitted to
-        K-Radar\rref{1} drives for three detectors: L4DR (4D radar + lidar), ASF (camera +
-        4D radar + lidar) and PV-RCNN++ (lidar).
-  \item \textbf{One error at a time:} each type alone at 1, 2 and 4 times its fitted size.
-  \item \textbf{Two situations:} car-to-car rear-end (81 real TASC cases that AEB avoids without
-        errors, 51 Euro NCAP\rref{2} tests) and a crossing cyclist (36 Euro NCAP tests).
-  \item \textbf{KPIs:} crash rate, impact speed, minimum gap, minimum TTC.
-\end{itemize}
+% Testing setup: one labelled row per topic, with a little more air than the shared \topicrule
+\renewcommand{\topicrule}{\vspace{0.75em}{\color{ChalmersBlue!25}\hrule height 0.6pt}\vspace{0.9em}}
+\topic{Errors}{Lost target, wrong distance, wrong side position, wrong size.}
+\topicrule
+\topic{Sensor}{4D radar + lidar (L4DR), errors fitted to cars in real K-Radar\rref{1} drives.}
+\topicrule
+\topic{Method}{\textbf{One error at a time}, at its real size.}
+\topicrule
+\topic{Tests}{\textbf{Rear-end:} 81 cases, TASC crash data\rref{6},\\avoided without errors; 51 Euro NCAP\rref{2}.\\
+  \textbf{Crossing cyclist:} 36 Euro NCAP.}

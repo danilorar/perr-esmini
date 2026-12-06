@@ -349,3 +349,61 @@ Crash rate at 1x / 2x / 4x with the lost target gone:
 - ACC and ALKS speed up when the lead car disappears: in 29 of 30 ACC and 35 of 38 ALKS crashes at 1x the ego gained more
   than 1 km/h before impact. Many are in NCAP CCRs and CCRb, where the car waits behind a stopped target until 25 s, so
   these rates depend on how long the run lasts. Do not rank the controllers on them.
+
+Per situation (the poster grid, split after seeing the results; `experiments/plot_poster_figure.py`). HiDrive, L4DR, 1x,
+extra crashes per 1,000 runs against no error:
+
+| | CCRs | CCRm | CCRb | TASC car | Crossing |
+|---|---|---|---|---|---|
+| Detection, target gone | 67 | 39 | 22 | 36 | 53 |
+| Detection, target predicted | 0 | 0 | 17 | 20 | 0 |
+| Range | 0 | 0 | 0 | 11 | 31 |
+| Lateral | 0 | 0 | 0 | 0 | 8 |
+| Size | 0 | 0 | 0 | 0 | 3 |
+
+- Few crashes per cell (4 to 29 in the rear-end cells of the first row): do not rank the situations.
+- Range at 1x does not meet the rule above in either situation. Its rear-end crashes come from 2 of the 81 TASC cases, its
+  crossing crashes from 4 of 36 cases that HiDrive avoids by 2 to 12 cm without error.
+
+ACC and ALKS in crossing, written before the runs: first the 36 cases with sight and blind (as in the check table above).
+If a controller gives the same crashes and impact speeds with and without sight, it does not use the cyclist: no error
+runs, and it is reported as "does not react". Otherwise a new grid runs L4DR detection (predicted
+and gone), range, lateral and size at 1, 2 and 4 times, 5 seeds, with the crossing rule above.
+
+Results (2026-12-06, `a431eed` with local poster, docs and grid files; 0 of 2,736 runs failed):
+
+- ALKS does not react to the cyclist: it hits it in 36 of 36 cases at full speed, with sight and blind. No error runs.
+- ACC with sight crashes in 2 of 36, blind in 36 of 36. But **esmini's ACC sets its speed to 0 in one step when the gap is
+  below 1 m** (`ControllerACC.cpp`). In 14 of the 34 avoided cases it does so from more than 4.5 m/s, about the most a car
+  can stop from in 1 m at 10 m/s2. Counted as crashes, ACC crashes in 16 of 36. Never compare ACC with HiDrive here.
+- `sensor_breakdown_crossing_acc`, extra crashes per 1,000 runs at 1x / 2x / 4x, as simulated:
+
+| | Gone | Predicted | Range | Lateral | Size |
+|---|---|---|---|---|---|
+| ACC, L4DR, crossing | 50 / 139 / 222 | 0 / 0 / 0 | 0 / 11 / 67 | 0 / 0 / 6 | 0 / 0 / -28 |
+| Instant stops counted as crashes | 39 / 133 / 178 | 0 / 0 / 0 | 22 / 44 / 61 | 22 / 39 / 56 | 17 / 22 / 0 |
+
+  At 1x only the target gone has a 95% interval above 0, with either count.
+- The same instant stop in the rear-end ACC runs: none without error, or with range, lateral or size error at 1x. With
+  L4DR detection at 1x it saved 2 of 660 runs (predicted) and 21 of 660 (gone), so ACC would crash in 0.3% and 7.7%
+  instead of 0% and 4.5%. The ranking of the error types stays. ALKS never brakes harder than 8.4 m/s2.
+
+Confirmation of the poster grid, written before the runs: the five HiDrive L4DR 1x groups again with new seeds (10 to 19),
+`experiments/confirm_ccr.json` and `confirm_crossing.json`.
+Confirmed if, pooled over each situation, the target gone again adds crashes in all five, lateral and size add none in the
+rear-end situations, and range adds none in CCRs, CCRm and CCRb. Otherwise the poster text changes.
+
+Results (2026-12-06; 0 of 8,400 runs failed; `output/grids/confirm_ccr` and `confirm_crossing`). Crash rate in %, seeds 0 to 9
+/ seeds 10 to 19:
+
+| | CCRs | CCRm | CCRb | TASC car | Crossing |
+|---|---|---|---|---|---|
+| Detection, target gone | 6.7 / 6.0 | 3.9 / 2.8 | 2.2 / 3.9 | 3.6 / 3.3 | 66.4 / 67.2 |
+| Detection, target predicted | 0 / 0 | 0 / 0 | 1.7 / 3.3 | 2.0 / 2.8 | 61.1 / 61.1 |
+| Range | 0 / 0 | 0 / 0 | 0 / 0 | 1.1 / 1.2 | 64.2 / 66.4 |
+| Lateral | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0.1 | 61.9 / 62.2 |
+| Size | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 61.4 / 61.1 |
+
+Confirmed, except that lateral error now causes 1 crash in 1,320 rear-end runs, so "none" does not hold strictly. Prediction
+hardly helps in CCRb: the poster line "at most 2 added" was wrong with the new seeds and is replaced. The poster grid pools
+both sets of seeds.

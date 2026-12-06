@@ -1,66 +1,51 @@
-"""Poster figure: extra crashes per sensor error type at its K-Radar size (1x, L4DR), rear-end and crossing.
+"""Poster grid: AEB crashes per 100 runs, for each sensor error type (K-Radar size, L4DR) in each situation.
+
+The colour shows the crashes added against no error.
 
 Usage: python experiments/plot_poster_figure.py
-Reads output/grids/sensor_breakdown_*/results.csv (docs/EXPERIMENTS.md, "Sensor breakdown");
-writes poster/content-images/poster_results.png. Colours as in poster/aep-poster.tex.
+Reads output/grids/sensor_breakdown_*/results.csv and confirm_*/results.csv (docs/EXPERIMENTS.md, "Sensor breakdown");
+writes poster/parts/results_grid.tex, which poster/parts/results.tex draws.
 """
 from pathlib import Path
 
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
-CONTROLLERS = {'hidrive': ('AEB', '#D55E00'), 'acc': ('ACC', '#009E73'), 'alks_r157sm': ('ALKS', '#CC79A7')}
-# label, grid, error type
-BARS = [('Missed,\ntarget gone', 'vanish_', 'detection'), ('Missed,\nposition guessed', '', 'detection'),
-        ('Range', '', 'range'), ('Lateral', '', 'lateral'), ('Size', '', 'size')]
+SITUATIONS = [('ccr', 'ncap_ccrs'), ('ccr', 'ncap_ccrm'), ('ccr', 'ncap_ccrb'), ('ccr', 'tasc_car'), ('crossing', 'ncap_cb')]
+# label, grid prefix, error type. Forgotten: a lost target is gone (vanish), not predicted.
+ERRORS = [('Perfect sensor', '', None), ('Lost and forgotten', 'vanish_', 'detection'), ('Wrong distance', '', 'range'),
+          ('Wrong side position', '', 'lateral'), ('Wrong size', '', 'size')]
 
 
-def extra_crashes(grid, controller, kind):
-    """Mean over cases of crash rate minus crash rate without error, in points, with a 95% bootstrap interval."""
-    data = pd.read_csv(REPO / f'output/grids/sensor_breakdown_{grid}/results.csv')
+def load(name, cases):
+    data = pd.read_csv(REPO / f'output/grids/{name}/results.csv')
     if not data.status.isin(['completed', 'completed_with_warnings']).all():
-        raise ValueError(f'{grid}: failed runs')
-    data['hit'] = data.collision.astype(str).eq('True') * 100.0
-    rate = data.groupby(['group', 'scenario']).hit.mean()
-    change = (rate[f'{controller}_l4dr_{kind}_1x'] - rate[f'{controller}_none']).to_numpy()
-    means = change[np.random.default_rng(0).integers(0, len(change), (10000, len(change)))].mean(axis=1)
-    return change.mean(), *np.percentile(means, [2.5, 97.5])
+        raise ValueError(f'{name}: failed runs')
+    data = data[data.scenario.str.startswith(cases)]
+    return data.assign(hit=100.0 * data.collision.astype(str).eq('True'))
 
 
-def panel(ax, situation, controllers, title):
-    width = 0.27
-    for i, controller in enumerate(controllers):
-        name, colour = CONTROLLERS[controller]
-        for x, (_, variant, kind) in enumerate(BARS):
-            mean, low, high = extra_crashes(variant + situation, controller, kind)
-            print(f'{situation:9s}{name:5s}{variant}{kind:10s}{mean:6.2f} [{low:.2f}, {high:.2f}]')
-            at = x + (i - (len(controllers) - 1) / 2) * width
-            ax.bar(at, mean, width - 0.03, color=colour, label=name if x == 0 else None, zorder=3)
-            if high > low:
-                ax.plot([at, at], [low, high], color='#333333', lw=2, zorder=4)
-            ax.text(at, max(mean, high) + 0.25, f'{mean:.1f}' if abs(mean) >= 0.05 else '0', ha='center', va='bottom',
-                    fontsize=17, color='#333333')
-    ax.set_xticks(range(len(BARS)), [bar[0] for bar in BARS])
-    ax.set_ylim(0, 12)
-    ax.set_yticks([0, 5, 10])
-    ax.set_ylabel('Extra crashes\n(% points)')
-    ax.set_title(title, loc='left', fontweight='bold')
-    ax.grid(axis='y', alpha=0.25, zorder=0)
-    ax.spines[['top', 'right']].set_visible(False)
-    ax.tick_params(axis='x', length=0)
-    ax.legend(loc='upper right', ncols=3, frameon=False)
+def crash_rates(prefix, grid, cases, kind):
+    """Crashes per 100 runs: with this error (seeds 0 to 9 and 10 to 19 together), and without errors."""
+    first = load(f'sensor_breakdown_{prefix}{grid}', cases)
+    perfect = first[first.group == 'hidrive_none'].hit.mean()
+    if kind is None:
+        return perfect, perfect
+    second = load(f'confirm_{grid}', cases)
+    group = f'hidrive_l4dr_{kind}_1x'
+    return pd.concat([first[first.group == group], second[second.group == prefix + group]]).hit.mean(), perfect
 
 
 def main():
-    plt.rcParams.update({'font.size': 19, 'axes.titlesize': 21, 'axes.labelsize': 18})
-    figure, (top, bottom) = plt.subplots(2, 1, figsize=(12, 8), constrained_layout=True)
-    panel(top, 'ccr', list(CONTROLLERS), '(a) Rear-end: 0% crashes without errors')
-    panel(bottom, 'crossing', ['hidrive'], '(b) Crossing cyclist: 61% crashes without errors')
-    figure.savefig(REPO / 'poster/content-images/poster_results.png', dpi=160, facecolor='white')
+    lines = ['% Written by experiments/plot_poster_figure.py; do not edit.']
+    for row, (label, prefix, kind) in enumerate(ERRORS, 1):
+        lines.append(f'\\gridlabel{{{row}}}{{{label}}}')
+        for column, (grid, cases) in enumerate(SITUATIONS):
+            rate, perfect = crash_rates(prefix, grid, cases, kind)
+            lines.append(f'\\gridcell{{{column}}}{{{row}}}{{{round(rate)}}}{{{min(90, round(13 * (rate - perfect)))}}}')
+    text = '\n'.join(lines) + '\n'
+    (REPO / 'poster/parts/results_grid.tex').write_text(text, encoding='utf-8')
+    print(text)
 
 
 if __name__ == '__main__':

@@ -4,11 +4,13 @@
 % Compile with pdfLaTeX (Overleaf: default). Must stay on ONE page.
 
 % fontscale: smaller value = larger text (template default 0.292)
-\documentclass[a0paper,portrait,fontscale=0.285,keeplinks]{baposter}
+\documentclass[a0paper,portrait,fontscale=0.245,keeplinks]{baposter}
 \usepackage{relsize}
 \usepackage{url}
 \usepackage{epstopdf}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.94]{helvet}  % vector font: stays sharp at any print size
 \usepackage{multirow}
 \usepackage{booktabs}
 \usepackage{amssymb}
@@ -26,8 +28,8 @@
 
 % FONTS
 \renewcommand{\familydefault}{\sfdefault}
-\newcommand{\mytitlefont}{\fontfamily{cmss}\selectfont }
-\newcommand{\mytextfont}{\fontfamily{cmr}\selectfont }
+\newcommand{\mytitlefont}{\fontfamily{phv}\selectfont }
+\newcommand{\mytextfont}{\fontfamily{phv}\selectfont }
 
 % COLOURS
 \definecolor{ChalmersBlue}{HTML}{003050}
@@ -59,6 +61,12 @@
 \newcommand{\rref}[1]{\textsuperscript{[#1]}}
 \newcommand{\placeholder}[1]{{\color{black!50}[\textit{#1}]}}
 
+% Labelled rows (What we test, What we found)
+\newcommand{\topic}[2]{%
+  \noindent\begin{minipage}[t]{0.2\linewidth}\raggedright\textbf{\color{ChalmersBlue}#1}\end{minipage}\hfill
+  \begin{minipage}[t]{0.78\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\topicrule}{\vspace{0.35em}{\color{ChalmersBlue!25}\hrule height 0.6pt}\vspace{0.45em}}
+
 % COMMANDS
 \newcommand\thetitle{}\renewcommand\title[1]{\renewcommand\thetitle{#1}}
 \newcommand\thesubtitle{}\newcommand\subtitle[1]{\renewcommand\thesubtitle{#1}}
@@ -75,7 +83,7 @@
 \background{%
   \begin{tikzpicture}[remember picture,overlay]
     \fill[ChalmersBlue] (current page.north west) rectangle
-      ($(current page.north east)+(0,-\baposter@basemargin-0.093\textheight-\bandgap)$)
+      ($(current page.north east)+(0,-\baposter@basemargin-0.1\textheight-\bandgap)$)
       coordinate (bandSE);
     % TME180 banner text removed
   \end{tikzpicture}}
@@ -95,7 +103,7 @@
  headershape=roundedright,
  headershade=plain,
  background=user,
- headerheight=0.093\textheight}
+ headerheight=0.1\textheight}
 %%% Eye catcher (unused)
 {}
 %%% Title
@@ -105,8 +113,8 @@
 %%% Authors
 {
   \vspace{0.4em}
-  \textcolor{white}{\large \theauthor\\[0.2em]
-  \normalsize \thedepinfo\\
+  \textcolor{white}{\normalsize \theauthor\\[0.1em]
+  \small \thedepinfo\\
   Supervisors: \thesupervisors\\}
 }
 %%% Logo
@@ -119,37 +127,37 @@
 }
 
 %%% ---------------------------------------------------------------------
-\headerbox{\mytitlefont Why this matters}{name=pitch,column=0,span=2,row=0}{
+\headerbox{\mytitlefont\bfseries Why this matters}{name=pitch,column=0,span=2,row=0}{
   \mytextfont
   \input{parts/motivation}
 }
 
-\headerbox{\mytitlefont How it works}{name=method,column=0,span=2,below=pitch}{
+\headerbox{\mytitlefont\bfseries How it works}{name=method,column=0,span=2,below=pitch}{
   \mytextfont
   \input{parts/methods}
 }
 
 % References declared first so its coordinates exist when the other boxes reference it.
-\headerbox{\mytitlefont References}{name=refs,column=0,span=2,above=bottom}{
+\headerbox{\mytitlefont\bfseries References}{name=refs,column=0,span=2,above=bottom}{
   \mytextfont
   \input{parts/references}
 }
 
-% Left column top: What we test (~70% of left column).  height= fixes its size
+% Left column top: What we test (most of the left column).  height= fixes its size
 % to avoid a circular dependency with the box below it.
-\headerbox{\mytitlefont What we test}{name=setup,column=0,span=1,below=method,height=0.23}{
+\headerbox{\mytitlefont\bfseries What we test}{name=setup,column=0,span=1,below=method,height=0.228}{
   \mytextfont
   \input{parts/setup}
 }
 
 % Left column bottom: Who can use it, filling the space between setup and refs.
-\headerbox{\mytitlefont Who can use it}{name=use,column=0,span=1,below=setup,above=refs}{
+\headerbox{\mytitlefont\bfseries Who can use it}{name=use,column=0,span=1,below=setup,above=refs}{
   \mytextfont
   \input{parts/use}
 }
 
 % Right column: What we found, same total height as the two left-column boxes.
-\headerbox{\mytitlefont What we found}{name=results,column=1,span=1,below=method,above=refs}{
+\headerbox{\mytitlefont\bfseries What we found}{name=results,column=1,span=1,below=method,above=refs}{
   \mytextfont
   \input{parts/results}
 }
