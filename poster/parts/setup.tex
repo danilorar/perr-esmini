@@ -1,9 +1,10 @@
 % Testing setup: fitted baseline, sweep, KPIs
 \begin{itemize}[topsep=0pt,itemsep=0.25em,leftmargin=1.2em]
-  \item \textbf{Fitted baseline (not assumed):} error distributions calibrated from real
-        K-Radar\rref{1} 4D radar drives — miss rate, range, lateral and size error all
-        matched to measured data. Three detector profiles: ASF, PV-RCNN, L4DR.
-  \item \textbf{Sweep:} 9 error parameters, 101 TASC scenarios $\times$ 10 seeds.
-        Morris screening (global importance) $\to$ targeted fragility grids.
-  \item \textbf{KPIs:} collision rate (primary), impact speed $\Delta v$, minimum TTC.
+  \item \textbf{Errors from real data:} miss rate, range, lateral and size error fitted to
+        K-Radar\rref{1} drives for three detectors: L4DR (4D radar + lidar), ASF (camera +
+        4D radar + lidar) and PV-RCNN++ (lidar).
+  \item \textbf{One error at a time:} each type alone at 1, 2 and 4 times its fitted size.
+  \item \textbf{Two situations:} car-to-car rear-end (81 real TASC cases that AEB avoids without
+        errors, 51 Euro NCAP\rref{2} tests) and a crossing cyclist (36 Euro NCAP tests).
+  \item \textbf{KPIs:} crash rate, impact speed, minimum gap, minimum TTC.
 \end{itemize}

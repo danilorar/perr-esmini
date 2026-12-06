@@ -332,3 +332,20 @@ failed). Crash rate at 1x / 2x / 4x; no error: 0% rear-end, 61.1% crossing.
 Follow-up, written before its runs: `sensor_breakdown_vanish_ccr` and `sensor_breakdown_vanish_crossing` repeat the
 detection part with the lost target gone instead of predicted. Same rule. Predicted and gone are the best and worst case
 for a real tracker; report both.
+
+Results of the follow-up (2026-12-06, `7d9fac8`, only poster and docs files changed locally; 0 of 14,472 runs failed).
+Crash rate at 1x / 2x / 4x with the lost target gone:
+
+| | Rear-end (no error 0%) | Crossing (no error 61.1%) |
+|---|---|---|
+| HiDrive, L4DR | 3.8 / 6.3 / 11.3 | 66.4 / 70.3 / 78.9 |
+| HiDrive, ASF | 6.2 / 10.3 / 19.4 | 66.7 / 72.8 / 81.7 |
+| HiDrive, PV-RCNN++ | 12.7 / 24.1 / 45.9 | 67.2 / 78.9 / 85.6 |
+| ACC, L4DR | 4.5 / 6.7 / 13.3 | not run |
+| ALKS, L4DR | 5.8 / 10.3 / 18.3 | not run |
+
+- Rule: detection matters at every level, for every controller and detector, in both situations (crossing at 1x: +2.8 to
+  +3.1 km/h mean impact speed). It is the most dangerous type in both situations once a lost target is gone.
+- ACC and ALKS speed up when the lead car disappears: in 29 of 30 ACC and 35 of 38 ALKS crashes at 1x the ego gained more
+  than 1 km/h before impact. Many are in NCAP CCRs and CCRb, where the car waits behind a stopped target until 25 s, so
+  these rates depend on how long the run lasts. Do not rank the controllers on them.
