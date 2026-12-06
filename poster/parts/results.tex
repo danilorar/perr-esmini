@@ -1,9 +1,13 @@
-% Placeholder — results figure / content to be finalised
+% What we found — figure + bullets
 \begin{center}
-\begin{tikzpicture}
-  \fill[ChalmersBlue!5] (0,0) rectangle (\linewidth,0.55\linewidth);
-  \draw[ChalmersBlue!30, dashed, line width=1.2pt] (0,0) rectangle (\linewidth,0.55\linewidth);
-  \node[align=center, text=ChalmersBlue!60, font=\normalsize\itshape]
-    at (0.5\linewidth, 0.275\linewidth) {Results figure\\(to be finalised)};
-\end{tikzpicture}
+\includegraphics[width=\linewidth]{content-images/poster_results.png}
 \end{center}
+\begin{itemize}[topsep=0.2em,itemsep=0.2em]
+  \item \textbf{Range errors dominate:} all other error types have negligible effect
+        ($\mu^*\!\approx\!0$ for detection gaps, size, and angle).
+  \item \ctrl{AEBcol}{AEB} fails beyond \textbf{5\,m} range offset;
+        \ctrl{ACCcol}{ACC} beyond \textbf{10\,m}; both reach 100\,\% collision.
+        Under the K-Radar fitted baseline: AEB~\textbf{7.4\%}, ACC~\textbf{0.2\%} (vs.\ 0\% without errors).
+  \item \ctrl{ALKScol}{ALKS} stays at \textbf{0\,\%} in every condition.
+        Robustness is a design property, not a sensor question.
+\end{itemize}
