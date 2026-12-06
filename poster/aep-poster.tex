@@ -40,8 +40,11 @@
 \colorlet{waspgrey}{ChalmersGrey}
 \colorlet{Navy}{ChalmersBlue}
 
-% Orange always means "target lost" (same HEX code in experiments/plot_poster_figure.py; Okabe-Ito, colour-blind safe).
-\definecolor{Lost}{HTML}{D55E00}
+% One colour per controller (Okabe-Ito, colour-blind safe).
+\definecolor{AEBcol}{HTML}{D55E00}
+\definecolor{ACCcol}{HTML}{009E73}
+\definecolor{ALKScol}{HTML}{CC79A7}
+\newcommand{\ctrl}[2]{\textcolor{#1}{\rule{0.55em}{0.55em}}\,#2}
 
 % LIST SETTINGS
 \setlist{itemsep=.1em, leftmargin=1em}
@@ -78,7 +81,6 @@
     \fill[ChalmersBlue] (current page.north west) rectangle
       ($(current page.north east)+(0,-\baposter@basemargin-0.1\textheight-\bandgap)$)
       coordinate (bandSE);
-    \fill[Lost] (bandSE) rectangle ($(bandSE -| current page.west)+(0,-1.2mm)$);
   \end{tikzpicture}}
 \makeatother
 
@@ -121,34 +123,34 @@
 }
 
 %%% ---------------------------------------------------------------------
-\headerbox{\mytitlefont\bfseries Why this matters}{name=pitch,column=0,span=2,row=0}{
+\headerbox{\mytitlefont\large\bfseries Why this matters}{name=pitch,column=0,span=2,row=0}{
   \mytextfont
   \input{parts/motivation}
 }
 
-\headerbox{\mytitlefont\bfseries How it works}{name=method,column=0,span=2,below=pitch}{
+\headerbox{\mytitlefont\large\bfseries How it works}{name=method,column=0,span=2,below=pitch}{
   \mytextfont
   \input{parts/methods}
 }
 
 % References declared first so its coordinates exist when the other boxes reference it.
-\headerbox{\mytitlefont\bfseries References}{name=refs,column=0,span=2,above=bottom}{
+\headerbox{\mytitlefont\large\bfseries References}{name=refs,column=0,span=2,above=bottom}{
   \mytextfont
   \input{parts/references}
 }
 
 % Left column: What we test above Who can use it. Right column: What we found.
-\headerbox{\mytitlefont\bfseries What we found}{name=results,column=1,span=1,below=method,above=refs}{
+\headerbox{\mytitlefont\large\bfseries What we found}{name=results,column=1,span=1,below=method,above=refs}{
   \mytextfont
   \input{parts/results}
 }
 
-\headerbox{\mytitlefont\bfseries What we test}{name=setup,column=0,span=1,below=method}{
+\headerbox{\mytitlefont\large\bfseries What we test}{name=setup,column=0,span=1,below=method}{
   \mytextfont
   \input{parts/setup}
 }
 
-\headerbox{\mytitlefont\bfseries Who can use it}{name=use,column=0,span=1,below=setup,above=refs}{
+\headerbox{\mytitlefont\large\bfseries Who can use it}{name=use,column=0,span=1,below=setup,above=refs}{
   \mytextfont
   \input{parts/use}
 }
