@@ -35,7 +35,7 @@ PARAM_NAMES = [
     'length_sigma_ref',
     'lost_target',
 ]
-CONTROLLERS = ['hidrive', 'acc', 'alks_r157sm', 'ece_alks_refdriver']
+CONTROLLERS = ['hidrive', 'acc', 'alks_r157sm']  # ECE excluded: always crashes, EEs are all zero
 N_TRAJ = 10
 D = 9
 N_STEPS = D + 1   # steps per trajectory = 10
