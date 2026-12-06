@@ -222,7 +222,7 @@ def main():
         'axes.facecolor':       'white',
     })
 
-    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(26, 4.5),
+    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(13, 9),
                                       constrained_layout=True)
 
     panel_sensitivity(ax_a, morris_rows)
