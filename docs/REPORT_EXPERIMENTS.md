@@ -214,10 +214,18 @@ These are architectural differences, not sensor quality differences.
 | OAT sanity (540 runs) | `done` — `output/grids/oat_sanity/` |
 | OAT extended (4,040 runs, spread_scale + miss_rate) | `done` — `output/grids/oat_extended/` |
 | OAT offset (2,020 runs, offset_m) | `done` — `output/grids/oat_offset/` |
-| Morris screening (40,400 runs) | `planned` |
-| Fragility — miss rate (20,200 runs) | `planned` |
-| Fragility — offset (20,200 runs) | `planned` |
-| Fragility — lost_target (8,080 runs) | `planned` |
+| Morris screening (40,400 runs) | `done` — `output/grids/morris_screening/` |
+| Fragility — miss rate (15,150 runs) | `done` — `output/grids/fragility_miss_rate/` |
+| Fragility — offset (15,150 runs) | `done` — `output/grids/fragility_offset/` |
+| Fragility — lost_target (6,060 runs) | `done` — `output/grids/fragility_lost_target/` |
+
+**Key findings (Exp 3):**
+- `offset_m` dominates: HiDrive collapses at 5m, ACC at 10m, ALKS flat at 0% across all offsets
+- Miss rate degrades HiDrive gradually (8%→28% over 0–50%); ACC unaffected by miss rate alone
+- `lost_target` mode has small effect at K-Radar baseline miss rate (12.1%) — effect is conditional on high miss rate (confirmed by Morris σ/μ* = 2.4–2.6)
+- ALKS: μ* = 0 for all 9 parameters — architecturally robust, confirmed globally by Morris
+- Morris output: `output/grids/morris_screening/morris_indices.csv`, plots `morris_scatter_cr.png`, `morris_bar_cr.png`
+- Fragility plot: `output/fragility_curves.png`
 
 ---
 
