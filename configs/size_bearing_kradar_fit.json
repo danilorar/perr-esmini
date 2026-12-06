@@ -1,0 +1,2 @@
+{"scenario": "gidas_1549178", "seed": 1,
+ "errors": [{"type": "size_bearing", "length_mu": [-0.00282, 0, 0, 0], "length_sigma_ref": 0.07826, "width_mu": [0.01503, 0, 0, 0], "width_sigma_ref": 0.10392, "correlation_time_s": 12.03, "length_width_correlation": 0.565, "keep": "near_end", "range_coupling": "none", "parameter_source": "K-Radar ASF, lead Sedans, test frames, corrected tables: lead_size of Aron-dev pipeline/fit_kradar.py (befd07f), reproduced. Constant length; constant width. Tau from the length, white part folded into the OU part."}]}
