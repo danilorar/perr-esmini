@@ -1,19 +1,12 @@
-% References with QR codes (scan to open); titles are clickable links
+% References (plain numbered list; no QR codes)
 \footnotesize
-\newcommand{\refrow}[3]{%
-  \noindent\parbox[c]{0.06\linewidth}{[#1]}%
-  \parbox[c]{0.11\linewidth}{\centering #2}%
-  \hspace{0.02\linewidth}%
-  \parbox[c]{0.81\linewidth}{\raggedright #3}\par\vspace{0.05em}}
-
-\refrow{1}{\qrcode[height=0.65cm]{https://arxiv.org/abs/2206.08171}}
-  {D.-H. Paek et al. \href{https://arxiv.org/abs/2206.08171}{K-Radar: 4D radar object detection in various weather
-   conditions}. NeurIPS D\&B, 2022.}
-\refrow{2}{\qrcode[height=0.65cm]{https://github.com/vectorgrp/OSC-NCAP-scenarios}}
-  {Vector. \href{https://github.com/vectorgrp/OSC-NCAP-scenarios}{OSC-NCAP-scenarios} (OpenSCENARIO XML).}
-\refrow{3}{\qrcode[height=0.65cm]{https://github.com/esmini/esmini}}
-  {\href{https://github.com/esmini/esmini}{esmini: Environment Simulator Minimalistic}.}
-\refrow{4}{\qrcode[height=0.65cm]{https://sensiperception.org/}}
-  {\href{https://sensiperception.org/}{SENSI project: how far can we trust what a vehicle perceives?}}
-\refrow{5}{\mbox{}}
-  {UN Regulation No.~157 (ALKS). UNECE, 2021.}
+\begin{enumerate}[topsep=0pt,itemsep=0.15em,leftmargin=1.5em]
+  \item D.-H. Paek et al. \href{https://arxiv.org/abs/2206.08171}{K-Radar: 4D radar object
+        detection in various weather conditions}. NeurIPS D\&B, 2022.
+  \item Vector. \href{https://github.com/vectorgrp/OSC-NCAP-scenarios}{OSC-NCAP-scenarios}
+        (OpenSCENARIO XML).
+  \item \href{https://github.com/esmini/esmini}{esmini: Environment Simulator Minimalistic}.
+  \item \href{https://sensiperception.org/}{SENSI project: how far can we trust what a vehicle
+        perceives?}
+  \item UN Regulation No.~157 (ALKS). UNECE, 2021.
+\end{enumerate}

@@ -130,23 +130,22 @@
   \input{parts/methods}
 }
 
-% Bottom row anchored to the page bottom (fixed height).
-% row=0.84 leaves ~27% of page height for "What we found".
-\headerbox{\mytitlefont Who can use it}{name=use,column=0,span=1,row=0.87,above=bottom}{
+% "What we found" has a fixed height so the bottom row starts at a predictable y.
+% height=0.22 is a fraction of colheight; adjust if content overflows.
+\headerbox{\mytitlefont What we found}{name=results,column=0,span=2,below=method,height=0.22}{
+  \mytextfont
+  \input{parts/results}
+}
+
+% Three-box bottom row: all use below=results so they start at the same y level.
+\headerbox{\mytitlefont Who can use it}{name=use,column=0,span=1,below=results,above=bottom}{
   \mytextfont
   \input{parts/use}
 }
 
-\headerbox{\mytitlefont References}{headerColorOne=wasp_banner_dark, borderColor=wasp_banner_dark,
-  name=refs,column=1,span=1,row=0.87,above=bottom}{
+\headerbox{\mytitlefont What we test}{name=setup,column=1,span=1,below=results,above=bottom}{
   \mytextfont
-  \input{parts/references}
-}
-
-% "What we found" spans the full width between "How it works" and the bottom row.
-\headerbox{\mytitlefont What we found}{name=results,column=0,span=2,below=method,above=use}{
-  \mytextfont
-  \input{parts/results}
+  \input{parts/setup}
 }
 
 \end{poster}
