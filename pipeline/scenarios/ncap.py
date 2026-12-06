@@ -4,7 +4,8 @@ The NCAP files in data/ncap/OpenSCENARIO/NCAP/CA-FC_2026/ are parametric base fi
 SingleExecution file is a ParameterValueDistribution that sets one concrete parameter point.
 import_ncap() merges the two: loads the base file, applies the parameter overrides, then:
 - adds an ObjectController/Controller element to the Ego ScenarioObject (required by write_scene());
-- adds an ActivateControllerAction in the Ego Init Private block;
+- adds an ActivateControllerAction in the Ego Init Private block, in its own PrivateAction;
+- removes the stop conditions in EARLY_STOPS;
 - appends a SimulationTimeCondition ConditionGroup to the StopTrigger (the existing stop
   conditions, which use VariableCondition, are preserved alongside the time limit);
 - copies the xodr to target/<key>.xodr and sets LogicFile filepath to <key>.xodr;
@@ -22,27 +23,39 @@ NCAP_DATA = Path(__file__).resolve().parent.parent.parent / 'data' / 'ncap' / 'O
 SINGLE = NCAP_DATA / 'CA-FC_2026' / 'Variations' / 'SingleExecution'
 
 CONTROLLER = 'HiDriveController'
-# mode=normal: HiDrive actively drives to setSpeed (injected per-scenario).
-# TASC scenarios use mode=additive because their trajectory prescribes the speed;
-# NCAP scenarios have no trajectory, so only normal mode produces a moving ego.
-PROPERTIES = (('timeGap', '1.0'), ('mode', 'normal'), ('ADF_enabled', 'true'), ('Speed_limit', '100'))
-STOP_TIME_S = '15.0'
+# As in the TASC files: the car keeps the speed of the scenario until the AEB brakes. mode=normal would add HiDrive's
+# own distance keeping, which brakes seconds earlier.
+PROPERTIES = (('timeGap', '1.0'), ('mode', 'additive'), ('ADF_enabled', 'true'), ('Speed_limit', '100'))
+STOP_TIME_S = '25.0'
+# Stop conditions that end a run while the target can still brake or be hit, e.g. after an early false braking.
+EARLY_STOPS = {'StopWhenBelowTargetSpeed', 'StopPastTarget', 'StopAtSameSpeed'}
 
-# (key, title, group, single_execution_file)
-# All ego objects are named 'Ego' in the NCAP CA-FC 2026 scenarios.
-SCENARIOS = [
-    ('ncap_ccrs_50',  'NCAP CCRs 50 kph',  'ncap_ccr',    'CCRs_50kph.xosc'),
-    ('ncap_ccrb_50',  'NCAP CCRb 50 kph',  'ncap_ccr',    'CCRb_50kph.xosc'),
-    ('ncap_ccrm_50',  'NCAP CCRm 50 kph',  'ncap_ccr',    'CCRm_50kph.xosc'),
-    ('ncap_cbna_50',  'NCAP CBNA 50 kph',      'ncap_vru_cb', 'CBNA_50_50kph.xosc'),
-    ('ncap_cbnao_50', 'NCAP CBNAO 50 kph',     'ncap_vru_cb', 'CBNAO_50_50kph.xosc'),
-    ('ncap_cbfa_50',  'NCAP CBFA 50 kph',      'ncap_vru_cb', 'CBFA_50_50kph.xosc'),
-    ('ncap_cbla_50',  'NCAP CBLA 50 kph',      'ncap_vru_cb', 'CBLA_50_50kph.xosc'),
-    ('ncap_ccftap',   'NCAP CCFtap 10/30 kph', 'ncap_ccf',    'CCFtap_10kph_30kph.xosc'),
+# Euro NCAP CA-FC 2026 standard range (Variations/StandardRange), speeds up to 80 kph:
+# (name, group, single execution file, ego speeds in kph, impact locations in % of the ego width)
+MATRIX = [
+    ('ccrs', 'ncap_ccr', 'CCRs_50kph.xosc', range(10, 51, 10), (25, 50, 75)),
+    ('ccrm', 'ncap_ccr', 'CCRm_50kph.xosc', range(30, 81, 10), (25, 50, 75)),
+    ('ccrb', 'ncap_ccr', 'CCRb_50kph.xosc', range(30, 81, 10), (25, 50, 75)),
+    ('cbna', 'ncap_vru_cb', 'CBNA_50_50kph.xosc', range(10, 61, 10), (50, 75)),
+    ('cbnao', 'ncap_vru_cb', 'CBNAO_50_50kph.xosc', range(10, 61, 10), (50, 75)),
+    ('cbfa', 'ncap_vru_cb', 'CBFA_50_50kph.xosc', range(10, 61, 10), (25, 50)),
+    ('cbla', 'ncap_vru_cbla', 'CBLA_50_50kph.xosc', range(20, 61, 10), (50,)),
 ]
 
 
-def _resolve_base(xosc_path):
+def matrix():
+    """(key, title, group, file, parameter overrides) of every case."""
+    for name, group, file, speeds, impacts in MATRIX:
+        for speed in speeds:
+            for impact in impacts:
+                values = {'Ego_speed_kph': speed, 'ImpactLocation': impact}
+                if name == 'ccrb':
+                    values['Target_init_speed_kph'] = speed  # the lead drives at the ego's speed until it brakes
+                yield (f'ncap_{name}_v{speed}_i{impact}', f'NCAP {name.upper()} {speed} kph, impact at {impact}%', group,
+                       SINGLE / file, values)
+
+
+def _resolve_base(xosc_path, values=None):
     """Return (root, base_dir): if xosc is a ParameterValueDistribution, load the base scenario
     and apply the parameter overrides; otherwise return the scenario as-is.
 
@@ -75,49 +88,37 @@ def _resolve_base(xosc_path):
         for assignment in multi.findall('.//ParameterAssignment'):
             overrides[assignment.get('parameterRef')] = assignment.get('value')
 
+    overrides.update({name: str(value) for name, value in (values or {}).items()})
     # Apply overrides to ParameterDeclarations
     for decl in base_root.findall('./ParameterDeclarations/ParameterDeclaration'):
         param_name = decl.get('name')
         if param_name in overrides:
-            decl.set('value', overrides[param_name])
+            decl.set('value', overrides.pop(param_name))
+    if set(overrides) & set(values or {}):
+        raise ValueError(f'{base_path.name}: no parameter {sorted(overrides)}')
 
     return base_root, base_path.parent
 
 
-def _add_controller(root, ego='Ego', ego_speed_kph=None):
-    """Add ObjectController and ActivateControllerAction to the ego, same as tasc.py.
-
-    ego_speed_kph: when provided, injects a setSpeed property (m/s) so HiDrive knows its
-    cruise target.  NCAP scenarios have no trajectory, so without setSpeed HiDrive defaults
-    to 0 m/s and the ego never moves.
-    """
+def _add_controller(root, ego='Ego'):
+    """Add the ObjectController, and an ActivateControllerAction in its own PrivateAction (see separate_activation)."""
     item = root.find(f'./Entities/ScenarioObject[@name="{ego}"]')
-    if item is None:
-        raise ValueError(f'Ego entity {ego!r} not found in Entities.')
     if item.find('ObjectController') is None:
         controller = ET.SubElement(ET.SubElement(item, 'ObjectController'), 'Controller', name=CONTROLLER)
         properties = ET.SubElement(controller, 'Properties')
         for name, value in PROPERTIES:
             ET.SubElement(properties, 'Property', name=name, value=value)
-        if ego_speed_kph is not None:
-            ET.SubElement(properties, 'Property', name='setSpeed',
-                          value=str(round(ego_speed_kph / 3.6, 4)))
-
     private = root.find(f'./Storyboard/Init/Actions/Private[@entityRef="{ego}"]')
-    if private is None:
-        return  # no Init Private for ego — unusual, skip
     if private.find('.//ActivateControllerAction') is None:
-        holder = next(
-            (action for action in private.findall('PrivateAction')
-             if action.find('LongitudinalAction') is not None),
-            None,
-        )
-        if holder is None:
-            holder = ET.SubElement(private, 'PrivateAction')
-        ET.SubElement(
-            ET.SubElement(holder, 'ControllerAction'),
-            'ActivateControllerAction', longitudinal='true', lateral='true',
-        )
+        ET.SubElement(ET.SubElement(ET.SubElement(private, 'PrivateAction'), 'ControllerAction'),
+                      'ActivateControllerAction', longitudinal='true', lateral='true')
+
+
+def _drop_early_stops(root):
+    stop = root.find('./Storyboard/StopTrigger')
+    for group in stop.findall('ConditionGroup'):
+        if any(condition.get('name') in EARLY_STOPS for condition in group):
+            stop.remove(group)
 
 
 def _add_time_stop(root, value=STOP_TIME_S):
@@ -141,8 +142,7 @@ def _add_time_stop(root, value=STOP_TIME_S):
 def import_ncap(files=None, target=None):
     """Import NCAP scenarios into *target* (default: pipeline/scenarios/imported/).
 
-    *files* is a list of (key, title, group, xosc_path) tuples.  When omitted the standard
-    7 CA-FC 2026 single-execution scenarios are imported.
+    *files* is a list of (key, title, group, xosc_path, overrides) tuples; when omitted, matrix().
     """
     from . import LOCAL
 
@@ -152,17 +152,14 @@ def import_ncap(files=None, target=None):
     target.mkdir(parents=True, exist_ok=True)
 
     if files is None:
-        files = [(key, title, group, SINGLE / fname) for key, title, group, fname in SCENARIOS]
+        files = list(matrix())
 
     registry_path = target / 'scenarios.json'
     registry = {k: v for k, v in (read_json(registry_path) if registry_path.is_file() else {}).items()
                 if not k.startswith('ncap_')}
 
-    for key, title, group, xosc_path in files:
-        xosc_path = Path(xosc_path)
-        print(f'  importing {key} from {xosc_path.name} …', flush=True)
-
-        root, base_dir = _resolve_base(xosc_path)
+    for key, title, group, xosc_path, values in files:
+        root, base_dir = _resolve_base(xosc_path, values)
 
         ego = 'Ego'
         names = [obj.get('name') for obj in root.findall('./Entities/ScenarioObject')]
@@ -171,15 +168,8 @@ def import_ncap(files=None, target=None):
         if len(names) < 2:
             raise ValueError(f'{key}: needs at least 2 objects, found {names}.')
 
-        ego_speed_kph = None
-        for decl in root.findall('./ParameterDeclarations/ParameterDeclaration'):
-            if decl.get('name') == 'Ego_speed_kph':
-                try:
-                    ego_speed_kph = float(decl.get('value', '0'))
-                except ValueError:
-                    pass
-
-        _add_controller(root, ego, ego_speed_kph=ego_speed_kph)
+        _add_controller(root, ego)
+        _drop_early_stops(root)
         _add_time_stop(root)
 
         # Fix xodr: resolve relative path, copy to target, update LogicFile

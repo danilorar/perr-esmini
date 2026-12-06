@@ -84,6 +84,32 @@ class ScenarioTests(unittest.TestCase):
         self.assertNotIn('timeGap', properties)
 
 
+class StartSpeedTests(unittest.TestCase):
+    """esmini keeps only the last action of a PrivateAction, so an activation next to a SpeedAction drops the speed."""
+    def scene(self, key, controller):
+        if key not in scenarios.known():
+            self.skipTest(f'{key} is not imported')
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'scene.xosc'
+            scenarios.get(key).write_scene(path, controllers.get(controller))
+            root = ET.parse(path).getroot()
+        return root.find(f'./Storyboard/Init/Actions/Private[@entityRef="{scenarios.get(key).ego}"]')
+
+    def test_driving_controllers_start_at_the_recorded_speed(self):
+        for controller in ('acc', 'alks_r157sm'):
+            private = self.scene('tasc_car_1549178', controller)
+            self.assertTrue(all(len(action) == 1 for action in private.findall('PrivateAction')))
+            self.assertAlmostEqual(float(private.find('.//AbsoluteTargetSpeed').get('value')) * 3.6, 47.35, delta=0.1)
+            self.assertIsNotNone(private.findall('PrivateAction')[-1].find('ControllerAction'))
+
+    def test_hidrive_tasc_scene_is_left_alone(self):
+        self.assertEqual(float(self.scene('tasc_car_1549178', 'hidrive').find('.//AbsoluteTargetSpeed').get('value')), 0.0)
+
+    def test_ncap_keeps_its_start_speed(self):
+        private = self.scene('ncap_ccrs_v50_i50', 'hidrive')
+        self.assertTrue(all(len(action) == 1 for action in private.findall('PrivateAction')))
+
+
 def canonical(path):
     """A scenario file as comparable bytes: no whitespace, no road path."""
     root = ET.parse(path).getroot()

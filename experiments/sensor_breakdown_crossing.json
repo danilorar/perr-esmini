@@ -1,0 +1,1738 @@
+{
+ "name": "sensor_breakdown_crossing",
+ "description": "As sensor_breakdown_ccr, HiDrive, bicycle crossing (Euro NCAP CBNA, CBFA, CBNAO without occlusion).",
+ "scenarios": [
+  "ncap_cbna_*",
+  "ncap_cbnao_*",
+  "ncap_cbfa_*"
+ ],
+ "groups": [
+  {
+   "name": "hidrive_none",
+   "set": {
+    "controller": "hidrive",
+    "errors": []
+   },
+   "seeds": 1
+  },
+  {
+   "name": "hidrive_l4dr_detection_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.023833485881825756,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0037699204134444887,
+      "angle_slope_per_deg": 0.006603812409854626,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 1.0
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_detection_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.04766697176365151,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.007539840826888977,
+      "angle_slope_per_deg": 0.013207624819709251,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 2.0
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_detection_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.09533394352730303,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.015079681653777955,
+      "angle_slope_per_deg": 0.026415249639418503,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 4.0
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_range_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 1.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_range_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 2.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_range_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 4.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_lateral_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 1.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_lateral_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 2.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_lateral_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 4.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_size_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       0.00945815660629795,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.073937871909008,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.020455649050897647,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.09807253554876116,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 8.736448922220287,
+      "length_width_correlation": 0.5788499253510194
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_size_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       0.00945815660629795,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.147875743818016,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.020455649050897647,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.19614507109752233,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 8.736448922220287,
+      "length_width_correlation": 0.5788499253510194
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_size_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       0.00945815660629795,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.295751487636032,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.020455649050897647,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.39229014219504466,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 8.736448922220287,
+      "length_width_correlation": 0.5788499253510194
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_all_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.023833485881825756,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0037699204134444887,
+      "angle_slope_per_deg": 0.006603812409854626,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 1.0
+     },
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       0.00945815660629795,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.073937871909008,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.020455649050897647,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.09807253554876116,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 8.736448922220287,
+      "length_width_correlation": 0.5788499253510194
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_all_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.04766697176365151,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.007539840826888977,
+      "angle_slope_per_deg": 0.013207624819709251,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 2.0
+     },
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       0.00945815660629795,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.147875743818016,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.020455649050897647,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.19614507109752233,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 8.736448922220287,
+      "length_width_correlation": 0.5788499253510194
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_l4dr_all_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.09533394352730303,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.015079681653777955,
+      "angle_slope_per_deg": 0.026415249639418503,
+      "miss_mean_s": 0.7265129008213163,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.01046418628451714,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "l4dr",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 4.0
+     },
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       0.00945815660629795,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.295751487636032,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.020455649050897647,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.39229014219504466,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 8.736448922220287,
+      "length_width_correlation": 0.5788499253510194
+     }
+    ]
+   },
+   "seeds": 10
+  },
+  {
+   "name": "hidrive_asf_detection_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.049912435221420484,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.004794967007385751,
+      "angle_slope_per_deg": 0.008714584530144903,
+      "miss_mean_s": 0.6470890770341654,
+      "recovery_range_decay_per_m": 0.00688293604190034,
+      "recovery_angle_decay_per_deg": 0.015292910532573343,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 1.0
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_detection_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.09982487044284097,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.009589934014771501,
+      "angle_slope_per_deg": 0.017429169060289806,
+      "miss_mean_s": 0.6470890770341654,
+      "recovery_range_decay_per_m": 0.00688293604190034,
+      "recovery_angle_decay_per_deg": 0.015292910532573343,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 2.0
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_detection_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.19964974088568194,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.019179868029543003,
+      "angle_slope_per_deg": 0.03485833812057961,
+      "miss_mean_s": 0.6470890770341654,
+      "recovery_range_decay_per_m": 0.00688293604190034,
+      "recovery_angle_decay_per_deg": 0.015292910532573343,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 4.0
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_range_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 1.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_range_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 2.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_range_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 4.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_lateral_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 1.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_lateral_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 2.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_lateral_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 4.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_size_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.00282020064703381,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.07826217473793448,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.015029135867718734,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.10392344383251147,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 12.02935951667177,
+      "length_width_correlation": 0.5653097561646354
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_size_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.00282020064703381,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.15652434947586896,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.015029135867718734,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.20784688766502293,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 12.02935951667177,
+      "length_width_correlation": 0.5653097561646354
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_size_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.00282020064703381,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.3130486989517379,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.015029135867718734,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.41569377533004587,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 12.02935951667177,
+      "length_width_correlation": 0.5653097561646354
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_all_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.049912435221420484,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.004794967007385751,
+      "angle_slope_per_deg": 0.008714584530144903,
+      "miss_mean_s": 0.6470890770341654,
+      "recovery_range_decay_per_m": 0.00688293604190034,
+      "recovery_angle_decay_per_deg": 0.015292910532573343,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 1.0
+     },
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.00282020064703381,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.07826217473793448,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.015029135867718734,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.10392344383251147,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 12.02935951667177,
+      "length_width_correlation": 0.5653097561646354
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_all_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.09982487044284097,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.009589934014771501,
+      "angle_slope_per_deg": 0.017429169060289806,
+      "miss_mean_s": 0.6470890770341654,
+      "recovery_range_decay_per_m": 0.00688293604190034,
+      "recovery_angle_decay_per_deg": 0.015292910532573343,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 2.0
+     },
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.00282020064703381,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.15652434947586896,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.015029135867718734,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.20784688766502293,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 12.02935951667177,
+      "length_width_correlation": 0.5653097561646354
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_asf_all_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.19964974088568194,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.019179868029543003,
+      "angle_slope_per_deg": 0.03485833812057961,
+      "miss_mean_s": 0.6470890770341654,
+      "recovery_range_decay_per_m": 0.00688293604190034,
+      "recovery_angle_decay_per_deg": 0.015292910532573343,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "asf",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 4.0
+     },
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.00282020064703381,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.3130486989517379,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.015029135867718734,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.41569377533004587,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 12.02935951667177,
+      "length_width_correlation": 0.5653097561646354
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_detection_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.12121341349296892,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0021315402580081052,
+      "angle_slope_per_deg": 0.005745856346974523,
+      "miss_mean_s": 0.7959678510910106,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.010398870988912064,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 1.0
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_detection_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.24242682698593784,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0042630805160162105,
+      "angle_slope_per_deg": 0.011491712693949045,
+      "miss_mean_s": 0.7959678510910106,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.010398870988912064,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 2.0
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_detection_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.4848536539718757,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.008526161032032421,
+      "angle_slope_per_deg": 0.02298342538789809,
+      "miss_mean_s": 0.7959678510910106,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.010398870988912064,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 4.0
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_range_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 1.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_range_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 2.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_range_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": false,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 4.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_lateral_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 1.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_lateral_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 2.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_lateral_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "fitted",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": false,
+      "spread_scale": 4.0,
+      "misses": false
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_size_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.006757234240523495,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.08235932154576717,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.01710359605464916,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.10561710634255134,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 10.978793832202644,
+      "length_width_correlation": 0.47674044760455253
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_size_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.006757234240523495,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.16471864309153433,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.01710359605464916,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.21123421268510267,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 10.978793832202644,
+      "length_width_correlation": 0.47674044760455253
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_size_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.006757234240523495,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.32943728618306867,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.01710359605464916,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.42246842537020535,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 10.978793832202644,
+      "length_width_correlation": 0.47674044760455253
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_all_1x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.12121341349296892,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0021315402580081052,
+      "angle_slope_per_deg": 0.005745856346974523,
+      "miss_mean_s": 0.7959678510910106,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.010398870988912064,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 1.0
+     },
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.006757234240523495,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.08235932154576717,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.01710359605464916,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.10561710634255134,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 10.978793832202644,
+      "length_width_correlation": 0.47674044760455253
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_all_2x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.24242682698593784,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0042630805160162105,
+      "angle_slope_per_deg": 0.011491712693949045,
+      "miss_mean_s": 0.7959678510910106,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.010398870988912064,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 2.0
+     },
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.006757234240523495,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.16471864309153433,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.01710359605464916,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.21123421268510267,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 10.978793832202644,
+      "length_width_correlation": 0.47674044760455253
+     }
+    ]
+   },
+   "seeds": 5
+  },
+  {
+   "name": "hidrive_pvrcnn_all_4x",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_v1",
+      "base_miss_rate": 0.4848536539718757,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.008526161032032421,
+      "angle_slope_per_deg": 0.02298342538789809,
+      "miss_mean_s": 0.7959678510910106,
+      "recovery_range_decay_per_m": 0.0,
+      "recovery_angle_decay_per_deg": 0.010398870988912064,
+      "sensor_period_s": 0.1
+     },
+     {
+      "type": "fitted",
+      "profile": "pvrcnn",
+      "condition": "range",
+      "misses_from": "earlier_plugin",
+      "lateral_error": true,
+      "angle_factor": true,
+      "lost_target": "predict",
+      "lost_target_motion": "frozen",
+      "lost_target_distance": "frozen_velocity",
+      "range_error": true,
+      "spread_scale": 4.0
+     },
+     {
+      "type": "size_bearing",
+      "keep": "near_end",
+      "range_coupling": "none",
+      "only_correct_class": false,
+      "length_mu": [
+       -0.006757234240523495,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "length_sigma_ref": 0.32943728618306867,
+      "length_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_mu": [
+       0.01710359605464916,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width_sigma_ref": 0.42246842537020535,
+      "width_sigma_log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "correlation_time_s": 10.978793832202644,
+      "length_width_correlation": 0.47674044760455253
+     }
+    ]
+   },
+   "seeds": 5
+  }
+ ]
+}

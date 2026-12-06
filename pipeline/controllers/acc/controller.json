@@ -4,5 +4,6 @@
   "header": "",
   "factory": "",
   "properties": {"timeGap": "1.5", "mode": "override"},
-  "signals": {}
+  "signals": {},
+  "start_speed": true
 }

@@ -1,5 +1,10 @@
 # Report experiments — planned runs
 
+> **Correction, 2026-12-06. Do not use the ACC, ALKS, ECE or NCAP results below.** In those TASC runs the ego started at
+> 0 km/h: ALKS never drove, ACC accelerated from standstill, ECE only followed the trajectory. The "ALKS is architecturally
+> robust" statements are therefore wrong. The old NCAP import lost its start speed too. HiDrive results on TASC cases stand.
+> These grids used PV-RCNN++, a lidar detector. The new runs are in `docs/EXPERIMENTS.md`, "Sensor breakdown".
+
 A living list of experiments to run for the project report.
 Add a row whenever an interesting comparison comes up. Once the list is
 stable, do a cleanup pass, run everything, and generate figures.
@@ -206,8 +211,7 @@ Three sweeps are planned (may be refined after Morris results):
 mechanisms — stochastic detection loss (miss rate) and systematic calibration
 error (range bias) — and critically under the firmware assumption of what happens
 during detection loss. Following-distance controllers (ACC) share the calibration
-vulnerability. Model-predictive controllers (ALKS) are robust to all three.
-These are architectural differences, not sensor quality differences.
+vulnerability. (Withdrawn: the claims about ACC and ALKS, see the correction at the top.)
 
 | Sub-exp | Status |
 |---|---|
@@ -223,7 +227,7 @@ These are architectural differences, not sensor quality differences.
 - `offset_m` dominates: HiDrive collapses at 5m, ACC at 10m, ALKS flat at 0% across all offsets
 - Miss rate degrades HiDrive gradually (8%→28% over 0–50%); ACC unaffected by miss rate alone
 - `lost_target` mode has small effect at K-Radar baseline miss rate (12.1%) — effect is conditional on high miss rate (confirmed by Morris σ/μ* = 2.4–2.6)
-- ALKS: μ* = 0 for all 9 parameters — architecturally robust, confirmed globally by Morris
+- ALKS: withdrawn, the car never moved in these runs
 - Morris output: `output/grids/morris_screening/morris_indices.csv`, plots `morris_scatter_cr.png`, `morris_bar_cr.png`
 - Fragility plot: `output/fragility_curves.png`
 

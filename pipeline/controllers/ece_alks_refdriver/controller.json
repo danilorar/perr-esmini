@@ -3,6 +3,7 @@
   "sources": [],
   "header": "",
   "factory": "",
-  "properties": null,
-  "signals": {}
+  "properties": {"mode": "override"},
+  "signals": {},
+  "start_speed": true
 }

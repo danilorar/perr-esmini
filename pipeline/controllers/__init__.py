@@ -21,6 +21,7 @@ class Controller:
     signals: dict      # LOG_VALUE names: 'active' (1 while intervening) and 'acceleration'
     supports_dynamic_observations: bool = False  # verified consumption of added perception-only objects
     backend: str = 'esmini'
+    start_speed: bool = False  # drives from activation on, so the ego must already have the recorded speed
 
     def source_metadata(self):
         """Size and modification time only."""
@@ -40,7 +41,7 @@ def all_controllers():
             type_enum=data.get('type_enum', ''), properties=data.get('properties'),
             signals=data.get('signals', {}),
             supports_dynamic_observations=data.get('supports_dynamic_observations', False),
-            backend=data.get('backend', 'esmini'))
+            backend=data.get('backend', 'esmini'), start_speed=data.get('start_speed', False))
     return found
 
 

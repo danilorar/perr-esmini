@@ -269,3 +269,66 @@ known polyline road warning). 81 car-car cases are safe and 17 crash without err
   way; no outcome changes, so width alone is a negative result up to ±50%. The prediction that a narrower width takes
   an offset cyclist out of the path did not hold for these 21 bicycle cases.
 - Analysis: `output/grids/size_bearing_analysis.py` on the machine that ran the grids (not in Git), next to the results.
+
+## Sensor breakdown: one error type at a time (written 2026-12-06, before the runs)
+
+Corrections that come first. In every earlier ACC and ALKS run on TASC cases the ego started at 0 km/h: ALKS never drove
+(its "0% collisions" in `baseline_comparison`, `morris_screening` and `fragility_*` means nothing) and ACC accelerated
+from standstill. `ece_alks_refdriver` only followed the trajectory. Do not use those rows. HiDrive rows are not affected.
+The old NCAP import dropped the start speed too (esmini keeps only the last action of a `PrivateAction`). Both are fixed
+in `scenarios/__init__.py` (`start_speed` in `controller.json`) and `scenarios/ncap.py`.
+
+Check without error ("sight") and with every target hidden ("blind"), crashes / cases:
+
+| Cases | HiDrive sight / blind | ACC | ALKS |
+|---|---|---|---|
+| TASC car (98) | 17 / 98 | 0 / 98 | 0 / 98 |
+| NCAP CCRs, CCRm, CCRb (51) | 0 / 51 | 0 / 51 | 0 / 51 |
+| NCAP CBNA, CBNAO, CBFA crossing (36) | 22 / 36 | not run | not run |
+
+`ece_alks_refdriver` still crashes in all 98 TASC car cases with sight after the fix; leave it out.
+
+Question: which error type of the sensor is dangerous, in which situation (rear-end, crossing)?
+
+- Grids `sensor_breakdown_ccr` (81 TASC car cases HiDrive avoids without error, and 51 NCAP CCR) and
+  `sensor_breakdown_crossing` (36). Detection, range, lateral, size, each alone, and all together, at 1, 2 and 4 times
+  the K-Radar fit. HiDrive with L4DR (4D radar and lidar, 10 seeds), ASF and PV-RCNN++ (5 seeds); ACC and ALKS with L4DR
+  (5 seeds, rear-end only).
+- The factor multiplies the miss rate with its slopes (capped at 50%), or the spread. Means and miss durations stay as
+  fitted. Values above 1x are assumed, for sensitivity.
+- Lost targets are predicted. Crossing uses `lost_target_distance` `frozen_velocity`: `frozen_object` assumes the target
+  drives the ego's way.
+- KPIs: crash rate, median minimum gap, median minimum TTC; for crossing also the mean impact speed (no crash = 0),
+  because HiDrive avoids only 14 of 36 without error.
+- Rule: an error type "matters" at a level if, over cases, the mean change against no error has a 95% bootstrap interval
+  (cases resampled, 10,000 times) above 0 and is at least 1 percentage point of crash rate, or for crossing at least
+  1 km/h of mean impact speed. The most dangerous type is the one with the largest change at 1x; if none matters at 1x,
+  at the lowest level where one does.
+- Headline detector: L4DR, the only one of the two with 4D radar that has no camera. ASF and PV-RCNN++ show whether the
+  ranking holds.
+- Limits: esmini does not hide the bicycle behind the parked cars, so CBNAO is a 10 km/h cyclist in clear view. The fit is
+  for cars, so crossing is a what-if. `size_bearing` keeps the near end in place, so a wrong length cannot move the gap:
+  a small size effect is partly built in. Minimum gap and TTC only count a target in the ego's path.
+
+Results (2026-12-06, Linux, `eb30348` with the uncommitted changes of the commit that adds this text; 0 of 70,632 runs
+failed). Crash rate at 1x / 2x / 4x; no error: 0% rear-end, 61.1% crossing.
+
+| Rear-end (132 cases) | Detection | Range | Lateral | Size | All |
+|---|---|---|---|---|---|
+| HiDrive, L4DR | 1.4 / 2.7 / 5.6 | 0.7 / 1.1 / 1.2 | 0 / 0.1 / 1.0 | 0 / 0 / 0 | 2.0 / 3.7 / 7.4 |
+| HiDrive, ASF | 3.2 / 5.5 / 11.2 | 0.8 / 1.1 / 1.4 | 0 / 0.3 / 1.8 | 0 / 0 / 0 | 3.8 / 6.5 / 13.9 |
+| HiDrive, PV-RCNN++ | 6.8 / 13.8 / 29.1 | 0.9 / 1.1 / 1.4 | 0 / 0.2 / 1.1 | 0 / 0 / 0 | 7.6 / 15.5 / 31.2 |
+| ACC, L4DR | 0 / 0.2 / 0.2 | 0 / 0 / 0.2 | 0 / 0.2 / 0.2 | 0 / 0 / 0 | 0 / 0.3 / 0.5 |
+| ALKS, L4DR | 0.3 / 0.3 / 1.2 | 0 / 0 / 0 | 0 / 0 / 0.2 | 0 / 0 / 0 | 0.5 / 0.3 / 1.1 |
+
+- Rear-end, rule: detection is the most dangerous type for HiDrive and the only one that matters at 1x, with all three
+  detectors. Range does not meet the rule at any level (interval touches 0). Lateral meets it at 4x with ASF and PV-RCNN++.
+  ACC: none. ALKS: detection at 4x only.
+- Crossing, rule: only range at 4x matters (+1.1 to +1.5 km/h mean impact speed). HiDrive brakes late without error too.
+- Found after the runs: a lost target is predicted at its last speed, which is exactly right for a target that does not
+  change speed. So detection has no effect in crossing, and almost none in CCRs and CCRm, by construction. The detection
+  crashes come from braking lead cars.
+
+Follow-up, written before its runs: `sensor_breakdown_vanish_ccr` and `sensor_breakdown_vanish_crossing` repeat the
+detection part with the lost target gone instead of predicted. Same rule. Predicted and gone are the best and worst case
+for a real tracker; report both.

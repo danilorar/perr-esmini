@@ -1,49 +1,553 @@
 {
-  "ncap_cbfa_50": {
-    "title": "NCAP CBFA 50 kph",
-    "file": "ncap_cbfa_50.xosc",
+  "ncap_cbfa_v10_i25": {
+    "title": "NCAP CBFA 10 kph, impact at 25%",
+    "file": "ncap_cbfa_v10_i25.xosc",
     "group": "ncap_vru_cb",
     "ego": "Ego"
   },
-  "ncap_cbla_50": {
-    "title": "NCAP CBLA 50 kph",
-    "file": "ncap_cbla_50.xosc",
+  "ncap_cbfa_v10_i50": {
+    "title": "NCAP CBFA 10 kph, impact at 50%",
+    "file": "ncap_cbfa_v10_i50.xosc",
     "group": "ncap_vru_cb",
     "ego": "Ego"
   },
-  "ncap_cbna_50": {
-    "title": "NCAP CBNA 50 kph",
-    "file": "ncap_cbna_50.xosc",
+  "ncap_cbfa_v20_i25": {
+    "title": "NCAP CBFA 20 kph, impact at 25%",
+    "file": "ncap_cbfa_v20_i25.xosc",
     "group": "ncap_vru_cb",
     "ego": "Ego"
   },
-  "ncap_cbnao_50": {
-    "title": "NCAP CBNAO 50 kph",
-    "file": "ncap_cbnao_50.xosc",
+  "ncap_cbfa_v20_i50": {
+    "title": "NCAP CBFA 20 kph, impact at 50%",
+    "file": "ncap_cbfa_v20_i50.xosc",
     "group": "ncap_vru_cb",
     "ego": "Ego"
   },
-  "ncap_ccftap": {
-    "title": "NCAP CCFtap 10/30 kph",
-    "file": "ncap_ccftap.xosc",
-    "group": "ncap_ccf",
+  "ncap_cbfa_v30_i25": {
+    "title": "NCAP CBFA 30 kph, impact at 25%",
+    "file": "ncap_cbfa_v30_i25.xosc",
+    "group": "ncap_vru_cb",
     "ego": "Ego"
   },
-  "ncap_ccrb_50": {
-    "title": "NCAP CCRb 50 kph",
-    "file": "ncap_ccrb_50.xosc",
+  "ncap_cbfa_v30_i50": {
+    "title": "NCAP CBFA 30 kph, impact at 50%",
+    "file": "ncap_cbfa_v30_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbfa_v40_i25": {
+    "title": "NCAP CBFA 40 kph, impact at 25%",
+    "file": "ncap_cbfa_v40_i25.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbfa_v40_i50": {
+    "title": "NCAP CBFA 40 kph, impact at 50%",
+    "file": "ncap_cbfa_v40_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbfa_v50_i25": {
+    "title": "NCAP CBFA 50 kph, impact at 25%",
+    "file": "ncap_cbfa_v50_i25.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbfa_v50_i50": {
+    "title": "NCAP CBFA 50 kph, impact at 50%",
+    "file": "ncap_cbfa_v50_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbfa_v60_i25": {
+    "title": "NCAP CBFA 60 kph, impact at 25%",
+    "file": "ncap_cbfa_v60_i25.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbfa_v60_i50": {
+    "title": "NCAP CBFA 60 kph, impact at 50%",
+    "file": "ncap_cbfa_v60_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbla_v20_i50": {
+    "title": "NCAP CBLA 20 kph, impact at 50%",
+    "file": "ncap_cbla_v20_i50.xosc",
+    "group": "ncap_vru_cbla",
+    "ego": "Ego"
+  },
+  "ncap_cbla_v30_i50": {
+    "title": "NCAP CBLA 30 kph, impact at 50%",
+    "file": "ncap_cbla_v30_i50.xosc",
+    "group": "ncap_vru_cbla",
+    "ego": "Ego"
+  },
+  "ncap_cbla_v40_i50": {
+    "title": "NCAP CBLA 40 kph, impact at 50%",
+    "file": "ncap_cbla_v40_i50.xosc",
+    "group": "ncap_vru_cbla",
+    "ego": "Ego"
+  },
+  "ncap_cbla_v50_i50": {
+    "title": "NCAP CBLA 50 kph, impact at 50%",
+    "file": "ncap_cbla_v50_i50.xosc",
+    "group": "ncap_vru_cbla",
+    "ego": "Ego"
+  },
+  "ncap_cbla_v60_i50": {
+    "title": "NCAP CBLA 60 kph, impact at 50%",
+    "file": "ncap_cbla_v60_i50.xosc",
+    "group": "ncap_vru_cbla",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v10_i50": {
+    "title": "NCAP CBNA 10 kph, impact at 50%",
+    "file": "ncap_cbna_v10_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v10_i75": {
+    "title": "NCAP CBNA 10 kph, impact at 75%",
+    "file": "ncap_cbna_v10_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v20_i50": {
+    "title": "NCAP CBNA 20 kph, impact at 50%",
+    "file": "ncap_cbna_v20_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v20_i75": {
+    "title": "NCAP CBNA 20 kph, impact at 75%",
+    "file": "ncap_cbna_v20_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v30_i50": {
+    "title": "NCAP CBNA 30 kph, impact at 50%",
+    "file": "ncap_cbna_v30_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v30_i75": {
+    "title": "NCAP CBNA 30 kph, impact at 75%",
+    "file": "ncap_cbna_v30_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v40_i50": {
+    "title": "NCAP CBNA 40 kph, impact at 50%",
+    "file": "ncap_cbna_v40_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v40_i75": {
+    "title": "NCAP CBNA 40 kph, impact at 75%",
+    "file": "ncap_cbna_v40_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v50_i50": {
+    "title": "NCAP CBNA 50 kph, impact at 50%",
+    "file": "ncap_cbna_v50_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v50_i75": {
+    "title": "NCAP CBNA 50 kph, impact at 75%",
+    "file": "ncap_cbna_v50_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v60_i50": {
+    "title": "NCAP CBNA 60 kph, impact at 50%",
+    "file": "ncap_cbna_v60_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbna_v60_i75": {
+    "title": "NCAP CBNA 60 kph, impact at 75%",
+    "file": "ncap_cbna_v60_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v10_i50": {
+    "title": "NCAP CBNAO 10 kph, impact at 50%",
+    "file": "ncap_cbnao_v10_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v10_i75": {
+    "title": "NCAP CBNAO 10 kph, impact at 75%",
+    "file": "ncap_cbnao_v10_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v20_i50": {
+    "title": "NCAP CBNAO 20 kph, impact at 50%",
+    "file": "ncap_cbnao_v20_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v20_i75": {
+    "title": "NCAP CBNAO 20 kph, impact at 75%",
+    "file": "ncap_cbnao_v20_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v30_i50": {
+    "title": "NCAP CBNAO 30 kph, impact at 50%",
+    "file": "ncap_cbnao_v30_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v30_i75": {
+    "title": "NCAP CBNAO 30 kph, impact at 75%",
+    "file": "ncap_cbnao_v30_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v40_i50": {
+    "title": "NCAP CBNAO 40 kph, impact at 50%",
+    "file": "ncap_cbnao_v40_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v40_i75": {
+    "title": "NCAP CBNAO 40 kph, impact at 75%",
+    "file": "ncap_cbnao_v40_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v50_i50": {
+    "title": "NCAP CBNAO 50 kph, impact at 50%",
+    "file": "ncap_cbnao_v50_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v50_i75": {
+    "title": "NCAP CBNAO 50 kph, impact at 75%",
+    "file": "ncap_cbnao_v50_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v60_i50": {
+    "title": "NCAP CBNAO 60 kph, impact at 50%",
+    "file": "ncap_cbnao_v60_i50.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_cbnao_v60_i75": {
+    "title": "NCAP CBNAO 60 kph, impact at 75%",
+    "file": "ncap_cbnao_v60_i75.xosc",
+    "group": "ncap_vru_cb",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v30_i25": {
+    "title": "NCAP CCRB 30 kph, impact at 25%",
+    "file": "ncap_ccrb_v30_i25.xosc",
     "group": "ncap_ccr",
     "ego": "Ego"
   },
-  "ncap_ccrm_50": {
-    "title": "NCAP CCRm 50 kph",
-    "file": "ncap_ccrm_50.xosc",
+  "ncap_ccrb_v30_i50": {
+    "title": "NCAP CCRB 30 kph, impact at 50%",
+    "file": "ncap_ccrb_v30_i50.xosc",
     "group": "ncap_ccr",
     "ego": "Ego"
   },
-  "ncap_ccrs_50": {
-    "title": "NCAP CCRs 50 kph",
-    "file": "ncap_ccrs_50.xosc",
+  "ncap_ccrb_v30_i75": {
+    "title": "NCAP CCRB 30 kph, impact at 75%",
+    "file": "ncap_ccrb_v30_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v40_i25": {
+    "title": "NCAP CCRB 40 kph, impact at 25%",
+    "file": "ncap_ccrb_v40_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v40_i50": {
+    "title": "NCAP CCRB 40 kph, impact at 50%",
+    "file": "ncap_ccrb_v40_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v40_i75": {
+    "title": "NCAP CCRB 40 kph, impact at 75%",
+    "file": "ncap_ccrb_v40_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v50_i25": {
+    "title": "NCAP CCRB 50 kph, impact at 25%",
+    "file": "ncap_ccrb_v50_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v50_i50": {
+    "title": "NCAP CCRB 50 kph, impact at 50%",
+    "file": "ncap_ccrb_v50_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v50_i75": {
+    "title": "NCAP CCRB 50 kph, impact at 75%",
+    "file": "ncap_ccrb_v50_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v60_i25": {
+    "title": "NCAP CCRB 60 kph, impact at 25%",
+    "file": "ncap_ccrb_v60_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v60_i50": {
+    "title": "NCAP CCRB 60 kph, impact at 50%",
+    "file": "ncap_ccrb_v60_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v60_i75": {
+    "title": "NCAP CCRB 60 kph, impact at 75%",
+    "file": "ncap_ccrb_v60_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v70_i25": {
+    "title": "NCAP CCRB 70 kph, impact at 25%",
+    "file": "ncap_ccrb_v70_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v70_i50": {
+    "title": "NCAP CCRB 70 kph, impact at 50%",
+    "file": "ncap_ccrb_v70_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v70_i75": {
+    "title": "NCAP CCRB 70 kph, impact at 75%",
+    "file": "ncap_ccrb_v70_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v80_i25": {
+    "title": "NCAP CCRB 80 kph, impact at 25%",
+    "file": "ncap_ccrb_v80_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v80_i50": {
+    "title": "NCAP CCRB 80 kph, impact at 50%",
+    "file": "ncap_ccrb_v80_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrb_v80_i75": {
+    "title": "NCAP CCRB 80 kph, impact at 75%",
+    "file": "ncap_ccrb_v80_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v30_i25": {
+    "title": "NCAP CCRM 30 kph, impact at 25%",
+    "file": "ncap_ccrm_v30_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v30_i50": {
+    "title": "NCAP CCRM 30 kph, impact at 50%",
+    "file": "ncap_ccrm_v30_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v30_i75": {
+    "title": "NCAP CCRM 30 kph, impact at 75%",
+    "file": "ncap_ccrm_v30_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v40_i25": {
+    "title": "NCAP CCRM 40 kph, impact at 25%",
+    "file": "ncap_ccrm_v40_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v40_i50": {
+    "title": "NCAP CCRM 40 kph, impact at 50%",
+    "file": "ncap_ccrm_v40_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v40_i75": {
+    "title": "NCAP CCRM 40 kph, impact at 75%",
+    "file": "ncap_ccrm_v40_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v50_i25": {
+    "title": "NCAP CCRM 50 kph, impact at 25%",
+    "file": "ncap_ccrm_v50_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v50_i50": {
+    "title": "NCAP CCRM 50 kph, impact at 50%",
+    "file": "ncap_ccrm_v50_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v50_i75": {
+    "title": "NCAP CCRM 50 kph, impact at 75%",
+    "file": "ncap_ccrm_v50_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v60_i25": {
+    "title": "NCAP CCRM 60 kph, impact at 25%",
+    "file": "ncap_ccrm_v60_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v60_i50": {
+    "title": "NCAP CCRM 60 kph, impact at 50%",
+    "file": "ncap_ccrm_v60_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v60_i75": {
+    "title": "NCAP CCRM 60 kph, impact at 75%",
+    "file": "ncap_ccrm_v60_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v70_i25": {
+    "title": "NCAP CCRM 70 kph, impact at 25%",
+    "file": "ncap_ccrm_v70_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v70_i50": {
+    "title": "NCAP CCRM 70 kph, impact at 50%",
+    "file": "ncap_ccrm_v70_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v70_i75": {
+    "title": "NCAP CCRM 70 kph, impact at 75%",
+    "file": "ncap_ccrm_v70_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v80_i25": {
+    "title": "NCAP CCRM 80 kph, impact at 25%",
+    "file": "ncap_ccrm_v80_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v80_i50": {
+    "title": "NCAP CCRM 80 kph, impact at 50%",
+    "file": "ncap_ccrm_v80_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrm_v80_i75": {
+    "title": "NCAP CCRM 80 kph, impact at 75%",
+    "file": "ncap_ccrm_v80_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v10_i25": {
+    "title": "NCAP CCRS 10 kph, impact at 25%",
+    "file": "ncap_ccrs_v10_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v10_i50": {
+    "title": "NCAP CCRS 10 kph, impact at 50%",
+    "file": "ncap_ccrs_v10_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v10_i75": {
+    "title": "NCAP CCRS 10 kph, impact at 75%",
+    "file": "ncap_ccrs_v10_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v20_i25": {
+    "title": "NCAP CCRS 20 kph, impact at 25%",
+    "file": "ncap_ccrs_v20_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v20_i50": {
+    "title": "NCAP CCRS 20 kph, impact at 50%",
+    "file": "ncap_ccrs_v20_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v20_i75": {
+    "title": "NCAP CCRS 20 kph, impact at 75%",
+    "file": "ncap_ccrs_v20_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v30_i25": {
+    "title": "NCAP CCRS 30 kph, impact at 25%",
+    "file": "ncap_ccrs_v30_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v30_i50": {
+    "title": "NCAP CCRS 30 kph, impact at 50%",
+    "file": "ncap_ccrs_v30_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v30_i75": {
+    "title": "NCAP CCRS 30 kph, impact at 75%",
+    "file": "ncap_ccrs_v30_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v40_i25": {
+    "title": "NCAP CCRS 40 kph, impact at 25%",
+    "file": "ncap_ccrs_v40_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v40_i50": {
+    "title": "NCAP CCRS 40 kph, impact at 50%",
+    "file": "ncap_ccrs_v40_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v40_i75": {
+    "title": "NCAP CCRS 40 kph, impact at 75%",
+    "file": "ncap_ccrs_v40_i75.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v50_i25": {
+    "title": "NCAP CCRS 50 kph, impact at 25%",
+    "file": "ncap_ccrs_v50_i25.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v50_i50": {
+    "title": "NCAP CCRS 50 kph, impact at 50%",
+    "file": "ncap_ccrs_v50_i50.xosc",
+    "group": "ncap_ccr",
+    "ego": "Ego"
+  },
+  "ncap_ccrs_v50_i75": {
+    "title": "NCAP CCRS 50 kph, impact at 75%",
+    "file": "ncap_ccrs_v50_i75.xosc",
     "group": "ncap_ccr",
     "ego": "Ego"
   },

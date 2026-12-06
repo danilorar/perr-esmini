@@ -4,5 +4,6 @@
   "header": "",
   "factory": "",
   "properties": {"model": "ReferenceDriver", "aebTTC": "1.5", "aebDeceleration": "8.3385"},
-  "signals": {}
+  "signals": {},
+  "start_speed": true
 }

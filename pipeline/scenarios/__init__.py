@@ -23,6 +23,31 @@ FOLDER = Path(__file__).resolve().parent
 LOCAL = FOLDER / 'imported'
 
 
+def separate_activation(root, ego):
+    """Give the ego's ControllerAction in Init its own PrivateAction, after the others.
+
+    esmini keeps only the last action of a PrivateAction: next to a SpeedAction it silently drops the start speed.
+    """
+    private = root.find(f'./Storyboard/Init/Actions/Private[@entityRef="{ego}"]')
+    for action in private.findall('PrivateAction'):
+        activation = action.find('ControllerAction')
+        if activation is not None and len(action) > 1:
+            action.remove(activation)
+            ET.SubElement(private, 'PrivateAction').append(activation)
+
+
+def set_recorded_start_speed(root, ego):
+    """TASC files start the ego at 0 and move it along a timed trajectory; set the speed of its first segment instead."""
+    from .tasc import trajectory
+    points = trajectory(root.find('Storyboard'), ego)
+    if len(points) < 2:
+        return  # no trajectory (NCAP): the file sets the speed
+    (t0, x0, y0, _), (t1, x1, y1, _) = points[:2]
+    speed = root.find(f'./Storyboard/Init/Actions/Private[@entityRef="{ego}"]//SpeedAction')
+    speed.find('SpeedActionDynamics').set('value', '0')
+    speed.find('.//AbsoluteTargetSpeed').set('value', repr(math.dist((x0, y0), (x1, y1)) / (t1 - t0)))
+
+
 @dataclass(frozen=True)
 class Scenario:
     key: str
@@ -58,6 +83,9 @@ class Scenario:
             properties = ET.SubElement(element, 'Properties')
             for name, value in controller.properties.items():
                 ET.SubElement(properties, 'Property', name=name, value=str(value))
+        if controller.start_speed:
+            separate_activation(root, self.ego)
+            set_recorded_start_speed(root, self.ego)
         tree.write(path, encoding='utf-8', xml_declaration=True)
         return {p.get('name'): p.get('value') for p in properties.findall('Property')} if properties is not None else {}
 

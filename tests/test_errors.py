@@ -11,7 +11,7 @@ import unittest
 from pipeline import errors, scenarios
 from pipeline.config import validate
 from pipeline.errors.frames import hold_per_step, iid_frames, markov_frames, markov_parameters, missed_steps, wrong_class_steps
-from pipeline.errors import fitted
+from pipeline.errors import detection, fitted
 from pipeline.errors.ou import SIGMA_PER_MAE, CorrelatedRangeNoise, unit_samples
 
 TARGET = {'id': 1, 'name': 'object_2'}
@@ -266,6 +266,25 @@ class ChainTests(unittest.TestCase):
         self.assertEqual(seen['speed'], 5.0)
         self.assertAlmostEqual(seen['range'], 30.0 - 0.15 * (first - 1) - 15.0 * DT, places=9)
         self.assertEqual(run.log()[-1]['predicted'], '1')
+
+    def test_frozen_velocity_keeps_a_crossing_target_on_its_line(self):
+        settings = {**detection.SETTINGS, 'lost_target': 'predict', 'lost_target_motion': 'frozen',
+                    'lost_target_distance': 'frozen_velocity'}
+        run = SimpleNamespace(seed=0, dt_s=DT, steps=101, targets=[{'id': 1, 'name': 'object_2'}])
+        plugin = detection.Error(settings, run)
+        plugin.missed['object_2'] = [False] + [True] * 100
+        # Ego 10 m/s along x; the bicycle starts at (30, -5) and crosses at 4 m/s along y.
+        for step in range(101):
+            t = step * DT
+            ego = {'x': 10.0 * t, 'y': 0.0, 'speed': 10.0, 'length': 4.0, 'heading': 0.0}
+            target = target_at(30.0)
+            target['true'].update(x=30.0, y=-5.0 + 4.0 * t, vx=0.0, vy=4.0, speed=4.0)
+            target['range'] = math.hypot(30.0 - ego['x'], target['true']['y'])
+            true_range, target['bearing_error'] = target['range'], 0.0
+            plugin.perceive(step, t, ego, [target])
+            self.assertTrue(target['seen'])
+            self.assertAlmostEqual(target['range'], true_range, places=9)
+            self.assertAlmostEqual(target['bearing_error'], 0.0, places=9)
 
     def test_plugins_stack_in_order_with_their_own_streams(self):
         both = ChainRun([{'type': 'template', 'name': 'a', 'sigma_m': 0.5}, {'type': 'template', 'name': 'b', 'sigma_m': 0.5}])
