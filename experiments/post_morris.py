@@ -43,53 +43,46 @@ N_POINTS = N_TRAJ * N_STEPS  # 100 trajectory points
 
 
 def load_results(results_csv):
-    """Load results.csv; return dict (scenario, group_name, controller) -> minimum_gap_m."""
+    """Load results.csv; return dict (scenario, group_name, controller) -> collision (0 or 1)."""
     results = {}
     with open(results_csv, newline='', encoding='utf-8') as f:
         for row in csv.DictReader(f):
-            gap = row.get('minimum_gap_m')
-            if gap == '' or gap is None:
-                gap = None
-            else:
-                gap = float(gap)
+            col = row.get('collision')
+            if col == '' or col is None:
+                continue
             key = (row['scenario'], row['group'], row['controller'])
-            results[key] = gap
+            results[key] = int(col == 'True' or col == '1' or col == 'true')
     return results
+
+
+def collision_rate(results, group_name, controller, scenarios):
+    """Fraction of scenarios that ended in a collision for this group+controller."""
+    hits = sum(1 for s in scenarios if results.get((s, group_name, controller)) == 1)
+    total = sum(1 for s in scenarios if (s, group_name, controller) in results)
+    return hits / total if total > 0 else None
 
 
 def compute_ee(trajectories, results, scenarios, controller):
     """
-    Compute elementary effects for one controller.
+    Compute elementary effects for one controller using collision rate as output.
 
-    For each trajectory (r trajectories, each d+1 steps), and each scenario:
-      EE_i = (Y(x + delta*e_i) - Y(x)) / delta
-
-    We average |EE| over trajectories and scenarios → mu_star.
-    std of EE over trajectories → sigma.
+    Output Y = collision rate across all 101 scenarios for a (group, controller) pair.
+    EE_i = (Y(x + delta*e_i) - Y(x)) / delta_normalised
 
     Returns mu_star[d], sigma[d] arrays.
     """
-    # Build group names t00s00 ... t09s09
     group_names = [f't{t:02d}s{s:02d}' for t in range(N_TRAJ) for s in range(N_STEPS)]
 
-    # For each trajectory, find which parameter moved at each step
-    # SALib Morris: the first point in each trajectory is the starting point (step 0).
-    # Steps 1..d each change exactly one parameter.
-    # We detect which parameter changed by comparing consecutive points.
-
-    all_ee = {i: [] for i in range(D)}  # param_idx -> list of EE values
+    all_ee = {i: [] for i in range(D)}
 
     for traj_idx in range(N_TRAJ):
         base = traj_idx * N_STEPS
-        # Points for this trajectory: shape [d+1, d]
         pts = trajectories[base:base + N_STEPS]
 
-        for step in range(1, N_STEPS):  # steps 1..9 each move one parameter
-            # Which parameter changed?
+        for step in range(1, N_STEPS):
             diff = pts[step] - pts[step - 1]
             changed = np.nonzero(diff)[0]
             if len(changed) != 1:
-                # Should not happen with standard Morris; skip
                 continue
             param_idx = int(changed[0])
             delta = float(diff[param_idx])
@@ -97,30 +90,23 @@ def compute_ee(trajectories, results, scenarios, controller):
             prev_group = group_names[base + step - 1]
             curr_group = group_names[base + step]
 
-            # Average over scenarios
-            ee_values = []
-            for scenario in scenarios:
-                prev_key = (scenario, prev_group, controller)
-                curr_key = (scenario, curr_group, controller)
-                y_prev = results.get(prev_key)
-                y_curr = results.get(curr_key)
-                if y_prev is None or y_curr is None:
-                    continue
-                bounds = {
-                    0: (0.0, 0.5), 1: (0.1, 2.5), 2: (0.0, 0.007), 3: (0.0, 0.018),
-                    4: (0.0, 50.0), 5: (0.0, 10.0), 6: (0.0, 20.0), 7: (0.0, 1.0),
-                    8: (0.0, 1.0),
-                }
-                lo, hi = bounds[param_idx]
-                delta_norm = delta / (hi - lo)  # normalize delta to [0,1] scale
-                if abs(delta_norm) < 1e-12:
-                    continue
-                ee = (y_curr - y_prev) / delta_norm
-                ee_values.append(ee)
+            y_prev = collision_rate(results, prev_group, controller, scenarios)
+            y_curr = collision_rate(results, curr_group, controller, scenarios)
+            if y_prev is None or y_curr is None:
+                continue
 
-            if ee_values:
-                # Store mean EE across scenarios for this trajectory step
-                all_ee[param_idx].append(float(np.mean(ee_values)))
+            bounds = {
+                0: (0.0, 0.5), 1: (0.1, 2.5), 2: (0.0, 0.007), 3: (0.0, 0.018),
+                4: (0.0, 50.0), 5: (0.0, 10.0), 6: (0.0, 20.0), 7: (0.0, 1.0),
+                8: (0.0, 1.0),
+            }
+            lo, hi = bounds[param_idx]
+            delta_norm = delta / (hi - lo)
+            if abs(delta_norm) < 1e-12:
+                continue
+
+            ee = (y_curr - y_prev) / delta_norm
+            all_ee[param_idx].append(float(ee))
 
     mu_star = np.array([np.mean(np.abs(all_ee[i])) if all_ee[i] else 0.0 for i in range(D)])
     sigma   = np.array([np.std(all_ee[i])            if all_ee[i] else 0.0 for i in range(D)])
@@ -171,7 +157,7 @@ def main():
     for ctrl in CONTROLLERS:
         mu_star, sigma = compute_ee(trajectories, results, scenarios, ctrl)
         indices[ctrl] = (mu_star, sigma)
-        print(f'{ctrl}: mu* range [{mu_star.min():.3f}, {mu_star.max():.3f}]')
+        print(f'{ctrl}: mu* range [{mu_star.min():.4f}, {mu_star.max():.4f}]  (collision rate EE)')
 
     ascii_scatter(indices)
 
