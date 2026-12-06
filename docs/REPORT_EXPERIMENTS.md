@@ -73,31 +73,154 @@ performance degradation? Which detector's errors are most dangerous?
 
 ---
 
-## 3 — Controller robustness sweep
+## 3 — Sensitivity analysis: which perception errors break each controller?
 
-**Question:** How much perception degradation can each controller tolerate
-before it fails? The K-Radar fitted miss rate is the reference point on the
-curve — how much margin does each controller have above it?
+This experiment has two stages. Stage A is a global sensitivity screening
+(Morris method) across all 9 error magnitude parameters. Stage B uses the
+screening results to draw fragility curves for the most important parameters.
 
-The sweep varies the miss rate multiplier applied to the PV-RCNN base miss
-rate (12.1%). All other error components (OU range error, lateral, size,
-classify) stay fixed at the PV-RCNN fitted values throughout.
+### Background: OAT screening (`experiments/oat_sanity.json`)
+
+Before the full SA, a one-at-a-time (OAT) sanity check was run on
+5 TASC car scenarios, 4 controllers, 1 seed. All 10 parameter groups were
+swept (540 runs, `output/grids/oat_sanity/`). Key findings:
+
+| Parameter | Range swept | HiDrive | ACC | ALKS | ECE | Verdict |
+|---|---|---|---|---|---|---|
+| `base_miss_rate` | 0×, 1×, 3× | sensitive | flat | flat | flat | include |
+| `miss_mean_s` | 0×, 1×, 3× | small signal | small at 3× | flat | flat | include |
+| `spread_scale` | 0×, 1×, 3× | flat | flat | flat | flat | include (may emerge globally) |
+| `length_sigma_ref` | 0×, 1×, 3× | flat | flat | flat | flat | include (may emerge globally) |
+| `range_slope_per_m` | 0×, 1×, 3× | flat | flat | flat | flat | include (may emerge globally) |
+| `angle_slope_per_deg` | 0×, 1×, 3× | flat | flat | flat | flat | include (may emerge globally) |
+| `range_start_m` | 0m, 20m, 50m | flat | flat | flat | flat | include (may emerge globally) |
+| `condition` | range/rain/fog | flat | flat | flat | flat | skip — weather identical to range |
+| `offset_m` | 0, 2, 5, 10, 20m | collapse at 5m | collapse at 10m | flat | flat | include |
+| `lost_target` | predict / vanish | 20% → **80%** | 0% → **20%** | flat | flat | include |
+
+**Key OAT finding — `lost_target` mode:** Switching from `predict` (controller
+keeps a frozen prediction during detection-loss bursts) to `vanish` (controller
+sees nothing) raised HiDrive's collision rate from 20% to 80% and created a new
+failure mode in ACC. This is larger than the miss_rate effect and means the
+K-Radar baseline with `predict` mode is **optimistic**: it understates the real
+risk if firmware behaviour is closer to vanish. This distinction must be clearly
+stated in the report and treated as a separate sensitivity dimension.
+
+OAT limitation: local method (one parameter moves at a time from the K-Radar
+operating point). It cannot detect parameters that only matter in combination,
+or parameters whose effect only appears far from the K-Radar operating point.
+Morris addresses both.
+
+### Stage A — Morris screening (global sensitivity, all parameters)
+
+**Question:** Across the full parameter space, which of the 9 error magnitude
+parameters most influence `minimum_gap_m`, and do any of them interact?
+
+The Morris method draws r=10 random starting points in the 9-dimensional
+parameter space and from each walks one parameter at a time by a step Δ.
+Each step produces one "elementary effect" (EE) for that parameter. Averaging
+|EE| over all starting points gives μ* (importance); the standard deviation σ
+captures nonlinearity and interactions.
+
+**Parameters (d=9), normalized to [0,1]:**
+
+| # | Parameter | Plugin | Physical range |
+|---|---|---|---|
+| 1 | `base_miss_rate` | detection_spatial_v1 | [0.0, 0.5] |
+| 2 | `miss_mean_s` | detection_spatial_v1 | [0.1, 2.5] |
+| 3 | `range_slope_per_m` | detection_spatial_v1 | [0.0, 0.007] |
+| 4 | `angle_slope_per_deg` | detection_spatial_v1 | [0.0, 0.018] |
+| 5 | `range_start_m` | detection_spatial_v1 | [0.0, 50.0] |
+| 6 | `spread_scale` | fitted | [0.0, 10.0] |
+| 7 | `offset_m` | fitted | [0.0, 20.0] |
+| 8 | `length_sigma_ref` | size_bearing | [0.0, 1.0] |
+| 9 | `lost_target` (0=predict, 1=vanish) | fitted | {0, 1} |
+
+**Output:** `minimum_gap_m` — defined for every run (positive = safe, negative
+= collision depth). Better than binary `collision` for Morris because EEs
+can only be 0 or 1 with binary output.
 
 | Field | Value |
 |---|---|
+| Grid | `experiments/morris_screening.json` (to be created) |
 | Base config | `configs/kradar_fitted/baseline_pvrcnn.json` |
 | Controllers | HiDrive, ACC, ALKS_R157SM, ECE_ALKS_RefDriver |
-| Scenarios | All 126 |
-| Sweep | Miss rate multiplier: 0×, 0.5×, **1× (K-Radar reference)**, 2×, 4× |
-| | → miss rates: 0%, ~6%, ~12% (fitted), ~24%, ~48% |
-| Seeds | 3 per scenario |
-| Run count | 126 × 4 controllers × 5 levels × 3 seeds = **7 560 runs** |
-| Metrics | Collision rate vs miss rate multiplier (curve per controller) |
-| Key result | Threshold multiplier at which collision rate exceeds 50%; margin above 1× |
+| Scenarios | 101 avoidable TASC scenarios (81 tasc_car + 20 tasc_cyclist) |
+| Trajectories | r=10 per controller |
+| Seeds | 1 per run (averaging across 101 scenarios provides statistical stability) |
+| Run count | 10×(9+1) × 101 × 4 = **40,400 runs** (~13 min at 8 workers) |
+| Output | μ* and σ per parameter per controller; scatter plot μ* vs σ |
 | Status | `planned` |
+
+**Decision rule:** A parameter is "sensitive" if its μ* exceeds the median
+μ* by more than a factor of 2 for at least one controller. A parameter
+"interacts" if σ/μ* > 0.5.
+
+### Stage B — Fragility curves (sensitive parameters)
+
+**Question:** At what error level does each controller fail, and what is
+the safety margin above the K-Radar operating point?
+
+One fragility curve per sensitive parameter: x-axis = parameter value,
+y-axis = P(collision), one curve per controller, vertical reference line
+at the K-Radar fitted value. Report `minimum_gap_m` distribution alongside
+P(collision) to capture near-misses.
+
+Three sweeps are planned (may be refined after Morris results):
+
+**3B-1: Miss rate sweep**
+
+| Field | Value |
+|---|---|
+| Sweep | `base_miss_rate`: 0×, 0.5×, **1× (K-Radar=12.1%)**, 2×, 4×(=48%) |
+| Controllers | All 4 |
+| Scenarios | 101 avoidable |
+| Seeds | 10 per scenario |
+| Runs | 101 × 4 × 5 × 10 = **20,200 runs** |
+
+**3B-2: Systematic offset sweep**
+
+| Field | Value |
+|---|---|
+| Sweep | `offset_m`: 0, 2, 5, 10, 20 m (`offset: fixed` in fitted plugin) |
+| Controllers | All 4 |
+| Scenarios | 101 avoidable |
+| Seeds | 10 per scenario |
+| Runs | 101 × 4 × 5 × 10 = **20,200 runs** |
+
+**3B-3: Lost-target mode comparison**
+
+| Field | Value |
+|---|---|
+| Sweep | `lost_target`: predict (K-Radar baseline) vs vanish |
+| Controllers | All 4 |
+| Scenarios | 101 avoidable |
+| Seeds | 10 per scenario |
+| Runs | 101 × 4 × 2 × 10 = **8,080 runs** |
+
+**Total Exp 3:** Morris 40,400 + fragility 48,480 = **~89,000 runs** (~30 min).
+
+**Metrics:** P(collision), mean minimum_gap_m with 95% bootstrap CI over scenarios.
+
+**Expected narrative:** Emergency AEB (HiDrive) fails under two independent
+mechanisms — stochastic detection loss (miss rate) and systematic calibration
+error (range bias) — and critically under the firmware assumption of what happens
+during detection loss. Following-distance controllers (ACC) share the calibration
+vulnerability. Model-predictive controllers (ALKS) are robust to all three.
+These are architectural differences, not sensor quality differences.
+
+| Sub-exp | Status |
+|---|---|
+| OAT sanity (540 runs) | `done` — `output/grids/oat_sanity/` |
+| OAT extended (4,040 runs, spread_scale + miss_rate) | `done` — `output/grids/oat_extended/` |
+| OAT offset (2,020 runs, offset_m) | `done` — `output/grids/oat_offset/` |
+| Morris screening (40,400 runs) | `planned` |
+| Fragility — miss rate (20,200 runs) | `planned` |
+| Fragility — offset (20,200 runs) | `planned` |
+| Fragility — lost_target (8,080 runs) | `planned` |
 
 ---
 
-**Total across all three experiments: ~11 340 runs.**
+**Total across all three experiments: ~93,000 runs (~30 min at 8 workers).**
 
 <!-- Add new experiments below this line -->

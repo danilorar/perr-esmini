@@ -1,6 +1,6 @@
 {
   "name": "oat_sanity",
-  "description": "One-at-a-time sanity check: which error parameters change collision rate, and does it depend on the controller? Each parameter swept at 0x/1x/3x across all 4 controllers. 5 TASC scenarios, 1 seed. 260 runs (~6 min).",
+  "description": "One-at-a-time sanity check: which error parameters change collision rate, and does it depend on the controller? Each continuous parameter swept at 0x/1x/3x; discrete parameters swept over their key values. All 4 controllers, 5 TASC scenarios, 1 seed. 540 runs (~2 min).",
   "scenarios": ["tasc_car_1554254", "tasc_car_1554558", "tasc_car_1554943", "tasc_car_1549178", "tasc_car_1554431"],
   "base": {
     "controller": "hidrive",
@@ -85,6 +85,48 @@
       "vary": {
         "controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"],
         "errors.size_bearing.length_sigma_ref": [0.0, 0.08235932154576717, 0.24707796463730151]
+      },
+      "seeds": [1]
+    },
+    {
+      "name": "range_slope",
+      "vary": {
+        "controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"],
+        "errors.detection_spatial_v1.range_slope_per_m": [0.0, 0.0021315402580081052, 0.006394620774024316]
+      },
+      "seeds": [1]
+    },
+    {
+      "name": "angle_slope",
+      "vary": {
+        "controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"],
+        "errors.detection_spatial_v1.angle_slope_per_deg": [0.0, 0.005745856346974523, 0.017237569040923569]
+      },
+      "seeds": [1]
+    },
+    {
+      "name": "range_start",
+      "vary": {
+        "controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"],
+        "errors.detection_spatial_v1.range_start_m": [0.0, 20.0, 50.0]
+      },
+      "seeds": [1]
+    },
+    {
+      "name": "condition",
+      "vary": {
+        "controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"],
+        "errors.fitted.condition": ["range", "rain", "fog"]
+      },
+      "seeds": [1]
+    },
+    {
+      "name": "lost_target",
+      "vary": {
+        "controller": ["hidrive", "acc", "alks_r157sm", "ece_alks_refdriver"],
+        "errors.fitted.lost_target": ["predict", "vanish"],
+        "errors.fitted.lost_target_motion": ["live"],
+        "errors.fitted.lost_target_distance": ["frozen_difference"]
       },
       "seeds": [1]
     }
