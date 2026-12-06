@@ -1,0 +1,189 @@
+{
+ "name": "unit_kradar_detection_1204",
+ "description": "The perception unit with Zhuo Ma's detection refit of 2026-12-04 (docs/KRADAR_DETECTION_FIT_20261204.md, copied from feature/esmini-perception 5ebbfb5): as unit_kradar_width, but detection_spatial_v1 takes her new values per detector (docs/calibration/kradar_detection_partial_20261204/<detector>_parameters.json). In the refit the class is ignored, a box that overlaps the car less but is tied to it by the trackers counts as seen, and frames where it is unclear which car a box belongs to are left open instead of counted as missed; it still covers every car and truck in the detector area. She withdraws her 2026-12-01 values as a detection fit and calls the new ones reference values for sensitivity studies. Question: with the refit, how many runs of the car-car cases that are safe without error crash, against her 2026-12-01 fit? Each run is compared with the unit_kradar_width run of the same case, detector and seed, where distance error, length and width draw the same samples and only the missed frames differ; the plugin draws the same random number per frame and car with both fits, so the frames differ only where the new values move them. Expected, from the values: straight ahead under 20 m ASF misses 5.0% of frames against 8.5%, PV-RCNN++ 12.1% against 11.9%, L4DR 2.4% against 1.8%, at 30 m 9.8 / 14.3 / 6.2% against 13.2 / 15.8 / 7.1%; losses last 0.65 / 0.80 / 0.73 s against 0.59 / 0.57 / 0.61 s. So fewer crashes for ASF (rarer losses), more for PV-RCNN++ (losses about 40% longer at the same rate), L4DR about the same. Rule: for a detector the change counts if the runs that crash only with one fit outnumber those that crash only with the other (exact sign test, p < 0.05) and the 95% interval of the difference in crash share (bootstrap over cases) leaves out 0. Also reported: missed frames, mean loss and losses of 1 s or more per 100 runs, against unit_kradar_width and the lead's own misses (unit_kradar). no_error (98 runs) must equal unit_kradar_width no_error, or the engine has changed and the pairing with the stored runs does not hold. 98 car-car cases, 3 detectors, seeds 1-10: 2940 runs, 3038 with no_error.",
+ "scenarios": [
+  "tasc_car_*"
+ ],
+ "base": {
+  "errors": [
+   {
+    "type": "detection_spatial_v1"
+   },
+   {
+    "type": "fitted",
+    "condition": "range",
+    "misses_from": "earlier_plugin",
+    "lost_target": "predict",
+    "lost_target_motion": "frozen",
+    "lost_target_distance": "frozen_object"
+   },
+   {
+    "type": "size_bearing",
+    "keep": "near_end",
+    "range_coupling": "none",
+    "only_correct_class": false
+   },
+   {
+    "type": "classify"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "name": "no_error",
+   "set": {
+    "errors": []
+   },
+   "seeds": [
+    1
+   ]
+  },
+  {
+   "name": "asf",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.049912435221420484,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.004794967007385751,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.008714584530144903,
+    "errors.detection_spatial_v1.miss_mean_s": 0.6470890770341654,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.00688293604190034,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.015292910532573343,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "asf",
+    "errors.classify.profile": "asf",
+    "errors.size_bearing.length_mu": [
+     -0.00282020064703381,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.length_sigma_ref": 0.07826217473793448,
+    "errors.size_bearing.length_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_mu": [
+     0.00317,
+     0.0189,
+     0,
+     0
+    ],
+    "errors.size_bearing.width_sigma_ref": 0.06286,
+    "errors.size_bearing.width_sigma_log": [
+     0,
+     0.83025,
+     0,
+     0
+    ],
+    "errors.size_bearing.correlation_time_s": 12.02935951667177,
+    "errors.size_bearing.length_width_correlation": 0.5653097561646354,
+    "errors.size_bearing.parameter_source": "fitted: K-Radar lead Sedans. Length, correlation time and length-width correlation: lead_size.size_bearing of profile asf in pipeline/kradar/parameters.json. Width mean and spread growing with distance: Yecheng Wang's fit (docs/calibration/size_bearing_lead_20261203.json, docs/SIZE_BEARING.md 'K-Radar fit')."
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   }
+  },
+  {
+   "name": "pvrcnn",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.12121341349296892,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.0021315402580081052,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.005745856346974523,
+    "errors.detection_spatial_v1.miss_mean_s": 0.7959678510910106,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.0,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.010398870988912064,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "pvrcnn",
+    "errors.classify.profile": "pvrcnn",
+    "errors.size_bearing.length_mu": [
+     -0.006757234240523495,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.length_sigma_ref": 0.08235932154576717,
+    "errors.size_bearing.length_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_mu": [
+     -0.01792,
+     0.05771,
+     0,
+     0
+    ],
+    "errors.size_bearing.width_sigma_ref": 0.05047,
+    "errors.size_bearing.width_sigma_log": [
+     0,
+     1.18806,
+     0,
+     0
+    ],
+    "errors.size_bearing.correlation_time_s": 10.978793832202644,
+    "errors.size_bearing.length_width_correlation": 0.47674044760455253,
+    "errors.size_bearing.parameter_source": "fitted: K-Radar lead Sedans. Length, correlation time and length-width correlation: lead_size.size_bearing of profile pvrcnn in pipeline/kradar/parameters.json. Width mean and spread growing with distance: Yecheng Wang's fit (docs/calibration/size_bearing_lead_20261203.json, docs/SIZE_BEARING.md 'K-Radar fit')."
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   }
+  },
+  {
+   "name": "l4dr",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.023833485881825756,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.0037699204134444887,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.006603812409854626,
+    "errors.detection_spatial_v1.miss_mean_s": 0.7265129008213163,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.0,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.01046418628451714,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "l4dr",
+    "errors.classify.profile": "l4dr",
+    "errors.size_bearing.length_mu": [
+     0.00945815660629795,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.length_sigma_ref": 0.073937871909008,
+    "errors.size_bearing.length_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_mu": [
+     -0.00081,
+     0.03563,
+     0,
+     0
+    ],
+    "errors.size_bearing.width_sigma_ref": 0.0573,
+    "errors.size_bearing.width_sigma_log": [
+     0,
+     0.87989,
+     0,
+     0
+    ],
+    "errors.size_bearing.correlation_time_s": 8.736448922220287,
+    "errors.size_bearing.length_width_correlation": 0.5788499253510194,
+    "errors.size_bearing.parameter_source": "fitted: K-Radar lead Sedans. Length, correlation time and length-width correlation: lead_size.size_bearing of profile l4dr in pipeline/kradar/parameters.json. Width mean and spread growing with distance: Yecheng Wang's fit (docs/calibration/size_bearing_lead_20261203.json, docs/SIZE_BEARING.md 'K-Radar fit')."
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   }
+  }
+ ]
+}

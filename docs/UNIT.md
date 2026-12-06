@@ -11,7 +11,7 @@ The figure is drawn by `docs/figures/perception_unit.py`.
 
 | Part | Plugin | Fitted from K-Radar | What reaches the controller |
 |---|---|---|---|
-| Detection | `detection_spatial_v1` (Zhuo Ma's plugin and fit) | which frames are missed: a two-state chain whose miss share grows with distance and angle, fitted on every car and truck in the detector area | the target, or nothing / a predicted target while missed |
+| Detection | `detection_spatial_v1` (Zhuo Ma's plugin and fit) | which frames are missed: a two-state chain whose miss share grows with distance and angle, fitted on every car and truck in the detector area, class ignored (her refit of 2026-12-04) | the target, or nothing / a predicted target while missed |
 | Distance error | `fitted` (range error) | bias, OU and white spread per range band, lead Sedans, test frames | the gap, with the error |
 | Size | `size_bearing` (yecheng-wang's plugin and fit), `keep` `near_end` | length and width error of the lead box, lead Sedans, test frames: length as `lead_size`, width growing with distance as Yecheng Wang fitted it (since 2026-12-03, [SIZE_BEARING.md](SIZE_BEARING.md) 'K-Radar fit') | the box; its near end stays where the distance error put it, so the gap is unchanged |
 | Identification | `classify` | how often a Sedan ahead in the lane is given another class, by the length ratio of its box (`class_from_size`), test frames | nothing: the bridge carries no class; logged only |
@@ -36,18 +36,63 @@ of length error. With `keep` `centre`, the length error would be counted twice.
 ## Detection: Zhuo Ma's fit since 2026-12-03
 
 Until 2026-12-03 the unit took its misses from `fitted` (the lead's share of missed frames and its miss runs). Since
-then the detection part is Zhuo Ma's: the plugin `pipeline/errors/detection_spatial_v1.py` and her K-Radar fit of
-2026-12-01, both copied unchanged from `feature/esmini-perception` (commit `2ff8c8e`). The fit is described in
-[KRADAR_FN_FIT_SUMMARY_ZH_EN.md](KRADAR_FN_FIT_SUMMARY_ZH_EN.md) and
-[KRADAR_FN_CALIBRATION_20261201.md](KRADAR_FN_CALIBRATION_20261201.md), the plugin in
-[DETECTION_SPATIAL_V1.md](DETECTION_SPATIAL_V1.md); the values are `fits.spatial_markov.parameters` in
-`docs/calibration/kradar_fn_corrected_20261201/fit/<detector>_fit.json`. Those documents link to other files of her
-branch that are not copied here. Her fitting code, tests, false-positive plugin and scenario registry stay on her
-branch: merged whole, it renames the scenarios and removes the tracked scenario files.
+then the detection part is Zhuo Ma's: the plugin `pipeline/errors/detection_spatial_v1.py`, copied unchanged from
+`feature/esmini-perception` (commit `2ff8c8e`; still the same at `5ebbfb5`), with her K-Radar values. The plugin is
+described in [DETECTION_SPATIAL_V1.md](DETECTION_SPATIAL_V1.md). Her documents link to other files of her branch that
+are not copied here. Her fitting code, tests, false-positive plugin and scenario registry stay on her branch: merged
+whole, it renames the scenarios and removes the tracked scenario files.
 
 ```
 p_miss = min(0.5, base + range_slope · max(0, d − 20 m) + angle_slope · max(0, |angle| − 5°))
 ```
+
+### Her refit of 2026-12-04 (the unit's values since 2026-12-06)
+
+Copied from `5ebbfb5`: [KRADAR_DETECTION_FIT_20261204.md](KRADAR_DETECTION_FIT_20261204.md) (the fit),
+[KRADAR_DETECTION_IDENTITY_20261204.md](KRADAR_DETECTION_IDENTITY_20261204.md) (which box belongs to which car),
+[KRADAR_MISSING_DETECTION_REPORT_EN_20261204.md](KRADAR_MISSING_DETECTION_REPORT_EN_20261204.md) (the data) and
+[SPATIAL_MARKOV_VALIDATION_20261203.md](SPATIAL_MARKOV_VALIDATION_20261203.md); the values are
+`docs/calibration/kradar_detection_partial_20261204/<detector>_parameters.json`. Against her first fit:
+
+- The class is ignored: a box of the other class on the car counts as seen. The class is `classify`'s part.
+- A box that overlaps the car by less than half, but that the trackers tie to the same car in the frames around it,
+  counts as seen, with its position and size error (201 frames over the three detectors). In the unit that error is
+  `fitted`'s and `size_bearing`'s part.
+- Frames with boxes where it is unclear which car a box belongs to are left open in the fit (its likelihood sums over
+  seen and missed) instead of being counted as missed.
+- Unchanged: every Sedan and BusOrTruck with its centre in 0–72 m ahead and 16 m to each side, her own split of the 58
+  drives, the same model and fixed 20 m / 5° / 0.5 settings.
+
+She writes that her first values describe failed matches, not missed cars, and should not be used as a detection fit;
+the new ones she calls reference values for sensitivity studies, not a calibrated miss process.
+
+| | ASF | PV-RCNN++ | L4DR |
+|---|---|---|---|
+| `base_miss_rate` | 0.050 | 0.121 | 0.024 |
+| `range_slope_per_m` | 0.0048 | 0.0021 | 0.0038 |
+| `angle_slope_per_deg` | 0.0087 | 0.0057 | 0.0066 |
+| `miss_mean_s` | 0.65 s | 0.80 s | 0.73 s |
+| `recovery_range_decay_per_m` | 0.0069 | 0 | 0 |
+| `recovery_angle_decay_per_deg` | 0.0153 | 0.0104 | 0.0105 |
+| Missed frames straight ahead at 10 / 20 / 35 / 60 m | 5.0 / 5.0 / 12.2 / 24.2% | 12.1 / 12.1 / 15.3 / 20.6% | 2.4 / 2.4 / 8.0 / 17.5% |
+| Mean loss at 10 / 60 m | 0.65 / 0.85 s | 0.80 / 0.80 s | 0.73 / 0.73 s |
+| Her model at the lead's place in the log, 0–25 / 25–45 / 45–72 m | 5.7 / 12.6 / 22.5% | 12.5 / 15.5 / 19.9% | 2.9 / 8.3 / 16.2% |
+| The lead in the log, box overlap of half or more, class ignored | 5.8 / 4.4 / 8.0% | 8.7 / 8.6 / 15.0% | 4.6 / 4.6 / 6.5% |
+
+The last two rows use all 58 drives (lead Sedans, `output/kradar/compare_fn_zhuo_20261202` flags). Her new rule keeps a
+few more frames as seen than the last row, so that row is, if anything, high. Under 25 m the refit is close to the lead
+for ASF and L4DR and about 4 points above it for PV-RCNN++; beyond 25 m it is still two to three times the lead,
+because it counts every car in the area. Losses get longer than in her first fit (0.65–0.80 s against 0.57–0.61 s),
+while the lead's miss runs last 0.25–0.35 s; her own check agrees: run freely on her test drives, the model's
+unassigned runs last 0.46–0.49 s against 0.26–0.31 s observed. Crash shares with it stay an upper case for the car
+ahead. The run with it is `experiments/unit_kradar_detection_1204.json`, paired with `unit_kradar_width`.
+
+### Her first fit of 2026-12-01 (the unit's values 2026-12-03 to 2026-12-06)
+
+Described in [KRADAR_FN_FIT_SUMMARY_ZH_EN.md](KRADAR_FN_FIT_SUMMARY_ZH_EN.md) and
+[KRADAR_FN_CALIBRATION_20261201.md](KRADAR_FN_CALIBRATION_20261201.md) (both now carry her note of 2026-12-04); the
+values are `fits.spatial_markov.parameters` in `docs/calibration/kradar_fn_corrected_20261201/fit/<detector>_fit.json`.
+They stay for the record of `unit_kradar_spatial`, `unit_kradar_spatial_nosize` and `unit_kradar_width`.
 
 | | ASF | PV-RCNN++ | L4DR |
 |---|---|---|---|
@@ -59,8 +104,8 @@ p_miss = min(0.5, base + range_slope · max(0, d − 20 m) + angle_slope · max(
 | The lead in the log (`fitted`, not used by the unit now) at 0–25 / 25–45 / 45–72 m | 4.3 / 4.9 / 7.0% | 5.7 / 6.6 / 10.7% | 1.9 / 4.7 / 6.5% |
 | Mean miss run of the lead in the log | 0.26 s | 0.35 s | 0.25 s |
 
-What the two fits count differs, so the unit now misses the car ahead more often and for longer than the lead of the
-log was missed:
+What the two fits count differs, so with it the unit missed the car ahead more often and for longer than the lead of
+the log was missed:
 
 - Hers: every Sedan and BusOrTruck with its centre in 0–72 m ahead and 16 m to each side, all 58 drives split into her
   own train, validation and test drives; a car is detected when a box of the same class overlaps its box by half or
@@ -101,8 +146,8 @@ The class bins rest on 214-376 boxes above a ratio of 1.1 and 16-66 wrong lead f
   and predicted frames, the same seen flag, speed and gap to the near end (centre range minus half the length) as
   `detection_spatial_v1` and `fitted` alone, to 1e-9 m.
 - Detection: the frames `fitted` handles as missed are exactly the frames `detection_spatial_v1` hides, with
-  `lost_target` `vanish` and `predict` (`FittedTests`); the unit's detection values equal her fit file of the same
-  detector.
+  `lost_target` `vanish` and `predict` (`FittedTests`); the unit's detection values equal her refit file
+  (`kradar_detection_partial_20261204/<detector>_parameters.json`) of the same detector.
 - HiDrive reacts to that gap: in `size_geometry` (2026-11-10, rechecked step by step 2026-11-27) a length error with
   `keep` `near_end` left the brake command equal to the run without error at every 0.01 s step (to about 1e-6).
 - `classify`: it changes no value the controller gets, draws once per 0.1 s frame, keeps the last measured class while

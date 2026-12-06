@@ -1,0 +1,22 @@
+{
+  "pipeline/sensor-data/KRadar/reference/kradar_P3.parquet": "6e56ec8a48457978a932874b3ceb482f9b96e5240da3035ff5394185e21ae5ea",
+  "pipeline/sensor-data/KRadar-new/kradar_asf.parquet": "5bee683e6647d2417035d1fd15f47408aee3126742051c4cfe229b1eac1213dc",
+  "pipeline/sensor-data/KRadar-new/kradar_l4dr.parquet": "68bea8e34e7cda0420c5bcf62f91c409b307a2e4f40d6d0a994c4046861d1238",
+  "pipeline/sensor-data/KRadar-new/kradar_pvrcnn.parquet": "d56903b2db46c45591912ec7e0542a82cc545541917f3fc1996cb3f571625a04",
+  "pipeline/sensor-data/KRadar-new/README.md": "1915359ef5a1f3e12a9dcc2f3571f226ad3a422c5a7fa19540675c934a41a27e",
+  "pipeline/sensor-data/KRadar-new/_files.json": "9221f80d3b4bb96e9e92c9e239db406ad1d0ab66c6cc8310e7df607f9458ee38",
+  "pipeline/sensor-data/KRadar/reference/kradar_P3.md": "f4185242ac3016717c8321e3d4b5d728b76e564a92ccb7a26a5706aa4908eabb",
+  "pipeline/calibration/identity.py": "0719b744de80450d3720a7c35eca59136e3fea2251383074f1d577d1e3e90afa",
+  "pipeline/calibration/kradar.py": "19eaeb4a722bd97c209bb53b447cce0a05a600bebc761c40e04d158960d85507",
+  "tools/audit_kradar_identity.py": "90f27546fdc05b955a8cf8aec2b685275559e7bc299d76410b05d6c432c0793f",
+  "pipeline/calibration/partial.py": "d2b50467ac8f7a836dd4fc1037b032982cbdfe3fddddb2ef960d899e6f571d3c",
+  "pipeline/calibration/partial_forward.c": "29e71879e96961ebe8781ef23b8a6a8c2ff8da81350e2a561d36bc00741432cc",
+  "pipeline/calibration/fit.py": "b27666dcae50c7c51cb9293598911aeb7d95de51113257eba3dc3b8bb24d774c",
+  "pipeline/calibration/validate_spatial.py": "1d6f2299ef3e0ddb332a4ec791f2afa57e9ebc8c0dc28ebac3447bf3e82c48db",
+  "pipeline/errors/detection_spatial_v1.py": "1cd61a5afaa3570260bc18801014ce32893ce33a7edcb649b544d76a334cec0d",
+  "pipeline/errors/frames.py": "d4e561d9392b47966c0cb0ee868fbc7aeda5f6e1257425c4ec71e8217b075479",
+  "tools/fit_kradar_partial.py": "0686add6510e2f4e9327aa787899b9db9d804326e558d6a363db2ad9e69ff922",
+  "output/kradar_identity_audit_20261204/asf_identity_labels.parquet": "354decf68133205de09d9ba2cad25a0df26bab46caa3cf5cbcca79d71fdeabc8",
+  "output/kradar_identity_audit_20261204/pvrcnn_identity_labels.parquet": "b97437e837baf28062162ea14feee5abf34a46792e76193c689775b5df95530c",
+  "output/kradar_identity_audit_20261204/l4dr_identity_labels.parquet": "4a5d4d2149748c4df2c1323b5d68c87824947cee0e1809c51b873c801c74b406"
+}

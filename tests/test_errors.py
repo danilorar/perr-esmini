@@ -775,18 +775,22 @@ class UnitTests(unittest.TestCase):
             self.assertEqual(unit['size_bearing'][key], expected, key)
 
     def test_unit_detection_is_the_spatial_markov_fit_of_the_same_detector(self):
-        """Zhuo Ma's K-Radar fit (docs/KRADAR_FN_FIT_SUMMARY_ZH_EN.md), copied from feature/esmini-perception."""
+        """Zhuo Ma's K-Radar refit of 2026-12-04 (docs/KRADAR_DETECTION_FIT_20261204.md), copied from
+        feature/esmini-perception 5ebbfb5; her 2026-12-01 fit stays for the record of unit_kradar_spatial."""
         single = json.loads((REPO / 'configs' / 'unit_kradar.json').read_text(encoding='utf-8'))['errors']
         unit = {entry['type']: entry for entry in single}
         self.assertEqual((unit['fitted']['misses_from'], unit['fitted'].get('misses', True)), ('earlier_plugin', True))
-        folder = REPO / 'docs' / 'calibration' / 'kradar_fn_corrected_20261201' / 'fit'
+        folder = REPO / 'docs' / 'calibration' / 'kradar_detection_partial_20261204'
         for profile in ('asf', 'pvrcnn', 'l4dr'):
-            fit = json.loads((folder / f'{profile}_fit.json').read_text(encoding='utf-8'))
-            self.assertEqual(fit['selected_by_validation'], 'spatial_markov')
-            values = fit['fits']['spatial_markov']['parameters']
+            values = json.loads((folder / f'{profile}_parameters.json').read_text(encoding='utf-8'))
             config([{'type': 'detection_spatial_v1', **values}])            # every fitted value is a valid setting
             if profile == unit['fitted']['profile']:
                 self.assertEqual({key: value for key, value in unit['detection_spatial_v1'].items() if key != 'type'}, values)
+        old = REPO / 'docs' / 'calibration' / 'kradar_fn_corrected_20261201' / 'fit'
+        for profile in ('asf', 'pvrcnn', 'l4dr'):
+            fit = json.loads((old / f'{profile}_fit.json').read_text(encoding='utf-8'))
+            self.assertEqual(fit['selected_by_validation'], 'spatial_markov')
+            config([{'type': 'detection_spatial_v1', **fit['fits']['spatial_markov']['parameters']}])
 
     def test_spatial_unit_grid_is_the_unit_of_each_detector(self):
         """experiments/unit_kradar_spatial.json (the run of 2026-12-03 morning): per detector her detection values, the
@@ -819,7 +823,8 @@ class UnitTests(unittest.TestCase):
 
     def test_width_unit_grid_is_the_spatial_unit_with_the_width_law(self):
         """experiments/unit_kradar_width.json: unit_kradar_spatial with the width of Yecheng Wang's lead fit
-        (docs/calibration/size_bearing_lead_20261203.json); its pvrcnn group is configs/unit_kradar.json."""
+        (docs/calibration/size_bearing_lead_20261203.json); its pvrcnn group was configs/unit_kradar.json until the
+        detection refit of 2026-12-04, and is it now apart from the detection values."""
         from pipeline import grid as grids
         spatial = json.loads((REPO / 'experiments' / 'unit_kradar_spatial.json').read_text(encoding='utf-8'))
         width = json.loads((REPO / 'experiments' / 'unit_kradar_width.json').read_text(encoding='utf-8'))
@@ -837,11 +842,38 @@ class UnitTests(unittest.TestCase):
             for key in WIDTH_LAW:
                 self.assertEqual(new['set'][f'errors.size_bearing.{key}'], law[new['name']][key])
         job = next(job for job in grids.expand({**width, 'scenarios': ['gidas_1549178']}) if job['group'] == 'pvrcnn')
+        self.assertEqual(job['config']['errors'][1:], config(single)['errors'][1:])
+
+    def test_refit_unit_grid_is_the_width_unit_with_her_new_detection(self):
+        """experiments/unit_kradar_detection_1204.json: unit_kradar_width with Zhuo Ma's refit of 2026-12-04 per detector
+        (docs/calibration/kradar_detection_partial_20261204); nothing else changes; its pvrcnn group is
+        configs/unit_kradar.json."""
+        from pipeline import grid as grids
+        width = json.loads((REPO / 'experiments' / 'unit_kradar_width.json').read_text(encoding='utf-8'))
+        refit = json.loads((REPO / 'experiments' / 'unit_kradar_detection_1204.json').read_text(encoding='utf-8'))
+        folder = REPO / 'docs' / 'calibration' / 'kradar_detection_partial_20261204'
+        single = json.loads((REPO / 'configs' / 'unit_kradar.json').read_text(encoding='utf-8'))['errors']
+        self.assertEqual((refit['base'], refit['scenarios']), (width['base'], width['scenarios']))
+        self.assertEqual([g['name'] for g in refit['groups']], [g['name'] for g in width['groups']])
+        for old, new in zip(width['groups'], refit['groups']):
+            self.assertEqual(new.get('seeds'), old.get('seeds'))
+            self.assertEqual(set(new['set']), set(old['set']))
+            changed = {key for key in new['set'] if new['set'][key] != old['set'][key]}
+            self.assertTrue(all(key.startswith('errors.detection_spatial_v1.') for key in changed), new['name'])
+            if new['name'] == 'no_error':
+                self.assertEqual(changed, set())
+                continue
+            values = json.loads((folder / f'{new["name"]}_parameters.json').read_text(encoding='utf-8'))
+            for key, value in values.items():
+                self.assertEqual(new['set'][f'errors.detection_spatial_v1.{key}'], value, f'{new["name"]} {key}')
+        jobs = list(grids.expand({**refit, 'scenarios': ['gidas_1549178']}))
+        self.assertEqual(len(jobs), 31)
+        job = next(job for job in jobs if job['group'] == 'pvrcnn')
         self.assertEqual(job['config']['errors'], config(single)['errors'])
 
     def test_spatial_detection_gives_its_base_rate_near_and_more_far_away(self):
-        values = json.loads((REPO / 'docs' / 'calibration' / 'kradar_fn_corrected_20261201' / 'fit' / 'pvrcnn_fit.json')
-                            .read_text(encoding='utf-8'))['fits']['spatial_markov']['parameters']
+        values = json.loads((REPO / 'docs' / 'calibration' / 'kradar_detection_partial_20261204' / 'pvrcnn_parameters.json')
+                            .read_text(encoding='utf-8'))
         from pipeline.errors import detection_spatial_v1
         ego = {'x': 0.0, 'y': 0.0, 'heading': 0.0}
         for gap, share in ((15.0, values['base_miss_rate']), (50.0, values['base_miss_rate'] + 30.0 * values['range_slope_per_m'])):

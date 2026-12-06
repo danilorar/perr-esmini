@@ -1,0 +1,26 @@
+{
+  "independent_scalar_recount": {
+    "asf": {
+      "recordings": 12,
+      "seeds": 100,
+      "observed_and_all_simulated_episode_counts_equal": true,
+      "rows": 1378953
+    },
+    "pvrcnn": {
+      "recordings": 12,
+      "seeds": 100,
+      "observed_and_all_simulated_episode_counts_equal": true,
+      "rows": 1378953
+    },
+    "l4dr": {
+      "recordings": 12,
+      "seeds": 100,
+      "observed_and_all_simulated_episode_counts_equal": true,
+      "rows": 1378953
+    }
+  },
+  "simultaneous_generator_checks": 156,
+  "generator_checks_consistent": 156,
+  "all_generator_checks_consistent": true,
+  "raw_inputs_parameters_and_analysis_source_unchanged": true
+}

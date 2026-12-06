@@ -1,0 +1,180 @@
+{
+  "asf": {
+    "rows": 75716,
+    "recordings": 58,
+    "status_counts": {
+      "geometric_match": 60803,
+      "unresolved_association": 13169,
+      "no_exported_boxes": 1663,
+      "temporal_supported_match": 81
+    },
+    "class_errors_among_associated": 1992,
+    "baseline_unmatched": 14913,
+    "unmatched_after_recovery": 14832,
+    "baseline_unmatched_percent": 19.69596914786835,
+    "unmatched_after_recovery_percent": 19.588990437952347,
+    "recovered_rows": 81,
+    "recovered_center_error_m_quantiles": {
+      "0.0": 0.5395620804439596,
+      "0.5": 1.0705383680957383,
+      "0.9": 1.851339817824315,
+      "1.0": 2.7906425856715296
+    },
+    "recovered_iou_quantiles": {
+      "0.0": 0.15089945634780358,
+      "0.5": 0.43364287437671734,
+      "0.9": 0.4912900852302019,
+      "1.0": 0.4984808629095328
+    },
+    "unassigned_no_export_percent": 2.1963653653124835,
+    "unresolved_percent": 17.392625072639866,
+    "tracker_audit": {
+      "trackers": {
+        "track_id_baseline": {
+          "missing_rows": 0,
+          "duplicate_frame_rows": 0
+        },
+        "track_id_simpletrack": {
+          "missing_rows": 0,
+          "duplicate_frame_rows": 0
+        },
+        "track_id_immortal": {
+          "missing_rows": 0,
+          "duplicate_frame_rows": 0
+        }
+      },
+      "valid_tracker_rows": 70427,
+      "strong_anchor_rows": 48113,
+      "rejected_intervals": {
+        "missing_frame_or_tracker_disagreement": 661,
+        "different_reference_at_anchors": 18
+      },
+      "accepted_bridge_rows": 81,
+      "max_bridge_frames": 5,
+      "anchor_iou": 0.7
+    },
+    "legacy_same_class_unmatched": 16903,
+    "legacy_class_agnostic_unmatched": 14913,
+    "recovered_previously_class_agnostic_unmatched": 81,
+    "binary_fn_distribution_available": false
+  },
+  "l4dr": {
+    "rows": 75716,
+    "recordings": 58,
+    "status_counts": {
+      "geometric_match": 65339,
+      "unresolved_association": 9318,
+      "no_exported_boxes": 1053,
+      "temporal_supported_match": 6
+    },
+    "class_errors_among_associated": 1928,
+    "baseline_unmatched": 10377,
+    "unmatched_after_recovery": 10371,
+    "baseline_unmatched_percent": 13.705161392572244,
+    "unmatched_after_recovery_percent": 13.697237043689578,
+    "recovered_rows": 6,
+    "recovered_center_error_m_quantiles": {
+      "0.0": 0.6746858820261973,
+      "0.5": 0.9213108030025543,
+      "0.9": 1.3347453567395815,
+      "1.0": 1.4805517753572786
+    },
+    "recovered_iou_quantiles": {
+      "0.0": 0.23319462875572,
+      "0.5": 0.4127871846356125,
+      "0.9": 0.4619962362645046,
+      "1.0": 0.47759554944268506
+    },
+    "unassigned_no_export_percent": 1.3907232289080247,
+    "unresolved_percent": 12.306513814781551,
+    "tracker_audit": {
+      "trackers": {
+        "track_id_baseline": {
+          "missing_rows": 0,
+          "duplicate_frame_rows": 0
+        },
+        "track_id_simpletrack": {
+          "missing_rows": 0,
+          "duplicate_frame_rows": 4318
+        },
+        "track_id_immortal": {
+          "missing_rows": 0,
+          "duplicate_frame_rows": 0
+        }
+      },
+      "valid_tracker_rows": 94670,
+      "strong_anchor_rows": 42990,
+      "rejected_intervals": {
+        "competing_geometric_match": 394,
+        "missing_frame_or_tracker_disagreement": 862,
+        "different_reference_at_anchors": 5
+      },
+      "accepted_bridge_rows": 6,
+      "max_bridge_frames": 5,
+      "anchor_iou": 0.7
+    },
+    "legacy_same_class_unmatched": 12167,
+    "legacy_class_agnostic_unmatched": 10377,
+    "recovered_previously_class_agnostic_unmatched": 6,
+    "binary_fn_distribution_available": false
+  },
+  "pvrcnn": {
+    "rows": 75716,
+    "recordings": 58,
+    "status_counts": {
+      "geometric_match": 60925,
+      "unresolved_association": 12205,
+      "no_exported_boxes": 2472,
+      "temporal_supported_match": 114
+    },
+    "class_errors_among_associated": 2203,
+    "baseline_unmatched": 14791,
+    "unmatched_after_recovery": 14677,
+    "baseline_unmatched_percent": 19.53484072058746,
+    "unmatched_after_recovery_percent": 19.38427809181679,
+    "recovered_rows": 114,
+    "recovered_center_error_m_quantiles": {
+      "0.0": 0.39400560853663014,
+      "0.5": 1.2116313534322256,
+      "0.9": 2.252975861398437,
+      "1.0": 2.961025256166265
+    },
+    "recovered_iou_quantiles": {
+      "0.0": 0.17979352554199618,
+      "0.5": 0.3938018383202131,
+      "0.9": 0.48773443851184123,
+      "1.0": 0.4999282528119399
+    },
+    "unassigned_no_export_percent": 3.2648317396587245,
+    "unresolved_percent": 16.119446352158064,
+    "tracker_audit": {
+      "trackers": {
+        "track_id_baseline": {
+          "missing_rows": 0,
+          "duplicate_frame_rows": 0
+        },
+        "track_id_simpletrack": {
+          "missing_rows": 0,
+          "duplicate_frame_rows": 0
+        },
+        "track_id_immortal": {
+          "missing_rows": 0,
+          "duplicate_frame_rows": 0
+        }
+      },
+      "valid_tracker_rows": 71536,
+      "strong_anchor_rows": 50325,
+      "rejected_intervals": {
+        "missing_frame_or_tracker_disagreement": 988,
+        "different_reference_at_anchors": 24
+      },
+      "accepted_bridge_rows": 120,
+      "max_bridge_frames": 5,
+      "anchor_iou": 0.7
+    },
+    "legacy_same_class_unmatched": 16994,
+    "legacy_class_agnostic_unmatched": 14791,
+    "recovered_previously_class_agnostic_unmatched": 114,
+    "binary_fn_distribution_available": false
+  }
+}

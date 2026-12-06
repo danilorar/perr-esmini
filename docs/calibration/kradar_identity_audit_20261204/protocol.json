@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-04",
+  "scope": "object availability, not class-sensitive benchmark FN",
+  "eligible_reference_classes": [
+    "Sedan",
+    "BusOrTruck"
+  ],
+  "roi": {
+    "x": [
+      0.0,
+      72.0
+    ],
+    "y": [
+      -16.0,
+      16.0
+    ],
+    "z": [
+      -2.0,
+      7.6
+    ]
+  },
+  "matching_competition": "all reference classes and positions before evaluation mask",
+  "geometric_association": "class agnostic, BEV IoU >= 0.5, maximum cardinality then IoU",
+  "anchor_iou": 0.7,
+  "max_bridge_frames": 5,
+  "period_s": 0.1,
+  "trackers": [
+    "track_id_baseline",
+    "track_id_simpletrack",
+    "track_id_immortal"
+  ],
+  "bridge": "same reference at both unique anchors; every interior frame has a raw box and reference; three tracker IDs agree; no duplicate IDs or competing association",
+  "inference_status": "track-supported inference, not independently labelled true identity",
+  "unresolved_policy": "missed=null; reject binary calibration; never silently drop rows",
+  "no_export_policy": "missed=true only where the frame has no exported candidates per README",
+  "thresholds_status": "conservative analysis choices, not fitted to FN rate or controller results",
+  "no_parameter_fit": true,
+  "raw_inputs_unchanged": true
+}

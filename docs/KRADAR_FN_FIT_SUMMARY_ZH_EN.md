@@ -2,6 +2,10 @@
 
 **2026-12-01 · corrected set 2026-11-25 · FN only · exploratory fit**
 
+> 2026-12-04：以下为历史同类 IoU 匹配口径，不能作为项目单独 Detection 模块的标定；[新的身份关联审计](KRADAR_DETECTION_IDENTITY_20261204.md)已分离部分分类和框误差。[保留未知身份的参考参数拟合](KRADAR_DETECTION_FIT_20261204.md)现已完成，仍依赖观测模型假设，并存在数据复现偏差。
+>
+> These historical parameters describe class-sensitive IoU matching failures, not isolated object availability. A [subsequent reference fit](KRADAR_DETECTION_FIT_20261204.md) now retains unresolved identities using an explicit observation model. It remains assumption-dependent and does not fully reproduce the test data.
+
 ## 中文总结
 
 已完成三个新版检测器导出的全量解析、帧/坐标/轨迹审计、一对一匹配、参数拟合与录制级留出验证。使用用户确认配套的 P3 参考标签，未混用旧 candidates，原始数据未改动。
