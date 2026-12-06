@@ -186,7 +186,7 @@ def main():
 
     n_panels = 3 if has_baseline else 2
     fig, axes = plt.subplots(1, n_panels,
-                             figsize=(6.5 * n_panels, 5.5),
+                             figsize=(7.0 * n_panels, 4.2),   # shorter → smaller height on poster
                              constrained_layout=True)
     if n_panels == 2:
         ax_miss, ax_off = axes

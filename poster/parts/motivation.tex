@@ -1,0 +1,38 @@
+% The pitch: problem, what we built, headline result, selling points
+\large
+\textbf{A driving function can pass every simulated test and still fail on the
+road, because the simulator never shows it what a real sensor sees.} We built a
+plug-in perception error model that makes the simulated sensor miss, mismeasure
+and misclassify objects the way a real 4D radar does, and used it to test three
+advanced driver assistance systems: emergency AEB, adaptive cruise control (ACC)
+and an ALKS (R157) automated lane-keeping system against 101 real-world rear-end
+crash cases.
+\textbf{Radar errors break AEB and ACC but leave ALKS unaffected — robustness is
+an architectural property of the controller, not a question of sensor quality.}
+
+\vspace{0.5em}
+% Three esmini screenshots. To replace a placeholder, swap \screenshot{...}
+% for \includegraphics[width=\linewidth]{content-images/<file>}.
+\newcommand{\screenshot}[1]{%
+  \begin{tikzpicture}
+    \fill[ChalmersBlue!6] (0,0) rectangle (\linewidth,0.38\linewidth);
+    \draw[ChalmersBlue!40, dashed, line width=1pt] (0,0) rectangle (\linewidth,0.38\linewidth);
+    \node[align=center, text=ChalmersBlue!70, font=\small]
+      at (0.5\linewidth,0.19\linewidth) {esmini screenshot\\#1};
+  \end{tikzpicture}}
+\normalsize
+\begin{minipage}[t]{0.32\linewidth}\centering
+\screenshot{CCR, stationary target}\\[0.3em]
+{\small (a) Car-to-car rear, stationary}\\[0.1em]
+{\small \ctrl{AEBcol}{AEB} \quad \ctrl{ALKScol}{ALKS}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\screenshot{CCR, braking target}\\[0.3em]
+{\small (b) Car-to-car rear, braking}\\[0.1em]
+{\small \ctrl{AEBcol}{AEB} \quad \ctrl{ACCcol}{ACC} \quad \ctrl{ALKScol}{ALKS}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\screenshot{VRU-CB, crossing cyclist}\\[0.3em]
+{\small (c) Cyclist crossing the road}\\[0.1em]
+{\small \ctrl{AEBcol}{AEB}}
+\end{minipage}

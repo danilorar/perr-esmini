@@ -1,0 +1,153 @@
+% One-page project abstract (advertisement), built on the WASP poster
+% template (baposter class). To update the content, edit the files in parts/.
+% parts/header.tex holds title, authors and logo.
+% Compile with pdfLaTeX (Overleaf: default). Must stay on ONE page.
+
+% fontscale: smaller value = larger text (template default 0.292)
+\documentclass[a0paper,portrait,fontscale=0.285,keeplinks]{baposter}
+\usepackage{relsize}
+\usepackage{url}
+\usepackage{epstopdf}
+\usepackage[utf8]{inputenc}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage[labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{mathtools}
+\usepackage[nolinks]{qrcode}  % black QR codes (hyperref would recolour them)
+\usepackage{multicol}
+\usepackage[colorlinks=true,urlcolor=ChalmersBlue,linkcolor=ChalmersBlue]{hyperref}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.multipart}
+
+% PATHS
+\graphicspath{{template-images/}{content-images/}}
+
+% FONTS
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\mytitlefont}{\fontfamily{cmss}\selectfont }
+\newcommand{\mytextfont}{\fontfamily{cmr}\selectfont }
+
+% COLOURS
+\definecolor{ChalmersBlue}{HTML}{003050}
+\definecolor{ChalmersGrey}{HTML}{4A4F55}
+\colorlet{wasp_text}{ChalmersBlue}
+\colorlet{wasp_banner_light}{ChalmersBlue}
+\colorlet{wasp_banner_dark}{ChalmersGrey}
+\colorlet{waspblue}{ChalmersBlue}
+\colorlet{waspgrey}{ChalmersGrey}
+\colorlet{Navy}{ChalmersBlue}
+
+% One colour per controller (Okabe-Ito, colour-blind safe).
+% Use the same HEX codes in the Python plotting script.
+%   AEB  #D55E00   ACC  #009E73   ALKS  #CC79A7
+\definecolor{AEBcol}{HTML}{D55E00}
+\definecolor{ACCcol}{HTML}{009E73}
+\definecolor{ALKScol}{HTML}{CC79A7}
+\definecolor{REFcol}{HTML}{0072B2}
+\newcommand{\ctrl}[2]{\textcolor{#1}{\rule{0.55em}{0.55em}}\,#2}
+
+% LIST SETTINGS
+\setlist{itemsep=.1em, leftmargin=1em}
+
+% Highlight box
+\tcbset{colback=waspblue!6, colframe=waspblue, boxrule=1pt, arc=2mm,
+        left=3mm, right=3mm, top=2mm, bottom=2mm}
+
+% Citations
+\newcommand{\rref}[1]{\textsuperscript{[#1]}}
+\newcommand{\placeholder}[1]{{\color{black!50}[\textit{#1}]}}
+
+% COMMANDS
+\newcommand\thetitle{}\renewcommand\title[1]{\renewcommand\thetitle{#1}}
+\newcommand\thesubtitle{}\newcommand\subtitle[1]{\renewcommand\thesubtitle{#1}}
+\newcommand\theauthor{}\renewcommand\author[1]{\renewcommand\theauthor{#1}}
+\newcommand\thedepinfo{}\newcommand\depinfo[1]{\renewcommand\thedepinfo{#1}}
+\newcommand\thesupervisors{}\newcommand\supervisors[1]{\renewcommand\thesupervisors{#1}}
+\newcommand\theuniversitylogo{}\newcommand\universitylogo[1]{\renewcommand\theuniversitylogo{#1}}
+\newcommand\thecompanylogo{}\newcommand\companylogo[1]{\renewcommand\thecompanylogo{#1}}
+
+\input{parts/header}
+
+\makeatletter
+\newlength{\bandgap}\setlength{\bandgap}{-0.9em}
+\background{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ChalmersBlue] (current page.north west) rectangle
+      ($(current page.north east)+(0,-\baposter@basemargin-0.093\textheight-\bandgap)$)
+      coordinate (bandSE);
+    \node[anchor=south east, inner sep=0pt, text=white, font=\mytitlefont\small]
+      at ($(bandSE)+(-2.2em,0.9em)$) {TME180 Automotive Engineering Project \,|\, 2026};
+  \end{tikzpicture}}
+\makeatother
+
+\begin{document}
+\begin{poster}{
+ grid=false,
+ colspacing=1em,
+ columns=2,
+ boxpadding=.5cm,
+ headerColorOne=wasp_banner_light,
+ borderColor=wasp_banner_light,
+ headerFontColor=white,
+ textborder=faded,
+ headerborder=open,
+ headershape=roundedright,
+ headershade=plain,
+ background=user,
+ headerheight=0.093\textheight}
+%%% Eye catcher (unused)
+{}
+%%% Title
+{
+  \textcolor{white}{\mytitlefont \LARGE\bfseries \thetitle}
+}
+%%% Authors
+{
+  \vspace{0.4em}
+  \textcolor{white}{\large \theauthor\\[0.2em]
+  \normalsize \thedepinfo\\
+  Supervisors: \thesupervisors\\}
+}
+%%% Logo
+{
+  \begin{minipage}{8cm}
+    \centering
+    \vspace{0.1cm}
+    \theuniversitylogo
+  \end{minipage}
+}
+
+%%% ---------------------------------------------------------------------
+\headerbox{\mytitlefont Why this matters}{name=pitch,column=0,span=2,row=0}{
+  \mytextfont
+  \input{parts/motivation}
+}
+
+\headerbox{\mytitlefont How it works}{name=method,column=0,span=2,below=pitch}{
+  \mytextfont
+  \input{parts/methods}
+}
+
+% Bottom row anchored to the page bottom (fixed height).
+% row=0.84 leaves ~27% of page height for "What we found".
+\headerbox{\mytitlefont Who can use it}{name=use,column=0,span=1,row=0.87,above=bottom}{
+  \mytextfont
+  \input{parts/use}
+}
+
+\headerbox{\mytitlefont References}{headerColorOne=wasp_banner_dark, borderColor=wasp_banner_dark,
+  name=refs,column=1,span=1,row=0.87,above=bottom}{
+  \mytextfont
+  \input{parts/references}
+}
+
+% "What we found" spans the full width between "How it works" and the bottom row.
+\headerbox{\mytitlefont What we found}{name=results,column=0,span=2,below=method,above=use}{
+  \mytextfont
+  \input{parts/results}
+}
+
+\end{poster}
+\end{document}
