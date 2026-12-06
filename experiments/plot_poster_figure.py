@@ -108,7 +108,7 @@ def panel_baseline(ax, rows):
     ax.set_xticks(x)
     ax.set_xticklabels([CTRL_LABELS[c] for c in CONTROLLERS], fontsize=10)
     ax.set_ylabel('Collision rate', fontsize=11)
-    ax.set_ylim(0, 1.05)
+    ax.set_ylim(0, 0.20)   # zoom to 20% — all bars are under 10%, 100% wastes space
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda y, _: f'{y:.0%}'))
     ax.grid(axis='y', alpha=0.3)
     ax.set_title('(a) Perfect vs K-Radar perception', fontsize=12, fontweight='bold', pad=6)
@@ -151,11 +151,12 @@ def panel_curve(ax, rows, level_col, x_vals, group_key, kradar_x,
                 lw=2.2, ms=7, zorder=3)
         ax.fill_between(x_vals, lo_a, hi_a, color=c, alpha=0.15, zorder=2)
 
-    # K-Radar reference line
-    kx = kradar_x * 100 if pct_x else kradar_x
-    if kx in x_vals or min(x_vals) <= kx <= max(x_vals):
-        ax.axvline(kx, color='black', linestyle='--', lw=1.4, alpha=0.55,
-                   label='K-Radar', zorder=1)
+    # K-Radar reference line (skip if kradar_x is None)
+    if kradar_x is not None:
+        kx = kradar_x * 100 if pct_x else kradar_x
+        if min(x_vals) <= kx <= max(x_vals):
+            ax.axvline(kx, color='black', linestyle='--', lw=1.4, alpha=0.55,
+                       label='K-Radar', zorder=1)
 
     ax.set_xlabel(xlabel, fontsize=11)
     ax.set_ylabel('Collision rate', fontsize=11)
@@ -232,7 +233,7 @@ def main():
                 level_col='errors.fitted.offset_m',
                 x_vals=offset_levels,
                 group_key='offset_m',
-                kradar_x=KRADAR_OFFSET_M,
+                kradar_x=None,   # K-Radar offset=0 m coincides with y-axis — skip the line
                 xlabel='Range offset (m)',
                 panel_label=c_label,
                 pct_x=False)
