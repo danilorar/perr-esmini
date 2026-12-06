@@ -1,5 +1,5 @@
 % Architecture figure only. Text is sized for an A4 print.
-\vspace{-0.5em}
+\vspace{-0.8em}
 \noindent\hfil\resizebox{0.85\linewidth}{!}{%
 \begin{tikzpicture}[
   font=\small,
@@ -12,7 +12,7 @@
   aux/.style={->, line width=0.6pt, black!55},
   lab/.style={font=\footnotesize, text=black!60, align=center, inner sep=1pt},
 ]
-\node[mod] (det) at (0,0) {\textbf{Detection}\\seen / missed,\\in bursts};
+\node[mod, draw=Lost, line width=1.2pt, fill=Lost!8] (det) at (0,0) {\textbf{Detection}\\seen / missed,\\in bursts};
 \node[mod, anchor=west] (pos) at ($(det.east)+(7mm,8.5mm)$)
      {\textbf{Position error}\\range, lateral};
 \node[mod, anchor=west] (size) at ($(det.east)+(7mm,-8.5mm)$)
@@ -36,7 +36,7 @@
 \node[anchor=north west, font=\small\bfseries, text=Navy]
   at ($(pem.north west)+(1.5mm,-1mm)$) {Perception error model \textmd{(fitted to K-Radar)}};
 \node[io, anchor=east] (sim) at ($(pem.west |- det)+(-5mm,0)$)
-     {\textbf{esmini}\rref{3}\\true range,\\position,\\speed, size};
+     {\textbf{esmini}\rref{1}\\true range,\\position,\\speed, size};
 \draw[flow] (sim.east) -- (sim.east -| pem.west);
 \node[draw=black!70, line width=0.6pt, rounded corners=1.5pt,
       rectangle split, rectangle split parts=4,
@@ -44,9 +44,9 @@
       text width=24mm, align=center, inner sep=2.5pt, anchor=west] (ctl)
       at ($(pem.east |- out)+(5mm,0)$)
   {\textbf{Controller}\\under test
-   \nodepart{two}\ctrl{AEBcol}{AEB}
-   \nodepart{three}\ctrl{ACCcol}{ACC}
-   \nodepart{four}\ctrl{ALKScol}{ALKS (R157)\rref{5}}};
+   \nodepart{two}AEB
+   \nodepart{three}ACC
+   \nodepart{four}ALKS (R157)\rref{2}};
 \draw[flow] (out.east) -- (out.east -| ctl.west);
 \coordinate (low) at ($(pem.south)+(0,-4mm)$);
 \draw[aux] (ctl.south) -- (ctl.south |- low) -- ($(low -| sim.west)+(-4mm,0)$)
@@ -54,4 +54,4 @@
 \node[lab, below=0.5mm] at (low) {brake, throttle and steering commands, every frame};
 \end{tikzpicture}}
 
-\vspace{-0.6em}
+\vspace{-1.3em}

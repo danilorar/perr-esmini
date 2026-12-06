@@ -1,7 +1,10 @@
 % Testing setup: one labelled row per topic
-\renewcommand{\topicrule}{\vspace{0.4em}{\color{ChalmersBlue!25}\hrule height 0.6pt}\vspace{0.55em}}
 \small
-\topic{Sensor}{4D radar + lidar (L4DR), errors fitted to cars in real K-Radar\rref{1} drives.}
+\topic{Errors}{Lost target, wrong distance, wrong side position, wrong size.}
 \topicrule
-\topic{Tests}{\textbf{Rear-end:} 81 cases, TASC crash data\rref{6},\\avoided without errors; 51 Euro NCAP\rref{2}.\\
-  \textbf{Crossing cyclist:} 36 Euro NCAP.}
+\topic{Sensor}{4D radar + lidar (L4DR\rref{3}), errors fitted to cars in real K-Radar\rref{4} drives.}
+\topicrule
+\topic{Method}{Errors are applied separately and combined, and compared with a perfect sensor.}
+\topicrule
+\topic{Tests}{\textbf{Rear-end:} 81 TASC crash cases\rref{5} that AEB avoids with a perfect sensor, and 51 Euro NCAP tests\rref{6}.\\
+  \textbf{Crossing cyclist:} 36 Euro NCAP tests\rref{6}.}

@@ -40,7 +40,7 @@ def extra_crashes(prefix, grid, cases, kind):
     return pd.concat([first[first.group == group], second[second.group == prefix + group]]).hit.mean() - perfect
 
 
-def panel(ax, title, errors):
+def panel(ax, title, errors, sources):
     width = 0.8 / len(errors)
     for i, (label, colour, prefix, kind) in enumerate(errors):
         for x, (_, grid, cases) in enumerate(SITUATIONS):
@@ -50,12 +50,12 @@ def panel(ax, title, errors):
             ax.text(at, value + 0.15, shown, ha='center', fontsize=13 if shown else 11,
                     color='black' if shown else '#999999', fontweight='bold' if shown else 'normal')
             print(f'{title:24s}{label:28s}{cases:10s}{value:6.2f}')
-    for first, last, source in SOURCES:
-        ax.plot([first - 0.42, last + 0.42], [-2.95] * 2, color=BLUE, lw=1.1, clip_on=False)
-        ax.text((first + last) / 2, -3.15, source, ha='center', va='top', fontsize=10.5, color=BLUE)
+    for first, last, source in sources:
+        ax.plot([first - 0.42, last + 0.42], [-3.5] * 2, color=BLUE, lw=1.1, clip_on=False)
+        ax.text((first + last) / 2, -3.7, source, ha='center', va='top', fontsize=10.5, color=BLUE)
     ax.set_title(title, loc='left', x=0, fontweight='bold', fontsize=14.5, color=BLUE)
     ax.set_xticks(range(len(SITUATIONS)), [name for name, _, _ in SITUATIONS])
-    ax.set(xlim=(-0.5, 4.5), ylim=(0, 11.5), yticks=[])
+    ax.set(xlim=(-0.5, 4.5), ylim=(0, 12.5), yticks=[])
     ax.tick_params(length=0)
     ax.spines[['top', 'right', 'left']].set_visible(False)
     ax.spines['bottom'].set_color('#888888')
@@ -64,12 +64,12 @@ def panel(ax, title, errors):
 
 
 def main():
-    plt.rcParams.update({'font.sans-serif': ['Arial', 'Helvetica', 'DejaVu Sans'], 'font.size': 12.5,
+    plt.rcParams.update({'font.sans-serif': ['Arial', 'Helvetica', 'DejaVu Sans'], 'font.size': 12,
                          'pdf.fonttype': 42})
-    figure, axes = plt.subplots(1, 2, figsize=(11.9, 2.85), sharey=True, width_ratios=[1.2, 1])
-    figure.subplots_adjust(left=0.002, right=0.998, top=0.9, bottom=0.235, wspace=0.07)
-    panel(axes[0], '1. Each error alone', INDIVIDUAL)
-    panel(axes[1], '2. All errors combined', COMBINED)
+    figure, axes = plt.subplots(2, 1, figsize=(5.53, 4.55))
+    figure.subplots_adjust(left=0.003, right=0.997, top=0.945, bottom=0.13, hspace=0.5)
+    panel(axes[0], '1. Each error alone', INDIVIDUAL, [])
+    panel(axes[1], '2. All errors combined', COMBINED, SOURCES)
     figure.savefig(REPO / 'poster/content-images/poster_results.pdf')
 
 

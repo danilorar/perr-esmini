@@ -18,7 +18,6 @@
 \usepackage{enumitem}
 \usepackage{tcolorbox}
 \usepackage{mathtools}
-\usepackage[nolinks]{qrcode}  % black QR codes (hyperref would recolour them)
 \usepackage{multicol}
 \usepackage[colorlinks=true,urlcolor=ChalmersBlue,linkcolor=ChalmersBlue]{hyperref}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.multipart}
@@ -41,14 +40,8 @@
 \colorlet{waspgrey}{ChalmersGrey}
 \colorlet{Navy}{ChalmersBlue}
 
-% One colour per controller (Okabe-Ito, colour-blind safe).
-% Use the same HEX codes in the Python plotting script.
-%   AEB  #D55E00   ACC  #009E73   ALKS  #CC79A7
-\definecolor{AEBcol}{HTML}{D55E00}
-\definecolor{ACCcol}{HTML}{009E73}
-\definecolor{ALKScol}{HTML}{CC79A7}
-\definecolor{REFcol}{HTML}{0072B2}
-\newcommand{\ctrl}[2]{\textcolor{#1}{\rule{0.55em}{0.55em}}\,#2}
+% Orange always means "target lost" (same HEX code in experiments/plot_poster_figure.py; Okabe-Ito, colour-blind safe).
+\definecolor{Lost}{HTML}{D55E00}
 
 % LIST SETTINGS
 \setlist{itemsep=.1em, leftmargin=1em}
@@ -64,8 +57,8 @@
 % Labelled rows (What we test, What we found)
 \newcommand{\topic}[2]{%
   \noindent\begin{minipage}[t]{0.2\linewidth}\raggedright\textbf{\color{ChalmersBlue}#1}\end{minipage}\hfill
-  \begin{minipage}[t]{0.78\linewidth}\raggedright #2\end{minipage}\par}
-\newcommand{\topicrule}{\vspace{0.35em}{\color{ChalmersBlue!25}\hrule height 0.6pt}\vspace{0.45em}}
+  \begin{minipage}[t]{0.78\linewidth}\raggedright #2\strut\end{minipage}\par}
+\newcommand{\topicrule}{\vspace{0.4em}{\color{ChalmersBlue!25}\hrule height 0.6pt}\vspace{0.7em}}
 
 % COMMANDS
 \newcommand\thetitle{}\renewcommand\title[1]{\renewcommand\thetitle{#1}}
@@ -85,11 +78,12 @@
     \fill[ChalmersBlue] (current page.north west) rectangle
       ($(current page.north east)+(0,-\baposter@basemargin-0.1\textheight-\bandgap)$)
       coordinate (bandSE);
-    % TME180 banner text removed
+    \fill[Lost] (bandSE) rectangle ($(bandSE -| current page.west)+(0,-1.2mm)$);
   \end{tikzpicture}}
 \makeatother
 
 \begin{document}
+\frenchspacing
 \begin{poster}{
  grid=false,
  colspacing=1em,
@@ -143,21 +137,20 @@
   \input{parts/references}
 }
 
-% What we test and Who can use it side by side, same height.
-\headerbox{\mytitlefont\bfseries What we test}{name=setup,column=0,span=1,below=method,height=0.138}{
+% Left column: What we test above Who can use it. Right column: What we found.
+\headerbox{\mytitlefont\bfseries What we found}{name=results,column=1,span=1,below=method,above=refs}{
+  \mytextfont
+  \input{parts/results}
+}
+
+\headerbox{\mytitlefont\bfseries What we test}{name=setup,column=0,span=1,below=method}{
   \mytextfont
   \input{parts/setup}
 }
 
-\headerbox{\mytitlefont\bfseries Who can use it}{name=use,column=1,span=1,below=method,height=0.138}{
+\headerbox{\mytitlefont\bfseries Who can use it}{name=use,column=0,span=1,below=setup,above=refs}{
   \mytextfont
   \input{parts/use}
-}
-
-% What we found: full width, two tables.
-\headerbox{\mytitlefont\bfseries What we found}{name=results,column=0,span=2,below=setup,above=refs}{
-  \mytextfont
-  \input{parts/results}
 }
 
 \end{poster}

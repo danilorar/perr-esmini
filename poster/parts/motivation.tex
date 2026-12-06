@@ -2,10 +2,10 @@
 \textbf{An Advanced Driver Assistance System (ADAS) can pass every simulated test and
 still fail on the road, because the simulator never shows it what a real sensor sees.}
 Our plug-in error model adds the uncertainty of a real sensor to the simulation, so objects can be
-missed or measured slightly wrong. We tested it on automatic emergency braking (AEB), adaptive cruise
-control (ACC) and an automated lane keeping system (ALKS) to see which sensor errors lead to more crashes.
+missed or measured slightly wrong. We tested it on Automatic Emergency Braking (AEB), Adaptive Cruise
+Control (ACC) and an Automated Lane Keeping System (ALKS) to see which sensor errors lead to more crashes.
 
-\vspace{0.9em}
+\vspace{0.5em}
 % One simulated Euro NCAP test (CCRb, 50 km/h, AEB), rendered in esmini at the simulated positions, on a marked road.
 % Step 1: no errors. Steps 2 and 3: L4DR missed detections at K-Radar size, lost target gone, seed 3 of grid
 % sensor_breakdown_vanish_ccr.
@@ -16,7 +16,7 @@ control (ACC) and an automated lane keeping system (ALKS) to see which sensor er
   {\small\strut #3}
   \end{minipage}}
 \story{story_stop.png}{1. Perfect sensor}{AEB stops 2.9\,m behind.}\hfill
-\story{story_lost.png}{2. Realistic sensor}{The sensor loses the car ahead.}\hfill
-\story{story_crash.png}{3. The result}{Crash at 50\,km/h.}
+\story{story_lost.png}{2. Realistic sensor}{The sensor \textbf{\color{Lost}loses the car} ahead.}\hfill
+\story{story_crash.png}{3. The result}{\textbf{\color{Lost}Crash at 50\,km/h.}}
 
-\vspace{-0.7em}
+\vspace{-1.3em}

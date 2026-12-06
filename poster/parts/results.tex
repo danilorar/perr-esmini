@@ -1,11 +1,17 @@
 % What we found: takeaway and figure (experiments/plot_poster_figure.py). Numbers: docs/EXPERIMENTS.md, "Sensor breakdown"
 \vspace{-0.4em}
-\begin{tcolorbox}[halign=center,top=0.8mm,bottom=0.8mm,left=1mm,right=1mm]
-\textbf{\color{ChalmersBlue}Realistic sensor errors add up to 6 crashes per 100 rear-end tests. Most come from losing the target.}
+\begin{tcolorbox}[colback=ChalmersBlue,top=1mm,bottom=1mm,left=2mm,right=2mm]
+\color{white}\begin{minipage}[c]{0.19\linewidth}\centering
+{\small up to}\\[0.1em]\resizebox{!}{1.5em}{\bfseries +6}\end{minipage}\hfill
+\begin{minipage}[c]{0.79\linewidth}\raggedright\bfseries
+AEB crashes per 100 rear-end tests with realistic sensor errors. Most come from losing the target.\end{minipage}
 \end{tcolorbox}
 \vspace{-0.1em}
-\noindent{\small\textbf{Extra AEB crashes per 100 tests} compared with a perfect sensor (cars 0, cyclist 61)\hfill
-  \ctrl{ACCcol}{ACC}, \ctrl{ALKScol}{ALKS}: same pattern (rear-end)}
+{\small\raggedright\noindent\textbf{Extra AEB crashes per 100 tests} compared with a perfect sensor, which
+gives 0 with cars and 61 with the cyclist.\par}
 
-\vspace{0.4em}
+\vspace{0.3em}
 \noindent\includegraphics[width=\linewidth]{content-images/poster_results.pdf}
+
+\vspace{0.1em}
+{\small\noindent Losing the target also matters most for ACC and ALKS (rear-end).\par}
