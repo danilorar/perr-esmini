@@ -407,3 +407,19 @@ Results (2026-12-06; 0 of 8,400 runs failed; `output/grids/confirm_ccr` and `con
 Confirmed, except that lateral error now causes 1 crash in 1,320 rear-end runs, so "none" does not hold strictly. Prediction
 hardly helps in CCRb: the poster line "at most 2 added" was wrong with the new seeds and is replaced. The poster grid pools
 both sets of seeds.
+
+All errors together with the lost target gone, written before the runs: `sensor_breakdown_vanish_all`, HiDrive, L4DR, 1x, seeds
+0 to 19 (`sensor_breakdown_ccr` and `_crossing` ran "all" only with the target predicted). Reported whatever comes out.
+
+Results (2026-12-06, 0 of 3,360 runs failed), crash rate in %, next to detection alone with the target gone (20 seeds each):
+
+| | CCRs | CCRm | CCRb | TASC car | Crossing |
+|---|---|---|---|---|---|
+| All together, target gone | 6.3 | 3.6 | 3.1 | 4.3 | 70.4 |
+| Detection alone, target gone | 6.3 | 3.3 | 3.1 | 3.5 | 66.8 |
+
+Rear-end: nearly all of the combined effect is the lost target. Crossing: the other errors add to it.
+
+The same with the target predicted, 10 more seeds (`confirm_all_ccr`, `confirm_all_crossing`; 0 of 1,680 runs failed). Seeds 0 to
+9 / 10 to 19 / both: CCRs 0 / 0 / 0, CCRm 0 / 0 / 0, CCRb 1.7 / 3.3 / 2.5, TASC car 2.8 / 3.7 / 3.3, crossing 64.4 / 66.9 / 65.7.
+The poster shows both combined rows, 20 seeds each.

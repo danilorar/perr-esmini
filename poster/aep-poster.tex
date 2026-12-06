@@ -143,21 +143,19 @@
   \input{parts/references}
 }
 
-% Left column top: What we test (most of the left column).  height= fixes its size
-% to avoid a circular dependency with the box below it.
-\headerbox{\mytitlefont\bfseries What we test}{name=setup,column=0,span=1,below=method,height=0.228}{
+% What we test and Who can use it side by side, same height.
+\headerbox{\mytitlefont\bfseries What we test}{name=setup,column=0,span=1,below=method,height=0.138}{
   \mytextfont
   \input{parts/setup}
 }
 
-% Left column bottom: Who can use it, filling the space between setup and refs.
-\headerbox{\mytitlefont\bfseries Who can use it}{name=use,column=0,span=1,below=setup,above=refs}{
+\headerbox{\mytitlefont\bfseries Who can use it}{name=use,column=1,span=1,below=method,height=0.138}{
   \mytextfont
   \input{parts/use}
 }
 
-% Right column: What we found, same total height as the two left-column boxes.
-\headerbox{\mytitlefont\bfseries What we found}{name=results,column=1,span=1,below=method,above=refs}{
+% What we found: full width, two tables.
+\headerbox{\mytitlefont\bfseries What we found}{name=results,column=0,span=2,below=setup,above=refs}{
   \mytextfont
   \input{parts/results}
 }
