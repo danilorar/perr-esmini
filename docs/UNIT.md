@@ -85,7 +85,11 @@ for ASF and L4DR and about 4 points above it for PV-RCNN++; beyond 25 m it is st
 because it counts every car in the area. Losses get longer than in her first fit (0.65–0.80 s against 0.57–0.61 s),
 while the lead's miss runs last 0.25–0.35 s; her own check agrees: run freely on her test drives, the model's
 unassigned runs last 0.46–0.49 s against 0.26–0.31 s observed. Crash shares with it stay an upper case for the car
-ahead. The run with it is `experiments/unit_kradar_detection_1204.json`, paired with `unit_kradar_width`.
+ahead. In the closed loop (`experiments/unit_kradar_detection_1204.json`, 3038 runs, 2026-12-06, paired with
+`unit_kradar_width`; see `docs/EXPERIMENTS.md`) 34 / 79 / 22 of the 810 runs of the safe cases crash (ASF / PV-RCNN++ /
+L4DR) against 46 / 59 / 20 with her first fit and 20 / 39 / 9 with the lead's own misses. Only PV-RCNN++ changes by
+the rule: the same share of missed frames, but losses about 40% longer. ASF's drop (fewer missed frames) misses the
+sign test (p = 0.058).
 
 ### Her first fit of 2026-12-01 (the unit's values 2026-12-03 to 2026-12-06)
 
