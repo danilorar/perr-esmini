@@ -73,6 +73,17 @@ LOG_INFO("LOG_VALUE:Acceleration:{}", acceleration);
 In the scenarios the ego starts with speed 0 and follows a recorded trajectory. With `"mode": "override"` that trajectory is
 ignored and the controller moves the car itself, as `example_aeb` does.
 
+### Controllers built into esmini (`acc`, `alks`)
+
+`acc` (esmini's `ACCController`) and `alks` (`ALKS_R157SM_Controller`, model `ReferenceDriver`) come with esmini 3.8.1,
+so their `controller.json` has `"native": true` and empty `sources`; nothing is compiled. They log no `LOG_VALUE`
+signals, so trigger and brake times stay empty; collision, gap and TTC come from the truth as for any controller.
+
+Both choose the ego speed themselves (`"sets_ego_speed": true`). For these, the scene keeps the ego's recorded path
+but drops its timing, the ego starts at its recorded speed (mean over the first 0.2 s of its trajectory), and the
+controller is switched on at the first step after t = 0, because both take the speed at activation as their set
+speed. Other objects keep their recorded timing. Scenarios without an ego trajectory are left as they are.
+
 ## Add a scenario
 
 Put the `.xosc` and its `.xodr` (same name) in `pipeline/scenarios/data/` and add a line to

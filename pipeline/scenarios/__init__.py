@@ -19,6 +19,83 @@ from ..common import read_json
 
 FOLDER = Path(__file__).resolve().parent
 LOCAL = FOLDER / 'local'
+START_WINDOW_S = 0.2   # recorded start speed = path length over the first 0.2 s of the ego trajectory
+
+
+def ego_groups(root, ego):
+    return [group for group in root.iter('ManeuverGroup')
+            if ego in [ref.get('entityRef') for ref in group.findall('./Actors/EntityRef')]]
+
+
+def recorded_start_speed(polyline):
+    """Mean speed over the first START_WINDOW_S of a timed polyline (m/s), or None without times."""
+    points = []
+    for vertex in polyline.findall('Vertex'):
+        position = vertex.find('./Position/WorldPosition')
+        if vertex.get('time') is None or position is None:
+            return None
+        points.append((float(vertex.get('time')), float(position.get('x')), float(position.get('y'))))
+    window = [p for p in points if p[0] <= points[0][0] + START_WINDOW_S + 1e-9] if points else []
+    if len(window) < 2 or window[-1][0] <= window[0][0]:
+        return None
+    length = sum(math.dist(a[1:], b[1:]) for a, b in zip(window, window[1:]))
+    return length / (window[-1][0] - window[0][0])
+
+
+def hand_speed_to_controller(root, ego, source_name):
+    """For controllers that choose the ego speed themselves (ACC, ALKS).
+
+    The ego keeps its recorded path, but the path loses its timing, so the ego moves along it at the speed its
+    controller sets; the ego starts at its recorded speed. Other objects stay on their recorded timing.
+    The controller is switched on one step after the start: esmini runs Init activations before Init speed
+    actions, and both controllers take the speed at activation as their set speed (0 would keep the ego standing).
+    Without an ego trajectory (e.g. scenarios that start at constant speed) nothing changes.
+    """
+    groups = ego_groups(root, ego)
+    actions = [action for group in groups for action in group.iter('FollowTrajectoryAction')]
+    if not actions:
+        return None
+    polyline = actions[0].find('.//Polyline')
+    speed = recorded_start_speed(polyline) if polyline is not None else None
+    if speed is None:
+        raise ValueError(f'{source_name}: the ego trajectory has no vertex times to take its start speed from.')
+    for action in actions:
+        reference = action.find('TimeReference')
+        if reference is None:
+            reference = ET.SubElement(action, 'TimeReference')
+        for child in list(reference):
+            reference.remove(child)
+        ET.SubElement(reference, 'None')
+    targets = root.findall(f'./Storyboard/Init/Actions/Private[@entityRef="{ego}"]//SpeedAction//AbsoluteTargetSpeed')
+    if len(targets) != 1:
+        raise ValueError(f'{source_name}: needs exactly one ego SpeedAction in Init to set the start speed.')
+    targets[0].set('value', repr(speed))
+    delay_activation(root, ego, groups[0], source_name)
+    return speed
+
+
+def delay_activation(root, ego, ego_group, source_name):
+    """Move the ego's ActivateControllerAction from Init to an event that fires on the first step after t = 0."""
+    private = root.find(f'./Storyboard/Init/Actions/Private[@entityRef="{ego}"]')
+    found = [(parent, child) for parent in private.iter() for child in list(parent)
+             if child.tag == 'ActivateControllerAction']
+    if len(found) != 1:
+        raise ValueError(f'{source_name}: needs exactly one ego ActivateControllerAction in Init.')
+    parent, activation = found[0]
+    parent.remove(activation)
+    if parent.tag == 'PrivateAction' and len(parent) == 0:
+        private.remove(parent)
+    group = ET.Element('ManeuverGroup', name='activate_ego_controller', maximumExecutionCount='1')
+    actors = ET.SubElement(group, 'Actors', selectTriggeringEntities='false')
+    ET.SubElement(actors, 'EntityRef', entityRef=ego)
+    event = ET.SubElement(ET.SubElement(group, 'Maneuver', name='activate_ego_controller'), 'Event',
+                          name='activate_ego_controller', priority='parallel', maximumExecutionCount='1')
+    ET.SubElement(ET.SubElement(event, 'Action', name='activate_ego_controller'), 'PrivateAction').append(activation)
+    condition = ET.SubElement(ET.SubElement(ET.SubElement(event, 'StartTrigger'), 'ConditionGroup'), 'Condition',
+                              name='after_start', delay='0', conditionEdge='none')
+    ET.SubElement(ET.SubElement(condition, 'ByValueCondition'), 'SimulationTimeCondition', value='0', rule='greaterThan')
+    act = next(act for act in root.iter('Act') if ego_group in list(act))
+    act.insert(list(act).index(ego_group) + 1, group)
 
 
 @dataclass(frozen=True)
@@ -49,6 +126,8 @@ class Scenario:
         if element is None:
             raise ValueError(f'{self.source.name}: {self.ego} has no ObjectController/Controller.')
         element.set('name', controller.esmini_name)
+        if controller.sets_ego_speed:
+            hand_speed_to_controller(root, self.ego, self.source.name)
         properties = element.find('Properties')
         if controller.properties is not None:
             if properties is not None:

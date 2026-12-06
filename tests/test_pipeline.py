@@ -50,11 +50,21 @@ class ConfigTests(unittest.TestCase):
 class ControllerTests(unittest.TestCase):
     def test_registry(self):
         found = controllers.all_controllers()
-        self.assertEqual(set(found), {'hidrive', 'example_aeb'})
+        self.assertEqual(set(found), {'hidrive', 'example_aeb', 'acc', 'alks'})
         self.assertEqual(found['hidrive'].esmini_name, 'HiDriveController')
         for controller in found.values():
             for name in controller.sources:  # existence only
                 self.assertTrue((controller.folder / name).is_file(), name)
+
+    def test_native_controllers_need_no_build_edits(self):
+        found = controllers.all_controllers()
+        for key, name in (('acc', 'ACCController'), ('alks', 'ALKS_R157SM_Controller')):
+            with self.subTest(controller=key):
+                self.assertTrue(found[key].native)
+                self.assertEqual(found[key].esmini_name, name)
+                self.assertEqual(found[key].source_metadata(), {})
+        self.assertFalse(found['hidrive'].native)
+        self.assertEqual(build.controller_edits([found['acc'], found['alks']]), [])
 
 
 class ScenarioTests(unittest.TestCase):
@@ -75,6 +85,31 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual(properties['mode'], 'additive')
         self.assertEqual(root.find('./RoadNetwork/LogicFile').get('filepath'), str(scenario.source.with_suffix('.xodr')))
         self.assertIsNotNone(root.find('./Storyboard/Init/Actions/Private[@entityRef="object_1"]//ActivateControllerAction'))
+
+    def test_speed_choosing_controller_drives_the_recorded_path(self):
+        _, root, properties = self.scene('alks')
+        self.assertEqual(properties, {'model': 'ReferenceDriver', 'mode': 'additive'})
+        ego, target = (next(g for g in root.iter('ManeuverGroup') if g.find('./Actors/EntityRef').get('entityRef') == name)
+                       for name in ('object_1', 'object_2'))
+        self.assertIsNotNone(ego.find('.//FollowTrajectoryAction/TimeReference/None'))
+        self.assertEqual(target.find('.//FollowTrajectoryAction/TimeReference/Timing').get('domainAbsoluteRelative'), 'absolute')
+        polyline = scenarios.get('gidas_1549178').source
+        start = scenarios.recorded_start_speed(ET.parse(polyline).getroot().find('.//ManeuverGroup//Polyline'))
+        init = root.find('./Storyboard/Init/Actions/Private[@entityRef="object_1"]')
+        self.assertAlmostEqual(float(init.find('.//AbsoluteTargetSpeed').get('value')), start, places=9)
+        self.assertGreater(start, 10.0)  # about 44 km/h in this case
+        self.assertIsNone(init.find('.//ActivateControllerAction'))
+        event = root.find('.//Event[@name="activate_ego_controller"]')
+        self.assertIsNotNone(event.find('./Action/PrivateAction/ActivateControllerAction'))
+        self.assertEqual(event.find('.//SimulationTimeCondition').attrib, {'value': '0', 'rule': 'greaterThan'})
+
+    def test_recorded_start_speed(self):
+        polyline = ET.fromstring('<Polyline>' + ''.join(
+            f'<Vertex time="{t}"><Position><WorldPosition x="{3.0 * t}" y="{4.0 * t}" /></Position></Vertex>'
+            for t in (0.0, 0.1, 0.2, 0.3)) + '</Polyline>')
+        self.assertAlmostEqual(scenarios.recorded_start_speed(polyline), 5.0)
+        self.assertIsNone(scenarios.recorded_start_speed(ET.fromstring(
+            '<Polyline><Vertex><Position><WorldPosition x="0" y="0" /></Position></Vertex></Polyline>')))
 
     def test_another_controller_replaces_name_and_properties(self):
         _, root, properties = self.scene('example_aeb')

@@ -1,0 +1,223 @@
+{
+ "name": "unit_kradar_controllers",
+ "description": "The perception unit of unit_kradar_detection_1204 (same errors, values, cases and seeds) with esmini's built-in ACC (ACCController, time gap 1.5 s) and ALKS (ALKS_R157SM_Controller, ReferenceDriver: following at most 4 m/s2, AEB at TTC < 1.5 s with 8.3 m/s2) instead of HiDrive. Both choose the ego speed: the ego keeps its recorded path without its timing, starts at its recorded speed and the controller is switched on after t = 0 (sets_ego_speed, docs/EXTENDING.md). Question: with the same perception errors, what share of the runs of the car-car cases that are safe without error crash with each controller, against HiDrive (unit_kradar_detection_1204: ASF 34/810 = 4.2%, PV-RCNN++ 79/810 = 9.8%, L4DR 22/810 = 2.7%)? Safe cases are taken per controller from its own no_error group. Expected, written before running: from four no-error test runs both slow down as soon as the lead slows and keep 5-19 m where HiDrive keeps 2-3 m, so fewer cases crash without error and fewer runs crash with errors; ALKS keeps more distance than ACC. A risk the other way: while the target is missed the unit predicts it at its last speed, so a braking lead looks farther than it is and both controllers brake less, and ACC speeds up at up to 7 m/s2 when it sees no lead at all. Rule: a controller differs from HiDrive for a detector if the 95% interval of the difference in crash share (bootstrap over cases, each controller on its own safe cases) leaves out 0; on the cases safe for both, runs that crash only with one controller against only with HiDrive (same case, detector and seed) are also counted (exact sign test). hidrive_no_error (98 runs) must equal unit_kradar_detection_1204 no_error, or the engine has changed. 98 car-car cases: 2 controllers x (1 no-error + 3 detectors x 10 seeds) = 6076 runs, plus 98 HiDrive no-error runs.",
+ "scenarios": [
+  "tasc_car_*"
+ ],
+ "base": {
+  "errors": [
+   {
+    "type": "detection_spatial_v1"
+   },
+   {
+    "type": "fitted",
+    "condition": "range",
+    "misses_from": "earlier_plugin",
+    "lost_target": "predict",
+    "lost_target_motion": "frozen",
+    "lost_target_distance": "frozen_object"
+   },
+   {
+    "type": "size_bearing",
+    "keep": "near_end",
+    "range_coupling": "none",
+    "only_correct_class": false
+   },
+   {
+    "type": "classify"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "name": "no_error",
+   "set": {
+    "errors": []
+   },
+   "seeds": [
+    1
+   ],
+   "vary": {
+    "controller": [
+     "acc",
+     "alks"
+    ]
+   }
+  },
+  {
+   "name": "asf",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.049912435221420484,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.004794967007385751,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.008714584530144903,
+    "errors.detection_spatial_v1.miss_mean_s": 0.6470890770341654,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.00688293604190034,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.015292910532573343,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "asf",
+    "errors.classify.profile": "asf",
+    "errors.size_bearing.length_mu": [
+     -0.00282020064703381,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.length_sigma_ref": 0.07826217473793448,
+    "errors.size_bearing.length_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_mu": [
+     0.00317,
+     0.0189,
+     0,
+     0
+    ],
+    "errors.size_bearing.width_sigma_ref": 0.06286,
+    "errors.size_bearing.width_sigma_log": [
+     0,
+     0.83025,
+     0,
+     0
+    ],
+    "errors.size_bearing.correlation_time_s": 12.02935951667177,
+    "errors.size_bearing.length_width_correlation": 0.5653097561646354,
+    "errors.size_bearing.parameter_source": "fitted: K-Radar lead Sedans. Length, correlation time and length-width correlation: lead_size.size_bearing of profile asf in pipeline/kradar/parameters.json. Width mean and spread growing with distance: Yecheng Wang's fit (docs/calibration/size_bearing_lead_20261203.json, docs/SIZE_BEARING.md 'K-Radar fit')."
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   },
+   "vary": {
+    "controller": [
+     "acc",
+     "alks"
+    ]
+   }
+  },
+  {
+   "name": "pvrcnn",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.12121341349296892,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.0021315402580081052,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.005745856346974523,
+    "errors.detection_spatial_v1.miss_mean_s": 0.7959678510910106,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.0,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.010398870988912064,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "pvrcnn",
+    "errors.classify.profile": "pvrcnn",
+    "errors.size_bearing.length_mu": [
+     -0.006757234240523495,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.length_sigma_ref": 0.08235932154576717,
+    "errors.size_bearing.length_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_mu": [
+     -0.01792,
+     0.05771,
+     0,
+     0
+    ],
+    "errors.size_bearing.width_sigma_ref": 0.05047,
+    "errors.size_bearing.width_sigma_log": [
+     0,
+     1.18806,
+     0,
+     0
+    ],
+    "errors.size_bearing.correlation_time_s": 10.978793832202644,
+    "errors.size_bearing.length_width_correlation": 0.47674044760455253,
+    "errors.size_bearing.parameter_source": "fitted: K-Radar lead Sedans. Length, correlation time and length-width correlation: lead_size.size_bearing of profile pvrcnn in pipeline/kradar/parameters.json. Width mean and spread growing with distance: Yecheng Wang's fit (docs/calibration/size_bearing_lead_20261203.json, docs/SIZE_BEARING.md 'K-Radar fit')."
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   },
+   "vary": {
+    "controller": [
+     "acc",
+     "alks"
+    ]
+   }
+  },
+  {
+   "name": "l4dr",
+   "set": {
+    "errors.detection_spatial_v1.base_miss_rate": 0.023833485881825756,
+    "errors.detection_spatial_v1.range_start_m": 20.0,
+    "errors.detection_spatial_v1.angle_start_deg": 5.0,
+    "errors.detection_spatial_v1.range_slope_per_m": 0.0037699204134444887,
+    "errors.detection_spatial_v1.angle_slope_per_deg": 0.006603812409854626,
+    "errors.detection_spatial_v1.miss_mean_s": 0.7265129008213163,
+    "errors.detection_spatial_v1.recovery_range_decay_per_m": 0.0,
+    "errors.detection_spatial_v1.recovery_angle_decay_per_deg": 0.01046418628451714,
+    "errors.detection_spatial_v1.sensor_period_s": 0.1,
+    "errors.fitted.profile": "l4dr",
+    "errors.classify.profile": "l4dr",
+    "errors.size_bearing.length_mu": [
+     0.00945815660629795,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.length_sigma_ref": 0.073937871909008,
+    "errors.size_bearing.length_sigma_log": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "errors.size_bearing.width_mu": [
+     -0.00081,
+     0.03563,
+     0,
+     0
+    ],
+    "errors.size_bearing.width_sigma_ref": 0.0573,
+    "errors.size_bearing.width_sigma_log": [
+     0,
+     0.87989,
+     0,
+     0
+    ],
+    "errors.size_bearing.correlation_time_s": 8.736448922220287,
+    "errors.size_bearing.length_width_correlation": 0.5788499253510194,
+    "errors.size_bearing.parameter_source": "fitted: K-Radar lead Sedans. Length, correlation time and length-width correlation: lead_size.size_bearing of profile l4dr in pipeline/kradar/parameters.json. Width mean and spread growing with distance: Yecheng Wang's fit (docs/calibration/size_bearing_lead_20261203.json, docs/SIZE_BEARING.md 'K-Radar fit')."
+   },
+   "seeds": {
+    "first": 1,
+    "count": 10
+   },
+   "vary": {
+    "controller": [
+     "acc",
+     "alks"
+    ]
+   }
+  },
+  {
+   "name": "hidrive_no_error",
+   "set": {
+    "errors": [],
+    "controller": "hidrive"
+   },
+   "seeds": [
+    1
+   ]
+  }
+ ]
+}
