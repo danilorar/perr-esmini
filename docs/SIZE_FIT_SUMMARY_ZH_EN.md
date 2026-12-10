@@ -18,7 +18,7 @@
 - 误差很持久：τ 约 9–15 s，OU 部分占 72–88%，65–96% 的方差在车与车之间；长宽相关 0.46–0.58。
 - 前车比所有车误差小，朝向和遮挡解释不了这个差别，因此仿真前车使用前车拟合值。
 
-**尺寸误差是实测的；它是否传到测距（camera 链路）仍是假设。** 新网格 `size_bearing_kradar_fit`（5,978 次运行，尚未运行）检验 camera 链路在三个检测器、宽度散布为常数或随距离变化时的碰撞率，判定规则已在运行前写入 `docs/EXPERIMENTS.md`。
+**尺寸误差是实测的；它是否传到测距（camera 链路）仍是假设。** 在不改测距的设定下，小组的实验（`unit_kradar_width`、`sensor_breakdown`）中尺寸误差没有改变任何一次碰撞结果。新网格 `size_bearing_kradar_fit`（L4DR，2,058 次运行，尚未运行）检验 camera 链路在宽度散布为常数或随距离变化时的碰撞率，判定规则已在运行前写入 `docs/EXPERIMENTS.md`。
 
 ## English summary
 
@@ -36,11 +36,11 @@ Findings:
 - The error persists: τ about 9–15 s, OU part 72–88%, 65–96% of the variance between cars; length–width correlation 0.46–0.58.
 - The lead's error is smaller than the other cars'; heading and occlusion do not explain the gap, so configurations for the car ahead use the lead values.
 
-**The size error is measured; whether it reaches the range (camera link) is still assumed.** The new grid `size_bearing_kradar_fit` (5,978 runs, not yet run) tests the camera link for each detector with the width spread constant or growing with distance. Its decision rules were written before running, in `docs/EXPERIMENTS.md`.
+**The size error is measured; whether it reaches the range (camera link) is still assumed.** Where the range is left alone, the size error changes no crash outcome in the team's runs (`unit_kradar_width`, `sensor_breakdown`). The new grid `size_bearing_kradar_fit` (L4DR, 2,058 runs, not yet run) tests the camera link with the width spread constant or growing with distance. Its decision rules were written before running, in `docs/EXPERIMENTS.md`.
 
 ## 参数 / Parameters
 
-前车，常数模型（`configs/size_bearing_kradar_fit.json` 使用 ASF 一列）/ Lead, constant model (`configs/size_bearing_kradar_fit.json` uses the ASF column):
+前车，常数模型 / Lead, constant model:
 
 | Parameter / 参数 | ASF | PV-RCNN++ | L4DR |
 | --- | ---: | ---: | ---: |
@@ -51,7 +51,7 @@ Findings:
 | `correlation_time_s` / τ (s) | 12.03 | 10.98 | 8.74 |
 | `length_width_correlation` / 长宽相关 | 0.565 | 0.477 | 0.579 |
 
-宽度随距离变化（网格的 `distance` 组）/ Width growing with distance (the grid's `distance` groups):
+宽度随距离变化（`configs/size_bearing_kradar_fit.json` 使用 L4DR 一列，长度、τ 和长宽相关取上表 L4DR 一列；感知单元使用 PV-RCNN++ 一列）/ Width growing with distance (`configs/size_bearing_kradar_fit.json` uses the L4DR column, with length, τ and correlation from L4DR above; the perception unit uses PV-RCNN++):
 
 | Parameter / 参数 | ASF | PV-RCNN++ | L4DR |
 | --- | ---: | ---: | ---: |

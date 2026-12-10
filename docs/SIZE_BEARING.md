@@ -208,10 +208,12 @@ What the held-out comparison shows:
 - **Lead against all:** the lead's spread is smaller. Heading and occlusion explain little of it: same-direction cars
   in clear view still give length 0.091–0.094 and width 0.110–0.114. Configurations for the car ahead use the lead.
 
-`configs/size_bearing_kradar_fit.json` holds ASF's lead values (the same as the unit's `size_bearing` for ASF).
-`experiments/size_bearing_kradar_fit.json` asks what the camera link does with each detector's lead values, with the
-width spread constant and growing with distance: at braking start (about 15 m) the fitted law gives a width spread of
-0.07–0.08 instead of 0.10–0.11.
+`configs/size_bearing_kradar_fit.json` holds L4DR's lead values with the width law (L4DR is the team's headline
+detector in `sensor_breakdown`; the perception unit uses the same law with PV-RCNN++ values). The team's other runs
+leave the range alone (`range_coupling` `none`), and there the size error changes who crashes in no run
+(`unit_kradar_width`, `sensor_breakdown`). `experiments/size_bearing_kradar_fit.json` asks what the assumed camera
+link does with L4DR's lead values, with the width spread constant and growing with distance: at braking start (about
+15 m) the law gives 0.072 instead of 0.098.
 
 Limits:
 

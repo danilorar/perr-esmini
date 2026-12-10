@@ -27,7 +27,7 @@ so this file is the shared record of what was run and what it showed.
 | `size_bearing_random` | Random correlated width error, passed to the range, flat or growing with distance: does the crash rate follow the spread as for OU, and does it matter where in distance the error is large? | 5978 | 2026-12-02 | Windows 11, `d602039` | Rerun with per-scenario seeds (first run, shared seeds, in `output/grids/size_bearing_random_shared_seeds/`). Safe-case runs that crash, of 810, `flat` / `growing` (bootstrap over cases): 5%: 16 = 2.0% (0.1–4.7%) / 13 = 1.6% (0.0–4.1%); 10%: 43 = 5.3% (3.0–8.3%) / 23 = 2.8% (0.9–5.6%); 20%: 92 = 11.4% (8.6–14.4%) / 61 = 7.5% (5.2–10.2%). Paired, crash only with `flat` / only with `growing`: 4 / 1 (p = 0.38), 20 / 0 (p = 2e-6), 41 / 10 (p = 2e-5). Crashes spread over all seeds | The crash rate rises steadily with the range error at braking start (about 15 m): sorted by that spread the six groups give 1.6, 2.0, 2.8, 5.3, 7.5, 11.4% from 0.5 to 3.0 m, and `growing`, smaller at braking start, crashes less. Matches OU at the same spread up to 1.5 m (`tasc_tolerance`, per-scenario seeds: 2.0% at 0.8 m, 5.1% at 1.5 m); at 3 m 11.4% against 7.9%, intervals overlapping. The first run's peak at 1.9 m and fall at 3 m came from its shared seeds. Sensitivity levels, not sensor values |
 | `size_bearing_width` | Width alone, no range change: does the controller use the perceived width? | 700 | 2026-11-17 | Windows 11, `c32dac3` | No collision outcome changes at any factor (0.5–1.5) in car-car (98), cyclist (21) or bicycle (21) cases. First trigger moves by more than 0.01 s in 4, 1, 1, 2 car cases and 1, 1, 0, 0 cyclist cases at 0.5, 0.75, 1.25, 1.5 (at most 0.06 s), in no bicycle case; minimum gap changes by at most 0.31 m | By the rule HiDrive does read the perceived width, as some trigger times move, but the effect is small: no new or avoided crash up to ±50%, and a narrower width took no bicycle out of the path. A width error matters through the range (camera size law), not by itself. Sensitivity levels, not sensor values |
 | `size_bearing_kradar` | Length and width errors at the size K-Radar measured (ASF, Sedan): does HiDrive crash more when they only change the box (radar-like) or when the width sets the range (camera-like)? | 5978 | 2026-12-02 | Windows 11, `d602039` | Safe-case runs that crash, of 810, at tau 0.5 / 5 / 30 s (bootstrap over cases): `radar` 0 / 0 / 0 (median first trigger unchanged); `camera` 54 = 6.7% (4.2–9.8%) / 60 = 7.4% (4.8–10.2%) / 43 = 5.3% (3.3–7.5%), in 30 / 33 / 27 cases, median range RMSE 1.9 / 1.7 / 1.4 m. Of the 170 runs of the 17 cases that crash without error, `camera` avoids 68 / 58 / 55 | At the size K-Radar measured, a size error that only changes the box does nothing to HiDrive. If the width set the range, as in a camera that ranges from size, the same size error crashes 5–7% of safe-case runs, about 4–5 times the `fitted` distance error alone (ASF 1.4%). A long-lasting error crashes slightly less, not more. Size level measured, camera link assumed |
-| `size_bearing_kradar_fit` | The camera link at each detector's fitted lead size error (ASF, PV-RCNN++, L4DR), width spread constant or growing with distance: how many safe cases crash, and does the distance law matter? | 5978 | not run yet | | | |
+| `size_bearing_kradar_fit` | The camera link at L4DR's fitted lead size error, width spread constant or growing with distance: how many safe cases crash, and does the distance law matter? | 2058 | not run yet | | | |
 | `range_factors` | Size, identification, detection and OU errors, each alone: which matter? | 1899 | 2026-11-08 | Windows 11, `247f6cc` | Safe scenarios: target vanishing while missed 30/400 crash (95% CI 5.3–10.5%); wrong class ×1.77 at 20% 9/60 (8.1–26.1%), at 5% 1/60; size scale 1.1 1/2, 1.2 2/2; OU 0.8% and 1.4% 0/60; all other cells 0 | At these assumed values detection, identification (×1.77) and size (from +10%) can cause crashes, OU at 0.8–1.4% does not. Same as the 2026-11-01 studio sweep, run by run |
 | `detection_seeds_50_99` | Extra seeds 50–99 for the detection groups of `range_factors` | 600 | | | | |
 | `ou_size` | How large must the OU error be before safety changes? | 282 | 2026-11-08 | Windows 11, `247f6cc` | Safe scenarios: 0/60 at 5%, 5/60 at 10% (3.6–18.1%), 8/60 at 20% (6.9–24.2%). `gidas_1554431`: 17, 14, 12 of 30 crash, median impact 17.5, 19.6, 24.7 km/h (no error 10.5) | Safe scenarios start crashing between 5% and 10%; on `gidas_1554431` fewer but harder crashes as the error grows. Sizes are sensitivity levels, not sensor values. Same as the 2026-11-03 studio sweep, run by run |
@@ -265,19 +265,20 @@ without error. Crashes are spread over the seeds (at most 17 of 92 in one seed).
   intervals); the lognormal error reads too far by more than too near, a possible reason, not tested.
 - Analysis: `kradar.py` and `random2.py` in `output/grids/` on the machine that ran the grids (not in Git).
 
-### `size_bearing_kradar_fit` (decision rules written 2026-12-03, before running)
+### `size_bearing_kradar_fit` (decision rules written 2026-12-03, revised 2026-12-10, before running)
 
-Size values: each detector's lead fit (`docs/SIZE_BEARING.md`, "K-Radar fit"; the same as `lead_size` on `Aron-dev`,
-used by the perception unit), `keep` `near_end`, `range_coupling` `width` (assumed camera link). `constant`: width
-spread the same at every distance (ASF 0.104, PV-RCNN++ 0.106, L4DR 0.098). `distance`: width mean and spread
-growing with distance, as fitted on the lead (0.069–0.078 at 15 m, 0.115–0.129 at 60 m). Per-scenario seeds 1–10;
-`constant` and `distance` of a detector share seeds, so runs pair. Radar-like groups are left out: no effect in
-`size_bearing_kradar` and `unit_kradar`.
+Revised to L4DR only, the team's headline detector in `sensor_breakdown` (the first version had all three detectors;
+none of it was run). Size values: L4DR's lead fit (`docs/SIZE_BEARING.md`, "K-Radar fit"; `lead_size` on `Aron-dev`),
+`keep` `near_end`, `range_coupling` `width` (assumed camera link). `constant`: width spread 0.098 at every distance.
+`distance`: width mean and spread growing with distance as fitted on the lead (0.072 at 15 m, 0.115 at 60 m), the law
+the perception unit uses. Per-scenario seeds 1–10; the two groups share seeds, so runs pair. Radar-like groups are left
+out: no effect in `size_bearing_kradar`, `unit_kradar_width` and `sensor_breakdown` (size 0% at 1x, 2x and 4x).
 
-- Rule 1, detectors: crash rate of the 81 safe cases per group, Wilson 95% CI and a bootstrap over cases. Prediction
-  for `constant`: close to `size_bearing_kradar` `camera` at 5 and 30 s (5.3–7.4%), as the spreads are 0.098–0.106
-  against 0.112; the detectors differ little. They differ if two bootstrap intervals do not overlap.
-- Rule 2, distance law: per detector, paired difference `distance` minus `constant` over the same case and seed,
-  bootstrap over cases. Prediction: `distance` crashes less, as the width spread at braking start is about a third
-  smaller; `size_bearing_random` showed the crash rate following the range spread at braking start. The law matters
-  if the interval of the difference excludes zero.
+- Rule 1, size of the camera link: crash rate of the 81 safe cases per group, Wilson 95% CI and a bootstrap over
+  cases. Prediction for `constant`: close to `size_bearing_kradar` `camera` at 5 and 30 s (5.3–7.4%), as the spread is
+  0.098 against 0.112. The camera link matters if the lower bound exceeds 1.4% (L4DR detection alone at 1x in
+  `sensor_breakdown`, rear-end).
+- Rule 2, distance law: paired difference `distance` minus `constant` over the same case and seed, bootstrap over
+  cases. Prediction: `distance` crashes less, as the width spread at braking start is about a quarter smaller;
+  `size_bearing_random` showed the crash rate following the range spread at braking start. The law matters if the
+  interval of the difference excludes zero.
