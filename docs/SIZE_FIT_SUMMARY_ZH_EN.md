@@ -18,7 +18,7 @@
 - 误差很持久：τ 约 9–15 s，OU 部分占 72–88%，65–96% 的方差在车与车之间；长宽相关 0.46–0.58。
 - 前车比所有车误差小，朝向和遮挡解释不了这个差别，因此仿真前车使用前车拟合值。
 
-**尺寸误差是实测的；它是否传到测距（camera 链路）仍是假设。** 在不改测距的设定下，小组的实验（`unit_kradar_width`、`sensor_breakdown`）中尺寸误差没有改变任何一次碰撞结果。新网格 `size_bearing_kradar_fit`（L4DR，2,058 次运行，尚未运行）检验 camera 链路在宽度散布为常数或随距离变化时的碰撞率，判定规则已在运行前写入 `docs/EXPERIMENTS.md`。
+**尺寸误差是实测的；它是否传到测距（camera 链路）仍是假设。** 在不改测距的设定下，小组的实验（`unit_kradar_width`、`sensor_breakdown`）中尺寸误差没有改变任何一次碰撞结果。网格 `size_bearing_kradar_fit`（L4DR，2,058 次运行，2026-12-10）检验假设的 camera 链路（宽度误差传到测距），判定规则在运行前写入 `docs/EXPERIMENTS.md`：在无误差时安全的 81 个案例中，宽度散布为常数时 6.5% 的运行碰撞（按案例 bootstrap 4.2–9.1%），用拟合的宽度距离规律时降到 2.8%（1.1–5.2%）。配对比较中，30 次只在常数下碰撞，0 次只在距离规律下碰撞（p = 1.9×10⁻⁹）。也就是说：如果传感器真的用宽度测距，尺寸误差的危险程度与 L4DR 的漏检（1.4%）相当或略高；而用对宽度规律能去掉一半以上的碰撞。
 
 ## English summary
 
@@ -36,7 +36,7 @@ Findings:
 - The error persists: τ about 9–15 s, OU part 72–88%, 65–96% of the variance between cars; length–width correlation 0.46–0.58.
 - The lead's error is smaller than the other cars'; heading and occlusion do not explain the gap, so configurations for the car ahead use the lead values.
 
-**The size error is measured; whether it reaches the range (camera link) is still assumed.** Where the range is left alone, the size error changes no crash outcome in the team's runs (`unit_kradar_width`, `sensor_breakdown`). The new grid `size_bearing_kradar_fit` (L4DR, 2,058 runs, not yet run) tests the camera link with the width spread constant or growing with distance. Its decision rules were written before running, in `docs/EXPERIMENTS.md`.
+**The size error is measured; whether it reaches the range (camera link) is still assumed.** Where the range is left alone, the size error changes no crash outcome in the team's runs (`unit_kradar_width`, `sensor_breakdown`). The grid `size_bearing_kradar_fit` (L4DR, 2,058 runs, 2026-12-10) tests the assumed camera link (the width error passed to the range), with rules written before running in `docs/EXPERIMENTS.md`. Of the 81 cases safe without error, 6.5% of runs crash with a constant width spread (case bootstrap 4.2–9.1%) and 2.8% with the fitted width law (1.1–5.2%). Paired, 30 runs crash only with the constant spread and none only with the law (p = 1.9×10⁻⁹). So if a sensor did range from the width, the size error would be about as dangerous as L4DR's misses (1.4%) or more, and the right width law removes more than half of those crashes.
 
 ## 参数 / Parameters
 
@@ -81,6 +81,13 @@ Gain over the constant model (negative log-likelihood per box, positive is bette
 
 a：前车宽度散布随距离变化，线为拟合规律；b：前车长度散布；c：所有同向、无遮挡车辆的宽度散布随方位角变化。误差棒为按录像 bootstrap 的 95% 区间。
 a: lead width spread by distance, lines the fitted law; b: lead length spread; c: width spread of all same-direction cars in clear view by azimuth. Bars are 95% bootstrap intervals over recordings.
+
+## 闭环结果 / Closed-loop result
+
+![Camera link, L4DR](size_fit/camera_link.png)
+
+a：81 个无误差时安全的 TASC 案例中碰撞的运行比例，误差棒为按案例 bootstrap 的 95% 区间；b：同一案例和种子在两种宽度模型下的配对结果。假设的 camera 链路：宽度误差传到测距。
+a: share of runs that crash in the 81 TASC cases safe without error, bars 95% bootstrap over cases; b: the same case and seed under both width models. Assumed camera link: the width error is passed to the range.
 
 ## 结论边界 / Limits
 

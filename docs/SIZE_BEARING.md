@@ -213,7 +213,9 @@ detector in `sensor_breakdown`; the perception unit uses the same law with PV-RC
 leave the range alone (`range_coupling` `none`), and there the size error changes who crashes in no run
 (`unit_kradar_width`, `sensor_breakdown`). `experiments/size_bearing_kradar_fit.json` asks what the assumed camera
 link does with L4DR's lead values, with the width spread constant and growing with distance: at braking start (about
-15 m) the law gives 0.072 instead of 0.098.
+15 m) the law gives 0.072 instead of 0.098. Result (2026-12-10): of the 81 safe cases, 6.5% of runs crash with the
+constant spread and 2.8% with the law; paired, 30 runs crash only with the constant spread and none only with the law
+(`docs/EXPERIMENTS.md`).
 
 Limits:
 
