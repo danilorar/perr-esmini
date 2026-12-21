@@ -1,0 +1,90 @@
+{
+  "name": "size_bearing_kradar_fit",
+  "description": "The camera link (range_coupling: width) at the size error K-Radar gives for the lead with L4DR (4D radar and lidar, the team's headline detector; Aron-dev lead_size). constant: width spread 0.098 at every distance. distance: width mean and spread growing with distance as fitted on the lead (spread 0.072 at 15 m, 0.115 at 60 m), as in the perception unit. The camera link is assumed; with range_coupling none size errors do not change who crashes (size_bearing_kradar, unit_kradar_width, sensor_breakdown). Per-scenario seeds, 10 per case. 2058 runs.",
+  "scenarios": [
+    "tasc_car_*"
+  ],
+  "groups": [
+    {
+      "name": "no_error",
+      "set": {
+        "errors": []
+      },
+      "seeds": [
+        1
+      ]
+    },
+    {
+      "name": "camera_l4dr_constant",
+      "set": {
+        "errors": [
+          {
+            "type": "size_bearing",
+            "length_mu": [
+              0.00946,
+              0,
+              0,
+              0
+            ],
+            "length_sigma_ref": 0.07394,
+            "width_mu": [
+              0.02046,
+              0,
+              0,
+              0
+            ],
+            "width_sigma_ref": 0.09807,
+            "correlation_time_s": 8.74,
+            "length_width_correlation": 0.579,
+            "keep": "near_end",
+            "range_coupling": "width",
+            "parameter_source": "K-Radar L4DR, lead Sedans, test frames, corrected tables: lead_size of Aron-dev pipeline/fit_kradar.py (befd07f), reproduced. Constant length; constant width. Tau from the length, white part folded into the OU part."
+          }
+        ]
+      },
+      "seeds": {
+        "first": 1,
+        "count": 10
+      }
+    },
+    {
+      "name": "camera_l4dr_distance",
+      "set": {
+        "errors": [
+          {
+            "type": "size_bearing",
+            "length_mu": [
+              0.00946,
+              0,
+              0,
+              0
+            ],
+            "length_sigma_ref": 0.07394,
+            "width_mu": [
+              -0.00081,
+              0.03563,
+              0,
+              0
+            ],
+            "width_sigma_ref": 0.0573,
+            "correlation_time_s": 8.74,
+            "length_width_correlation": 0.579,
+            "keep": "near_end",
+            "range_coupling": "width",
+            "width_sigma_log": [
+              0,
+              0.87989,
+              0,
+              0
+            ],
+            "parameter_source": "K-Radar L4DR, lead Sedans, test frames, corrected tables: lead_size of Aron-dev pipeline/fit_kradar.py (befd07f), reproduced. Constant length; width mean and log-sd linear in ln(1 + r/50 m), maximum likelihood on the lead (docs/SIZE_BEARING.md 'K-Radar fit'). Tau from the length, white part folded into the OU part."
+          }
+        ]
+      },
+      "seeds": {
+        "first": 1,
+        "count": 10
+      }
+    }
+  ]
+}

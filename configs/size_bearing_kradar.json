@@ -1,0 +1,2 @@
+{"scenario": "gidas_1549178", "seed": 1,
+ "errors": [{"type": "size_bearing", "length_mu": [-0.0156, 0, 0, 0], "length_sigma_ref": 0.0989, "width_mu": [0.0014, 0, 0, 0], "width_sigma_ref": 0.112, "correlation_time_s": 5.0, "keep": "near_end", "range_coupling": "none", "parameter_source": "K-Radar ASF, Sedan boxes in K-Radar test frames: mean and sd of detector/reference length and width (pipeline/kradar/parameters.json 'sizes'), as lognormal log-mean and log-sd. Not fitted: distance and azimuth terms, correlation time, length-width correlation."}]}
