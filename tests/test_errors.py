@@ -150,7 +150,7 @@ class OuTests(unittest.TestCase):
 
 class SettingsTests(unittest.TestCase):
     def test_registry_finds_every_plugin_and_no_helper(self):
-        self.assertEqual(set(errors.all_plugins()), {'box', 'classify', 'detection', 'detection_spatial_iid', 'detection_spatial_v1',
+        self.assertEqual(set(errors.all_plugins()), {'blackout', 'box', 'classify', 'detection', 'detection_spatial_iid', 'detection_spatial_v1',
                                                          'false_positive', 'fitted', 'identification', 'ou',
                                                          'size', 'size_bearing', 'template'})
 

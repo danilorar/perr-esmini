@@ -423,3 +423,19 @@ Rear-end: nearly all of the combined effect is the lost target. Crossing: the ot
 The same with the target predicted, 10 more seeds (`confirm_all_ccr`, `confirm_all_crossing`; 0 of 1,680 runs failed). Seeds 0 to
 9 / 10 to 19 / both: CCRs 0 / 0 / 0, CCRm 0 / 0 / 0, CCRb 1.7 / 3.3 / 2.5, TASC car 2.8 / 3.7 / 3.3, crossing 64.4 / 66.9 / 65.7.
 The poster shows both combined rows, 20 seeds each.
+
+Falsification map for the closing-speed hypothesis, written 2026-12-22 before the runs: `blackout_hypothesis`, HiDrive, AEB forgets,
+one forced blackout of the car ahead (new plugin `blackout`, every other error off, deterministic, one run per cell). 9 constant-speed or
+standing leads (NCAP CCRs v10 to v50 and CCRm v30 to v80, impact 50%) and 2 braking leads (CCRb v50 i50, TASC 1582583), chosen from
+`output/kpi_concentration/per_test.csv` by closing speed at the perfect-sensor trigger. Window start from 2.0 s before to 0.5 s after that
+trigger (on the 0.1 s sensor frame) x length 0.1 to 2.0 s, both in 0.1 s steps: 5,731 runs. Questions: does the shortest blackout that causes
+a crash fall as the closing speed rises (L* = TTC_trigger - v_rel / (2a))? And does April's spatial Markov detection model, weighed over this
+map along each test's path, predict the crash rate of the detection-alone runs (`sensor_breakdown_vanish_ccr`) within a factor of 2?
+Prediction and rules: `output/blackout_hypothesis/prediction.md`. A simulation what-if, not a crash risk on real roads. Reported whatever comes out.
+Results (2026-12-22, `output/blackout_hypothesis/report.md`): 5,731 runs, 0 failed; the no-blackout runs match the perfect-sensor
+runs. L* falls with closing speed (Spearman rho -0.78, 95% CI [-0.97, -0.23], 9 constant-speed tests), and the worst start is just before the trigger.
+The pre-registered model fits 3 of 9 tests within 0.3 s. It fails for CCRm because the mean deceleration includes the gentle braking after the speeds match;
+averaging only while closing in fits 8 of 9 (chosen after seeing the results). Step 4: April's Markov chain over the maps predicts the detection-alone runs (seeds 0-19, `sensor_breakdown_vanish_ccr`
+and `confirm_ccr` vanish group) 219 of 220 runs correctly. Pooled over the constant-speed tests: 4.3 predicted, 6 observed, within the factor of 2.
+The one miss is a 3.3 s loss longer than the map; counting a long loss as a crash when it covers a whole crash cell fixes it
+(a rule chosen after seeing the results). Braking leads: 1.2 predicted, 5 observed (reported, not explained).
