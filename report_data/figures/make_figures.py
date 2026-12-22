@@ -61,6 +61,8 @@ def fig2(col=False):
         L = num[t]['lstar_s']; s = d[(d.length_s.round(1) == L) & d.crash].start_rel_trigger_s
         s = s.iloc[int(np.argmin(np.abs(s.to_numpy())))]
         ax.plot(s, L, marker='o', ms=3.2, mfc='black', mec='white', mew=0.5, zorder=4)
+        if col:  # blackout length l = L* - t_s: every blackout on this line ends L* after the trigger; drawn from the L* dot up to the top-left
+            xs = np.array([-2.05, s]); ax.plot(xs, L - xs, color='black', ls='--', lw=0.6, dashes=(3, 2), zorder=3, clip_on=True)
         if k == 0:
             ax.text(0.07, 0.08, 'AEB trigger', rotation=90, ha='left', va='bottom', fontsize=7.5)
             ax.annotate('$L^*$', xy=(s, L), xytext=(s - 0.4, L - 0.55), ha='center', va='center', fontsize=8,
@@ -68,13 +70,19 @@ def fig2(col=False):
         ax.set_title(title, pad=3)
         ax.set_xticks([-2, -1.5, -1, -0.5, 0, 0.5]); ax.set_xticklabels(['−2', '', '−1', '', '0', ''])
         ax.tick_params(direction='out')
+        ax.set_yticks([0, 0.5, 1, 1.5, 2, 2.5]); ax.set_yticklabels(['0.0', '0.5', '1.0', '1.5', '2.0', '2.5'])
     for ax in (axs[[0, 2]] if col else axs[:1]): ax.set_ylabel('Blackout length (s)')
     # Shared legend in the empty corner of the first panel (white there = blackout would start before the simulation does).
-    axs[0].legend(handles=[Patch(facecolor=CRASH, label='crash'), Patch(facecolor=NOCRASH, label='no crash'),
-                           Patch(facecolor='white', edgecolor='#8C8C8C', lw=0.4, label='not simulated')], loc='lower left',
-                  frameon=False, handlelength=1.0, handleheight=0.9, borderaxespad=0.2, labelspacing=0.3)
-    f.tight_layout(w_pad=0.6, h_pad=0.6, rect=(0, 0.045 if col else 0.07, 1, 1))
-    f.text(0.5, 0.01 if col else 0.015, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom', fontsize=8)
+    handles = [Patch(facecolor=CRASH, label='crash'), Patch(facecolor=NOCRASH, label='no crash'),
+               Patch(facecolor='white', edgecolor='#8C8C8C', lw=0.4, label='not simulated')]
+    if col:  # legend below the panels, so the extra line entry has room
+        handles.append(Line2D([], [], color='black', ls='--', lw=0.6, dashes=(3, 2), label='blackout ends $L^*$ after trigger'))
+        f.legend(handles=[handles[i] for i in (0, 2, 1, 3)], loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.0),
+                 handlelength=1.6, handleheight=0.9, columnspacing=1.2, labelspacing=0.3, borderaxespad=0.1)
+    else:
+        axs[0].legend(handles=handles, loc='lower left', frameon=False, handlelength=1.0, handleheight=0.9, borderaxespad=0.2, labelspacing=0.3)
+    f.tight_layout(w_pad=0.6, h_pad=0.6, rect=(0, 0.15 if col else 0.07, 1, 1))
+    f.text(0.5, 0.115 if col else 0.015, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom', fontsize=8)
     f.savefig(HERE / ('fig2_crash_maps_col.pdf' if col else 'fig2_crash_maps.pdf'), **SAVE); return f
 
 
