@@ -92,22 +92,22 @@ def fig2(col=False):
 
 def fig3():
     T = pd.DataFrame(num).T; T[['closing_kph', 'lstar_s', 'posthoc_model_lstar_s']] = T[['closing_kph', 'lstar_s', 'posthoc_model_lstar_s']].astype(float)
-    f, ax = plt.subplots(figsize=(3.5, 2.4))
+    f, ax = plt.subplots(figsize=(2.6, 1.9))
     con = T[T.lead == 'constant'].copy()
     # Small horizontal offset so tests with the same closing speed (10, 30, 50 km/h) do not hide each other:
     # standing lead -0.6 km/h, slower lead +0.6 km/h; each test's model cross moves with it.
     con['x'] = con.closing_kph + np.where(con.index.str.startswith('ncap_ccrm'), 0.6, -0.6)
     for kind, mk, lab in (('ncap_ccrs', 'o', 'standing lead'), ('ncap_ccrm', '^', 'slower lead')):
         s = con[con.index.str.startswith(kind)]
-        ax.scatter(s.x, s.lstar_s, marker=mk, s=22, color=CRASH, edgecolor='none', zorder=3, label=lab)
+        ax.scatter(s.x, s.lstar_s, marker=mk, s=30, color=CRASH, edgecolor='none', zorder=3, label=lab)
     b = T[T.lead == 'braking']
-    ax.scatter(b.closing_kph, b.lstar_s, marker='s', s=18, color='#8C8C8C', edgecolor='none', zorder=3, label='braking lead (not in trend)')
+    ax.scatter(b.closing_kph, b.lstar_s, marker='s', s=26, color='#8C8C8C', edgecolor='none', zorder=3, label='braking lead (not in trend)')
     # Kinematic model L = TTC - v_rel / (2a), with a averaged while still closing in (chosen after seeing the results); constant leads only.
-    ax.scatter(con.x, con.posthoc_model_lstar_s, marker='x', s=20, color=MODEL, linewidths=0.8, zorder=4, label='kinematic model')
+    ax.scatter(con.x, con.posthoc_model_lstar_s, marker='x', s=28, color=MODEL, linewidths=0.9, zorder=4, label='kinematic model')
     ax.set_xlabel('Closing speed at trigger (km/h)'); ax.set_ylabel('Shortest fatal blackout $L^*$ (s)')
     ax.set_ylim(0, 2.2); ax.set_xlim(5, 65); ax.set_xticks(range(10, 61, 10))
     ax.spines[['top', 'right']].set_visible(False)
-    ax.legend(frameon=False, loc='upper right', handletextpad=0.3, borderaxespad=0.2, labelspacing=0.3)
+    ax.legend(frameon=False, loc='upper right', handletextpad=0.3, borderaxespad=0.2, labelspacing=0.3, fontsize=8)
     f.tight_layout(); f.savefig(HERE / 'fig3_lstar_vs_closing_speed.pdf', **SAVE); return f
 
 
