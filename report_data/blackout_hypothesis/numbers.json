@@ -1,0 +1,544 @@
+{
+ "checks": {
+  "runs": 5731,
+  "failed": 0,
+  "failed_txt": "",
+  "no_blackout_vs_perfect": {
+   "ncap_ccrs_v10_i50": {
+    "crash": false,
+    "trigger": 1.17,
+    "trigger_old": 1.17,
+    "gap": 4.807978000000013,
+    "gap_old": 4.807978000000013
+   },
+   "ncap_ccrs_v20_i50": {
+    "crash": false,
+    "trigger": 2.66,
+    "trigger_old": 2.66,
+    "gap": 4.615254000000007,
+    "gap_old": 4.615254000000007
+   },
+   "ncap_ccrs_v30_i50": {
+    "crash": false,
+    "trigger": 3.03,
+    "trigger_old": 3.03,
+    "gap": 4.631653,
+    "gap_old": 4.631653
+   },
+   "ncap_ccrs_v40_i50": {
+    "crash": false,
+    "trigger": 3.13,
+    "trigger_old": 3.13,
+    "gap": 4.775414999999995,
+    "gap_old": 4.775414999999995
+   },
+   "ncap_ccrs_v50_i50": {
+    "crash": false,
+    "trigger": 3.19,
+    "trigger_old": 3.19,
+    "gap": 4.267679999999999,
+    "gap_old": 4.267679999999999
+   },
+   "ncap_ccrm_v30_i50": {
+    "crash": false,
+    "trigger": 10.97,
+    "trigger_old": 10.97,
+    "gap": 5.243193000000005,
+    "gap_old": 5.243193000000005
+   },
+   "ncap_ccrm_v50_i50": {
+    "crash": false,
+    "trigger": 6.11,
+    "trigger_old": 6.11,
+    "gap": 4.827696000000017,
+    "gap_old": 4.827696000000017
+   },
+   "ncap_ccrm_v70_i50": {
+    "crash": false,
+    "trigger": 4.99,
+    "trigger_old": 4.99,
+    "gap": 4.8504899999999935,
+    "gap_old": 4.8504899999999935
+   },
+   "ncap_ccrm_v80_i50": {
+    "crash": false,
+    "trigger": 4.66,
+    "trigger_old": 4.66,
+    "gap": 4.8627420000000114,
+    "gap_old": 4.8627420000000114
+   },
+   "ncap_ccrb_v50_i50": {
+    "crash": false,
+    "trigger": 4.3,
+    "trigger_old": 4.3,
+    "gap": 2.9487589999999955,
+    "gap_old": 2.9487589999999955
+   },
+   "tasc_car_1582583": {
+    "crash": false,
+    "trigger": 3.38,
+    "trigger_old": 3.38,
+    "gap": 2.0993924947263727,
+    "gap_old": 2.0993924947263727
+   }
+  },
+  "sanity_ok": true,
+  "longer_loss_stops_crash": {
+   "ncap_ccrs_v10_i50": 0,
+   "ncap_ccrs_v20_i50": 0,
+   "ncap_ccrs_v30_i50": 0,
+   "ncap_ccrs_v40_i50": 0,
+   "ncap_ccrs_v50_i50": 0,
+   "ncap_ccrm_v30_i50": 0,
+   "ncap_ccrm_v50_i50": 0,
+   "ncap_ccrm_v70_i50": 0,
+   "ncap_ccrm_v80_i50": 0,
+   "ncap_ccrb_v50_i50": 0,
+   "tasc_car_1582583": 0
+  },
+  "map_edges": {
+   "ncap_ccrs_v10_i50": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   },
+   "ncap_ccrs_v20_i50": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   },
+   "ncap_ccrs_v30_i50": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   },
+   "ncap_ccrs_v40_i50": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   },
+   "ncap_ccrs_v50_i50": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   },
+   "ncap_ccrm_v30_i50": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   },
+   "ncap_ccrm_v50_i50": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   },
+   "ncap_ccrm_v70_i50": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   },
+   "ncap_ccrm_v80_i50": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   },
+   "ncap_ccrb_v50_i50": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   },
+   "tasc_car_1582583": {
+    "last_start_crashes": 0,
+    "first_start_crashes": 0
+   }
+  },
+  "model_p_vs_logged_before_first_loss_max_abs": {
+   "ncap_ccrs_v10_i50": 0.0,
+   "ncap_ccrs_v20_i50": 0.0,
+   "ncap_ccrs_v30_i50": 0.0,
+   "ncap_ccrs_v40_i50": 0.0,
+   "ncap_ccrs_v50_i50": 0.0,
+   "ncap_ccrm_v30_i50": 0.0,
+   "ncap_ccrm_v50_i50": 0.0,
+   "ncap_ccrm_v70_i50": 0.0,
+   "ncap_ccrm_v80_i50": 0.0,
+   "ncap_ccrb_v50_i50": 0.0,
+   "tasc_car_1582583": 0.0005222534518093541
+  },
+  "detection_runs_same_settings": true
+ },
+ "trend": {
+  "rho": -0.779773029163932,
+  "ci95": [
+   -0.9652173913043479,
+   -0.2294157338705618
+  ],
+  "n": 9,
+  "holds": true,
+  "within_0_3s": 3,
+  "posthoc_within_0_3s": 8
+ },
+ "per_test": {
+  "ncap_ccrs_v10_i50": {
+   "lead": "constant",
+   "trigger_s": 1.17,
+   "ttc_trigger_s": 2.3139,
+   "closing_kph": 10.0,
+   "decel_mps2": 4.2681,
+   "model_lstar_s": 1.9884,
+   "decel_closing_mps2": 3.2237,
+   "posthoc_model_lstar_s": 1.883,
+   "lstar_s": 1.8,
+   "lstar_starts_rel_trigger_s": [
+    -0.07
+   ],
+   "crash_cells": 6,
+   "gap_to_model_s": -0.1884,
+   "posthoc_gap_s": -0.083
+  },
+  "ncap_ccrs_v20_i50": {
+   "lead": "constant",
+   "trigger_s": 2.66,
+   "ttc_trigger_s": 1.5819,
+   "closing_kph": 20.0,
+   "decel_mps2": 6.3092,
+   "model_lstar_s": 1.1417,
+   "decel_closing_mps2": 5.0631,
+   "posthoc_model_lstar_s": 1.0333,
+   "lstar_s": 0.7,
+   "lstar_starts_rel_trigger_s": [
+    -0.06
+   ],
+   "crash_cells": 105,
+   "gap_to_model_s": -0.4417,
+   "posthoc_gap_s": -0.3333
+  },
+  "ncap_ccrs_v30_i50": {
+   "lead": "constant",
+   "trigger_s": 3.03,
+   "ttc_trigger_s": 1.4646,
+   "closing_kph": 30.0,
+   "decel_mps2": 7.1195,
+   "model_lstar_s": 0.8794,
+   "decel_closing_mps2": 6.0465,
+   "posthoc_model_lstar_s": 0.7755,
+   "lstar_s": 0.5,
+   "lstar_starts_rel_trigger_s": [
+    -0.03
+   ],
+   "crash_cells": 136,
+   "gap_to_model_s": -0.3794,
+   "posthoc_gap_s": -0.2755
+  },
+  "ncap_ccrs_v40_i50": {
+   "lead": "constant",
+   "trigger_s": 3.13,
+   "ttc_trigger_s": 1.491,
+   "closing_kph": 40.0,
+   "decel_mps2": 7.608,
+   "model_lstar_s": 0.7607,
+   "decel_closing_mps2": 6.6771,
+   "posthoc_model_lstar_s": 0.6589,
+   "lstar_s": 0.5,
+   "lstar_starts_rel_trigger_s": [
+    -0.03
+   ],
+   "crash_cells": 188,
+   "gap_to_model_s": -0.2607,
+   "posthoc_gap_s": -0.1589
+  },
+  "ncap_ccrs_v50_i50": {
+   "lead": "constant",
+   "trigger_s": 3.19,
+   "ttc_trigger_s": 1.5068,
+   "closing_kph": 50.0,
+   "decel_mps2": 8.0262,
+   "model_lstar_s": 0.6416,
+   "decel_closing_mps2": 7.1662,
+   "posthoc_model_lstar_s": 0.5377,
+   "lstar_s": 0.4,
+   "lstar_starts_rel_trigger_s": [
+    -0.09
+   ],
+   "crash_cells": 227,
+   "gap_to_model_s": -0.2416,
+   "posthoc_gap_s": -0.1377
+  },
+  "ncap_ccrm_v30_i50": {
+   "lead": "constant",
+   "trigger_s": 10.97,
+   "ttc_trigger_s": 2.5139,
+   "closing_kph": 10.0,
+   "decel_mps2": 1.5118,
+   "model_lstar_s": 1.5951,
+   "decel_closing_mps2": 2.6683,
+   "posthoc_model_lstar_s": 1.9933,
+   "lstar_s": 2.0,
+   "lstar_starts_rel_trigger_s": [
+    -0.07
+   ],
+   "crash_cells": 1,
+   "gap_to_model_s": 0.4049,
+   "posthoc_gap_s": 0.0067
+  },
+  "ncap_ccrm_v50_i50": {
+   "lead": "constant",
+   "trigger_s": 6.11,
+   "ttc_trigger_s": 1.718,
+   "closing_kph": 30.0,
+   "decel_mps2": 2.3219,
+   "model_lstar_s": -0.0766,
+   "decel_closing_mps2": 4.2836,
+   "posthoc_model_lstar_s": 0.7452,
+   "lstar_s": 0.8,
+   "lstar_starts_rel_trigger_s": [
+    -0.01
+   ],
+   "crash_cells": 91,
+   "gap_to_model_s": 0.8766,
+   "posthoc_gap_s": 0.0548
+  },
+  "ncap_ccrm_v70_i50": {
+   "lead": "constant",
+   "trigger_s": 4.99,
+   "ttc_trigger_s": 1.7068,
+   "closing_kph": 50.0,
+   "decel_mps2": 3.3114,
+   "model_lstar_s": -0.3904,
+   "decel_closing_mps2": 6.0392,
+   "posthoc_model_lstar_s": 0.5569,
+   "lstar_s": 0.6,
+   "lstar_starts_rel_trigger_s": [
+    -0.09
+   ],
+   "crash_cells": 169,
+   "gap_to_model_s": 0.9904,
+   "posthoc_gap_s": 0.0431
+  },
+  "ncap_ccrm_v80_i50": {
+   "lead": "constant",
+   "trigger_s": 4.66,
+   "ttc_trigger_s": 1.754,
+   "closing_kph": 60.0,
+   "decel_mps2": 3.7716,
+   "model_lstar_s": -0.4555,
+   "decel_closing_mps2": 6.7087,
+   "posthoc_model_lstar_s": 0.5118,
+   "lstar_s": 0.5,
+   "lstar_starts_rel_trigger_s": [
+    -0.06
+   ],
+   "crash_cells": 196,
+   "gap_to_model_s": 0.9555,
+   "posthoc_gap_s": -0.0118
+  },
+  "ncap_ccrb_v50_i50": {
+   "lead": "braking",
+   "trigger_s": 4.3,
+   "ttc_trigger_s": 2.0416,
+   "closing_kph": 18.648,
+   "decel_mps2": 7.9345,
+   "model_lstar_s": 1.7152,
+   "decel_closing_mps2": 6.8566,
+   "posthoc_model_lstar_s": 1.6639,
+   "lstar_s": 0.3,
+   "lstar_starts_rel_trigger_s": [
+    0.0
+   ],
+   "crash_cells": 239,
+   "gap_to_model_s": -1.4152,
+   "posthoc_gap_s": -1.3639
+  },
+  "tasc_car_1582583": {
+   "lead": "braking",
+   "trigger_s": 3.38,
+   "ttc_trigger_s": 1.8765,
+   "closing_kph": 28.4709,
+   "decel_mps2": 6.8013,
+   "model_lstar_s": 1.2951,
+   "decel_closing_mps2": 7.0367,
+   "posthoc_model_lstar_s": 1.3146,
+   "lstar_s": 0.4,
+   "lstar_starts_rel_trigger_s": [
+    -0.08,
+    0.02,
+    0.12,
+    0.22,
+    0.32,
+    0.42
+   ],
+   "crash_cells": 238,
+   "gap_to_model_s": -0.8951,
+   "posthoc_gap_s": -0.9146
+  }
+ },
+ "step4": {
+  "per_run_confusion": {
+   "false": {
+    "false": 209,
+    "true": 1
+   },
+   "true": {
+    "false": 0,
+    "true": 10
+   }
+  },
+  "mismatches": [
+   {
+    "test": "ncap_ccrs_v20_i50",
+    "seed": 13,
+    "actual": "crash",
+    "map_says": "no crash",
+    "loss_start_rel_trigger_s": -2.26,
+    "loss_length_s": 3.3,
+    "several_close": false,
+    "other_losses": [],
+    "all_losses_rel_trigger": [
+     [
+      -2.26,
+      3.3
+     ]
+    ]
+   }
+  ],
+  "per_test": {
+   "ncap_ccrs_v10_i50": {
+    "lead": "constant",
+    "predicted_p": 0.000689596,
+    "observed": "0/20",
+    "ci95": [
+     0.0,
+     0.168433471
+    ],
+    "verdict": "cannot decide"
+   },
+   "ncap_ccrs_v20_i50": {
+    "lead": "constant",
+    "predicted_p": 0.0085444427,
+    "observed": "1/20",
+    "ci95": [
+     0.0012650895,
+     0.2487327628
+    ],
+    "verdict": "cannot decide"
+   },
+   "ncap_ccrs_v30_i50": {
+    "lead": "constant",
+    "predicted_p": 0.0146995509,
+    "observed": "0/20",
+    "ci95": [
+     0.0,
+     0.168433471
+    ],
+    "verdict": "cannot decide"
+   },
+   "ncap_ccrs_v40_i50": {
+    "lead": "constant",
+    "predicted_p": 0.0275692656,
+    "observed": "1/20",
+    "ci95": [
+     0.0012650895,
+     0.2487327628
+    ],
+    "verdict": "cannot decide"
+   },
+   "ncap_ccrs_v50_i50": {
+    "lead": "constant",
+    "predicted_p": 0.0516147009,
+    "observed": "2/20",
+    "ci95": [
+     0.0123485272,
+     0.316982714
+    ],
+    "verdict": "cannot decide"
+   },
+   "ncap_ccrm_v30_i50": {
+    "lead": "constant",
+    "predicted_p": 0.0001967715,
+    "observed": "0/20",
+    "ci95": [
+     0.0,
+     0.168433471
+    ],
+    "verdict": "cannot decide"
+   },
+   "ncap_ccrm_v50_i50": {
+    "lead": "constant",
+    "predicted_p": 0.0095994889,
+    "observed": "0/20",
+    "ci95": [
+     0.0,
+     0.168433471
+    ],
+    "verdict": "cannot decide"
+   },
+   "ncap_ccrm_v70_i50": {
+    "lead": "constant",
+    "predicted_p": 0.0398160246,
+    "observed": "0/20",
+    "ci95": [
+     0.0,
+     0.168433471
+    ],
+    "verdict": "cannot decide"
+   },
+   "ncap_ccrm_v80_i50": {
+    "lead": "constant",
+    "predicted_p": 0.0643012283,
+    "observed": "2/20",
+    "ci95": [
+     0.0123485272,
+     0.316982714
+    ],
+    "verdict": "cannot decide"
+   },
+   "ncap_ccrb_v50_i50": {
+    "lead": "braking",
+    "predicted_p": 0.024901391,
+    "observed": "2/20",
+    "ci95": [
+     0.0123485272,
+     0.316982714
+    ],
+    "verdict": "cannot decide"
+   },
+   "tasc_car_1582583": {
+    "lead": "braking",
+    "predicted_p": 0.0330057988,
+    "observed": "3/20",
+    "ci95": [
+     0.0320709372,
+     0.3789268265
+    ],
+    "verdict": "cannot decide"
+   }
+  },
+  "rule": {
+   "pred_sum_const": 4.340621387946718,
+   "obs_sum_const": 6,
+   "ratio": 1.3822905671204446,
+   "pooled_fails": false,
+   "decided_tests": 0,
+   "outside": 0,
+   "per_test_fails": false,
+   "loss_window_explains": true
+  },
+  "posthoc_long_losses": {
+   "note": "POST-HOC, after seeing the one mismatch: a loss longer than 2.0 s crashes if it fully covers a crash cell",
+   "pred_sum_const": 5.262085370157449,
+   "per_test": {
+    "ncap_ccrs_v10_i50": 0.001922477459995602,
+    "ncap_ccrs_v20_i50": 0.010538788036907023,
+    "ncap_ccrs_v30_i50": 0.01871310912134403,
+    "ncap_ccrs_v40_i50": 0.03357133539612876,
+    "ncap_ccrs_v50_i50": 0.05997047060489015,
+    "ncap_ccrm_v30_i50": 0.0014330437297491432,
+    "ncap_ccrm_v50_i50": 0.013596809864686843,
+    "ncap_ccrm_v70_i50": 0.04826922918250046,
+    "ncap_ccrm_v80_i50": 0.07508900511167042,
+    "ncap_ccrb_v50_i50": 0.026133906717769207,
+    "tasc_car_1582583": 0.03735936587674364
+   },
+   "per_run_confusion": {
+    "false": {
+     "false": 209,
+     "true": 0
+    },
+    "true": {
+     "false": 0,
+     "true": 11
+    }
+   }
+  }
+ }
+}

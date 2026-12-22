@@ -1,0 +1,285 @@
+{
+ "checks": {
+  "perfect": {
+   "runs": 132,
+   "tests": 132,
+   "seeds": [
+    0
+   ],
+   "in_table": 132,
+   "lost_target": [
+    "[]"
+   ],
+   "collision_summary_vs_metrics": 0,
+   "collision_vs_table": 0,
+   "gap_vs_metrics_max_abs": 0.0,
+   "gap_vs_table_max_abs": 0.0,
+   "failed": 0,
+   "crashes": 0
+  },
+  "forgets": {
+   "runs": 2640,
+   "tests": 132,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "in_table": 2640,
+   "lost_target": [
+    "['vanish']"
+   ],
+   "collision_summary_vs_metrics": 0,
+   "collision_vs_table": 0,
+   "gap_vs_metrics_max_abs": 0.0,
+   "gap_vs_table_max_abs": 0.0,
+   "failed": 0,
+   "crashes": 112
+  },
+  "remembers": {
+   "runs": 2640,
+   "tests": 132,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "in_table": 2640,
+   "lost_target": [
+    "['predict']"
+   ],
+   "collision_summary_vs_metrics": 0,
+   "collision_vs_table": 0,
+   "gap_vs_metrics_max_abs": 0.0,
+   "gap_vs_table_max_abs": 0.0,
+   "failed": 0,
+   "crashes": 62
+  },
+  "target_speed_vs_ncap_spec_max_abs_kph": 1.4399999855641e-05
+ },
+ "concentration": {
+  "tests": 132,
+  "crashes": 112,
+  "tests_holding_half": 15,
+  "share_held": 0.5089285714285714,
+  "tests_never": 71,
+  "tests_any": 61,
+  "high": [
+   "tasc_car_1571693",
+   "tasc_car_1620061",
+   "ncap_ccrs_v50_i75",
+   "tasc_car_1611189",
+   "tasc_car_1569873",
+   "tasc_car_1582583",
+   "ncap_ccrm_v70_i25",
+   "ncap_ccrm_v80_i50",
+   "ncap_ccrs_v40_i75",
+   "ncap_ccrb_v80_i50",
+   "tasc_car_1596157",
+   "ncap_ccrs_v40_i25",
+   "tasc_car_1570705",
+   "tasc_car_1595368",
+   "ncap_ccrs_v50_i50"
+  ]
+ },
+ "near_misses": {
+  "forgets": {
+   "runs": 2640,
+   "crashes": 112,
+   "no_crash_gap_below_1m": 29,
+   "no_crash_gap_below_0_5m": 21
+  },
+  "remembers": {
+   "runs": 2640,
+   "crashes": 62,
+   "no_crash_gap_below_1m": 32,
+   "no_crash_gap_below_0_5m": 22
+  }
+ },
+ "correlations": {
+  "forgets:perf_min_gap": {
+   "rho": -0.15407810561476476,
+   "ci95_tests_and_runs": [
+    -0.314421531557193,
+    0.05102249705203633
+   ],
+   "ci95_tests_only": [
+    -0.3266222219120269,
+    0.029683502398121602
+   ]
+  },
+  "forgets:perf_min_ttc": {
+   "rho": -0.37984261045756806,
+   "ci95_tests_and_runs": [
+    -0.47608707937194295,
+    -0.15640553080622566
+   ],
+   "ci95_tests_only": [
+    -0.5172796616960453,
+    -0.2236181358314889
+   ]
+  },
+  "forgets:ego_kph_brake": {
+   "rho": 0.31949023081247646,
+   "ci95_tests_and_runs": [
+    0.09600985928225052,
+    0.4344569713762525
+   ],
+   "ci95_tests_only": [
+    0.14869095254666614,
+    0.4791803125274351
+   ]
+  },
+  "forgets:closing_kph_brake": {
+   "rho": 0.43556845477312284,
+   "ci95_tests_and_runs": [
+    0.20449445449622414,
+    0.519270110432746
+   ],
+   "ci95_tests_only": [
+    0.27744591749581776,
+    0.5749322980910954
+   ]
+  },
+  "remembers:perf_min_gap": {
+   "rho": -0.3987291028780962,
+   "ci95_tests_and_runs": [
+    -0.4859468061805409,
+    -0.2067502956876043
+   ],
+   "ci95_tests_only": [
+    -0.5283670950225898,
+    -0.25288003028384587
+   ]
+  },
+  "remembers:perf_min_ttc": {
+   "rho": -0.3613436730631448,
+   "ci95_tests_and_runs": [
+    -0.47054337337768604,
+    -0.16426124738613884
+   ],
+   "ci95_tests_only": [
+    -0.5071965141631049,
+    -0.19771968612858035
+   ]
+  },
+  "remembers:ego_kph_brake": {
+   "rho": 0.2763406843111851,
+   "ci95_tests_and_runs": [
+    0.08574437555031877,
+    0.41288318948386776
+   ],
+   "ci95_tests_only": [
+    0.10288415108104414,
+    0.4186954976052856
+   ]
+  },
+  "remembers:closing_kph_brake": {
+   "rho": 0.16962702594400889,
+   "ci95_tests_and_runs": [
+    0.006986459222568647,
+    0.3200060931791365
+   ],
+   "ci95_tests_only": [
+    0.004053671975429767,
+    0.32594529730332233
+   ]
+  }
+ },
+ "table": {
+  "high": {
+   "tests": 15,
+   "NCAP braking (CCRb)": 1,
+   "NCAP slower (CCRm)": 2,
+   "NCAP standing (CCRs)": 4,
+   "TASC real crash": 8,
+   "ego_kph_brake": "67.24 [47.54, 74.99]",
+   "closing_kph_brake": "39.92 [30.45, 48.78]",
+   "ego_kph0": "65.20 [47.77, 75.00]",
+   "tgt_kph0": "34.46 [10.00, 52.68]",
+   "tgt_brakes": "9 of 15",
+   "lat0": "0.00 [-0.04, 0.36]",
+   "range0": "49.71 [33.18, 62.51]",
+   "ttc0": "6.47 [4.70, 7.55]",
+   "perf_min_gap": "3.68 [2.13, 4.52]",
+   "perf_min_ttc": "0.93 [0.76, 1.03]",
+   "ttc_at_brake": "1.55 [1.41, 1.68]",
+   "brake_range": "19.18 [18.54, 23.73]",
+   "abs_lat0": "0.26 [0.03, 0.45]"
+  },
+  "never": {
+   "tests": 71,
+   "NCAP braking (CCRb)": 10,
+   "NCAP slower (CCRm)": 11,
+   "NCAP standing (CCRs)": 6,
+   "TASC real crash": 44,
+   "ego_kph_brake": "46.79 [43.93, 50.71]",
+   "closing_kph_brake": "21.00 [19.59, 27.04]",
+   "ego_kph0": "44.53 [42.67, 50.00]",
+   "tgt_kph0": "34.44 [30.00, 34.56]",
+   "tgt_brakes": "54 of 71",
+   "lat0": "0.00 [-0.45, 0.25]",
+   "range0": "24.98 [24.39, 34.03]",
+   "ttc0": "7.12 [6.01, 7.85]",
+   "perf_min_gap": "3.97 [3.19, 4.71]",
+   "perf_min_ttc": "1.12 [1.01, 1.21]",
+   "ttc_at_brake": "1.62 [1.54, 1.74]",
+   "brake_range": "14.74 [13.58, 16.46]",
+   "abs_lat0": "0.45 [0.04, 0.47]"
+  },
+  "all": {
+   "tests": 132,
+   "NCAP braking (CCRb)": 18,
+   "NCAP slower (CCRm)": 18,
+   "NCAP standing (CCRs)": 15,
+   "TASC real crash": 81,
+   "ego_kph_brake": "47.34 [44.52, 61.21]",
+   "closing_kph_brake": "22.76 [19.92, 29.92]",
+   "ego_kph0": "46.45 [43.35, 60.48]",
+   "tgt_kph0": "34.46 [27.07, 42.50]",
+   "tgt_brakes": "99 of 132",
+   "lat0": "0.00 [-0.45, 0.45]",
+   "range0": "26.80 [24.69, 34.35]",
+   "ttc0": "6.84 [5.88, 7.94]",
+   "perf_min_gap": "3.79 [2.95, 4.63]",
+   "perf_min_ttc": "1.06 [0.94, 1.16]",
+   "ttc_at_brake": "1.62 [1.53, 1.71]",
+   "brake_range": "14.97 [14.50, 18.54]",
+   "abs_lat0": "0.45 [0.05, 0.53]"
+  }
+ }
+}

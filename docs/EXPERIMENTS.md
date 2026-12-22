@@ -424,6 +424,25 @@ The same with the target predicted, 10 more seeds (`confirm_all_ccr`, `confirm_a
 9 / 10 to 19 / both: CCRs 0 / 0 / 0, CCRm 0 / 0 / 0, CCRb 1.7 / 3.3 / 2.5, TASC car 2.8 / 3.7 / 3.3, crossing 64.4 / 66.9 / 65.7.
 The poster shows both combined rows, 20 seeds each.
 
+The other controllers with all errors together, written before any result was seen: `controllers_all`, ACC and ALKS, L4DR, 1x, rear-end
+(81 TASC car + 51 NCAP CCR), target gone and target predicted, seeds 0 to 19. Question: does the main finding (the lost target
+causes most crashes, remembering it helps) also hold for the other controllers? Expected: with the target gone both crash in about 4 to
+6% of the runs, as with detection alone (ACC 4.5%, ALKS 5.8%, 5 seeds); with the target predicted in less than 1%. It holds for a
+controller if predicting removes at least half of its crash runs. Reported whatever comes out.
+
+Results (2026-12-15, Linux, `12cd49f` plus the grid file and this text, 0 of 10,560 runs failed), runs that crash of 2,640 per cell; HiDrive from the
+grids above:
+
+| | Target gone | Target predicted |
+|---|---|---|
+| HiDrive | 112 = 4.2% | 62 = 2.3% |
+| ACC | 106 = 4.0% | 2 = 0.1% |
+| ALKS | 135 = 5.1% | 11 = 0.4% |
+
+Holds for both by the rule. The 1,320 runs shared with `sensor_breakdown_ccr` (predicted, seeds 0 to 4) have the same outcome. The low crash
+rates of ACC and ALKS therefore depend on the prediction: with the target gone they crash about as often as HiDrive. For HiDrive, 95 of the 112
+crash runs also crash with detection alone (same scenario and seed), 15 of the other 17 with the range error alone.
+
 Falsification map for the closing-speed hypothesis, written 2026-12-22 before the runs: `blackout_hypothesis`, HiDrive, AEB forgets,
 one forced blackout of the car ahead (new plugin `blackout`, every other error off, deterministic, one run per cell). 9 constant-speed or
 standing leads (NCAP CCRs v10 to v50 and CCRm v30 to v80, impact 50%) and 2 braking leads (CCRb v50 i50, TASC 1582583), chosen from
