@@ -439,3 +439,12 @@ averaging only while closing in fits 8 of 9 (chosen after seeing the results). S
 and `confirm_ccr` vanish group) 219 of 220 runs correctly. Pooled over the constant-speed tests: 4.3 predicted, 6 observed, within the factor of 2.
 The one miss is a 3.3 s loss longer than the map; counting a long loss as a crash when it covers a whole crash cell fixes it
 (a rule chosen after seeing the results). Braking leads: 1.2 predicted, 5 observed (reported, not explained).
+
+Follow-up, 2026-12-22, each rule written down before its runs in `output/blackout_hypothesis/braking_check/findings.md`.
+(1) Braking-lead excess: earlier losses leave speed and gap at the trigger unchanged in all 220 runs, and an offline replay of the chain matches every logged loss.
+(2) `blackout_more_seeds`: detection alone, AEB forgets, seeds 20 to 219, the same 11 tests, 2,200 runs, 0 failed. Constant-speed: 48 of 1,800 = 2.7%
+(95% CI 2.0-3.5%) against 2.4% predicted. Braking leads: 14 of 400 = 3.5% (1.9-5.8%) against 2.9%. Chance explained both.
+(3) Group `forgets_long` in `blackout_hypothesis`: blackouts 2.1 to 5.0 s, 8,580 runs, 0 failed. All 20 run-by-run misses were single losses longer than
+2 s; with the 0.1-5.0 s map, all 2,420 detection-alone runs (seeds 0 to 219) are predicted right (73 crashes, 0 mismatches), and the pooled predictions are
+2.9% and 3.2%, inside the observed intervals. These equal the post-hoc long-loss values. The braking average used only while closing in stays post-hoc.
+

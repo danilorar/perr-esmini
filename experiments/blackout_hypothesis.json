@@ -1,6 +1,6 @@
 {
  "name": "blackout_hypothesis",
- "description": "Falsification map: one forced blackout of the car ahead, all other errors off, HiDrive, AEB forgets (vanish). Window start from 2.0 s before to 0.5 s after the perfect-sensor AEB trigger rounded to the 0.1 s sensor frame, in 0.1 s steps, x length 0.1 to 2.0 s in 0.1 s steps. 9 constant-speed or standing leads (NCAP CCRs, CCRm) and 2 braking leads. Deterministic, 1 run per cell. See docs/EXPERIMENTS.md and output/blackout_hypothesis/.",
+ "description": "Falsification map: one forced blackout of the car ahead, all other errors off, HiDrive, AEB forgets (vanish). Window start from 2.0 s before to 0.5 s after the perfect-sensor AEB trigger rounded to the 0.1 s sensor frame, in 0.1 s steps, x length 0.1 to 2.0 s in 0.1 s steps. 9 constant-speed or standing leads (NCAP CCRs, CCRm) and 2 braking leads. Deterministic, 1 run per cell. See docs/EXPERIMENTS.md and output/blackout_hypothesis/. Group forgets_long (added 2026-12-22, written down before running): the same starts x length 2.1 to 5.0 s, to cover the long losses the 2 s map missed.",
  "scenarios": [
   "ncap_ccrs_v10_i50",
   "ncap_ccrs_v20_i50",
@@ -97,6 +97,74 @@
      1.8,
      1.9,
      2.0
+    ]
+   }
+  },
+  {
+   "name": "forgets_long",
+   "set": {
+    "errors.blackout.lost_target": "vanish"
+   },
+   "vary": {
+    "errors.blackout.start_from_trigger_s": [
+     -2.0,
+     -1.9,
+     -1.8,
+     -1.7,
+     -1.6,
+     -1.5,
+     -1.4,
+     -1.3,
+     -1.2,
+     -1.1,
+     -1.0,
+     -0.9,
+     -0.8,
+     -0.7,
+     -0.6,
+     -0.5,
+     -0.4,
+     -0.3,
+     -0.2,
+     -0.1,
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5
+    ],
+    "errors.blackout.length_s": [
+     2.1,
+     2.2,
+     2.3,
+     2.4,
+     2.5,
+     2.6,
+     2.7,
+     2.8,
+     2.9,
+     3.0,
+     3.1,
+     3.2,
+     3.3,
+     3.4,
+     3.5,
+     3.6,
+     3.7,
+     3.8,
+     3.9,
+     4.0,
+     4.1,
+     4.2,
+     4.3,
+     4.4,
+     4.5,
+     4.6,
+     4.7,
+     4.8,
+     4.9,
+     5.0
     ]
    }
   }
