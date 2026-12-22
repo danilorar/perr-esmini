@@ -12,6 +12,7 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
+from matplotlib import patheffects
 from scipy.stats import beta
 
 HERE = Path('report_data/figures'); RD = Path('report_data/blackout_hypothesis')
@@ -107,18 +108,21 @@ def fig4():
     km = I.loc[order, 'crashes_markov'].to_numpy(); n = I.loc[order, 'runs'].to_numpy()
     obs = 100 * km / n; lo = np.array([cp(int(a), int(b))[0] for a, b in zip(km, n)]) * 100; hi = np.array([cp(int(a), int(b))[1] for a, b in zip(km, n)]) * 100
     ax.bar(x - w / 2, obs, w, color=CRASH, zorder=2)
-    ax.errorbar(x - w / 2, obs, yerr=[obs - lo, hi - obs], fmt='none', ecolor='black', elinewidth=0.6, capsize=1.5, capthick=0.6, zorder=3)
-    ax.scatter(x - w / 2, 100 * I.loc[order, 'pred_markov'], marker='D', s=14, color=MODEL, zorder=4)
+    eb = ax.errorbar(x - w / 2, obs, yerr=[obs - lo, hi - obs], fmt='none', ecolor='black', elinewidth=0.6, capsize=1.5, capthick=0.6, zorder=5)
+    # Drawn over the diamonds, with a thin white outline on the caps, so a cap that crosses a diamond (Standing 30) stays visible.
+    for artist in eb.lines[1]:  # the caps only
+        artist.set_path_effects([patheffects.withStroke(linewidth=1.5, foreground='white')])
+    ax.scatter(x - w / 2, 100 * I.loc[order, 'pred_markov'], marker='D', s=9, color=MODEL, zorder=4)
     ki = I.loc[order, 'crashes_iid'].to_numpy()
     ax.bar(x + w / 2, 100 * ki / n, w, color=NOCRASH, edgecolor='#8C8C8C', lw=0.4, zorder=2)
-    ax.scatter(x + w / 2, 100 * I.loc[order, 'pred_iid'], marker='D', s=14, color=NOCRASH, edgecolor='black', linewidths=0.5, zorder=4)
+    ax.scatter(x + w / 2, 100 * I.loc[order, 'pred_iid'], marker='D', s=9, color=NOCRASH, edgecolor='black', linewidths=0.5, zorder=4)
     ax.set_xticks(x, [NAME[t].replace(' ', '\n', 1) for t in order]); ax.tick_params(axis='x', length=0)
     ax.set_ylabel('Runs that crash (%)'); ax.set_ylim(0, 15); ax.set_yticks([0, 5, 10, 15]); ax.set_xlim(-0.6, len(order) - 0.4)
     ax.spines[['top', 'right']].set_visible(False); ax.yaxis.grid(True, color='#E5E5E5', lw=0.5, zorder=0); ax.set_axisbelow(True)
     ax.legend(handles=[Patch(facecolor=CRASH, label='observed, Markov misses (95% CI)'),
-                       Line2D([], [], marker='D', ls='none', color=MODEL, ms=3.8, label='predicted, Markov misses'),
+                       Line2D([], [], marker='D', ls='none', color=MODEL, ms=3.0, label='predicted, Markov misses'),
                        Patch(facecolor=NOCRASH, edgecolor='#8C8C8C', lw=0.4, label='observed, independent misses (all 0)'),
-                       Line2D([], [], marker='D', ls='none', mfc=NOCRASH, mec='black', mew=0.5, ms=3.8, label='predicted, independent misses')],
+                       Line2D([], [], marker='D', ls='none', mfc=NOCRASH, mec='black', mew=0.5, ms=3.0, label='predicted, independent misses')],
               frameon=False, loc='upper left', ncol=2, columnspacing=1.2, handletextpad=0.4, borderaxespad=0.1)
     f.tight_layout(); f.savefig(HERE / 'fig4_predicted_vs_observed.pdf', **SAVE); return f
 
