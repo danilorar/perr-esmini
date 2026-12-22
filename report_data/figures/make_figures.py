@@ -61,10 +61,10 @@ def fig2(col=False):
         L = num[t]['lstar_s']; s = d[(d.length_s.round(1) == L) & d.crash].start_rel_trigger_s
         s = s.iloc[int(np.argmin(np.abs(s.to_numpy())))]
         ax.plot(s, L, marker='o', ms=3.2, mfc='black', mec='white', mew=0.5, zorder=4)
-        if col and t == 'ncap_ccrs_v30_i50':  # two example cells at length 1.6 s: start about -2 s (no crash) and about -1 s (crash)
-            for target in (-2.0, -1.0):
-                e = d[(d.length_s.round(1) == 1.6) & ((d.start_rel_trigger_s - target).abs() < 0.06)].iloc[0]
-                ax.plot(e.start_rel_trigger_s, e.length_s, marker='o', ms=3.4, mfc='none', mec='black', mew=0.7, zorder=5, clip_on=False)
+        if col and t == 'ncap_ccrs_v30_i50':  # two example cells at length 2.0 s: start about -1.8 s (no crash) and about -0.8 s (crash)
+            for target in (-1.8, -0.8):
+                e = d[(d.length_s.round(1) == 2.0) & ((d.start_rel_trigger_s - target).abs() < 0.06)].iloc[0]
+                ax.plot(e.start_rel_trigger_s, e.length_s, marker='o', ms=3.4, mfc='white', mec='black', mew=0.7, zorder=5)  # white fill: visible on both colours
         if col:  # blackout length l = L* - t_s: every blackout on this line ends L* after the trigger; drawn from the L* dot up to the top-left
             xs = np.array([-2.05, s]); ax.plot(xs, L - xs, color='black', ls='--', lw=0.6, dashes=(3, 2), zorder=3, clip_on=True)
         if k == 0:
