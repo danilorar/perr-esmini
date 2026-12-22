@@ -40,11 +40,13 @@ def export_maps():
     pd.DataFrame(rows).sort_values(['test', 'start_rel_trigger_s', 'length_s']).to_csv(HERE / 'crash_maps_5s.csv', index=False)
 
 
-def fig2():
+def fig2(col=False):
+    """Full width: 1 x 4 panels, 7.16 x 2.1 in. col=True: single column, 2 x 2 panels, 3.5 x 3.2 in."""
     m = pd.read_csv(HERE / 'crash_maps_5s.csv')
     tests = [('ncap_ccrs_v10_i50', 'Standing lead, 10 km/h'), ('ncap_ccrs_v30_i50', 'Standing lead, 30 km/h'),
              ('ncap_ccrs_v50_i50', 'Standing lead, 50 km/h'), ('ncap_ccrm_v80_i50', 'Slower lead, 60 km/h')]
-    f, axs = plt.subplots(1, 4, figsize=(7.16, 2.1), sharex=True, sharey=True)
+    f, axs = plt.subplots(2, 2, figsize=(3.5, 3.2), sharex=True, sharey=True) if col else plt.subplots(1, 4, figsize=(7.16, 2.1), sharex=True, sharey=True)
+    axs = np.ravel(axs)
     for k, (ax, (t, title)) in enumerate(zip(axs, tests)):
         d = m[(m.test == t) & ~m.window_before_t0]
         ax.set_facecolor('white')
@@ -65,14 +67,14 @@ def fig2():
         ax.set_title(title, pad=3)
         ax.set_xticks([-2, -1.5, -1, -0.5, 0, 0.5]); ax.set_xticklabels(['−2', '', '−1', '', '0', ''])
         ax.tick_params(direction='out')
-    axs[0].set_ylabel('Blackout length (s)')
+    for ax in (axs[[0, 2]] if col else axs[:1]): ax.set_ylabel('Blackout length (s)')
     # Shared legend in the empty corner of the first panel (white there = blackout would start before the simulation does).
     axs[0].legend(handles=[Patch(facecolor=CRASH, label='crash'), Patch(facecolor=NOCRASH, label='no crash'),
                            Patch(facecolor='white', edgecolor='#8C8C8C', lw=0.4, label='not simulated')], loc='lower left',
                   frameon=False, handlelength=1.0, handleheight=0.9, borderaxespad=0.2, labelspacing=0.3)
-    f.tight_layout(w_pad=0.6, rect=(0, 0.07, 1, 1))
-    f.text(0.5, 0.015, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom', fontsize=8)
-    f.savefig(HERE / 'fig2_crash_maps.pdf', **SAVE); return f
+    f.tight_layout(w_pad=0.6, h_pad=0.6, rect=(0, 0.045 if col else 0.07, 1, 1))
+    f.text(0.5, 0.01 if col else 0.015, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom', fontsize=8)
+    f.savefig(HERE / ('fig2_crash_maps_col.pdf' if col else 'fig2_crash_maps.pdf'), **SAVE); return f
 
 
 def fig3():
@@ -133,5 +135,5 @@ def text_check(fig, name):
 if __name__ == '__main__':
     if Path('output/grids/blackout_hypothesis/results.csv').exists():
         export_maps()
-    for fn, name in ((fig2, 'fig2'), (fig3, 'fig3'), (fig4, 'fig4')):
+    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (fig3, 'fig3'), (fig4, 'fig4')):
         text_check(fn(), name)
