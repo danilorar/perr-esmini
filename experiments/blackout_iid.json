@@ -1,0 +1,40 @@
+{
+ "name": "blackout_iid",
+ "description": "Independent-miss comparison: detection_spatial_iid with the L4DR spatial miss probability of the Markov fit (same base rate and slopes, 0.1 s frames, each frame missed independently), HiDrive, AEB forgets, the 11 tests of blackout_hypothesis, seeds 0 to 219. Compared with the Markov runs of sensor_breakdown_vanish_ccr, confirm_ccr (vanish group) and blackout_more_seeds. See output/blackout_hypothesis/braking_check/findings.md.",
+ "scenarios": [
+  "ncap_ccrs_v10_i50",
+  "ncap_ccrs_v20_i50",
+  "ncap_ccrs_v30_i50",
+  "ncap_ccrs_v40_i50",
+  "ncap_ccrs_v50_i50",
+  "ncap_ccrm_v30_i50",
+  "ncap_ccrm_v50_i50",
+  "ncap_ccrm_v70_i50",
+  "ncap_ccrm_v80_i50",
+  "ncap_ccrb_v50_i50",
+  "tasc_car_1582583"
+ ],
+ "groups": [
+  {
+   "name": "hidrive_l4dr_detection_iid",
+   "set": {
+    "controller": "hidrive",
+    "errors": [
+     {
+      "type": "detection_spatial_iid",
+      "base_miss_rate": 0.023833485881825756,
+      "range_start_m": 20.0,
+      "angle_start_deg": 5.0,
+      "range_slope_per_m": 0.0037699204134444887,
+      "angle_slope_per_deg": 0.006603812409854626,
+      "sensor_period_s": 0.1
+     }
+    ]
+   },
+   "seeds": {
+    "first": 0,
+    "count": 220
+   }
+  }
+ ]
+}

@@ -448,3 +448,11 @@ Follow-up, 2026-12-22, each rule written down before its runs in `output/blackou
 2 s; with the 0.1-5.0 s map, all 2,420 detection-alone runs (seeds 0 to 219) are predicted right (73 crashes, 0 mismatches), and the pooled predictions are
 2.9% and 3.2%, inside the observed intervals. These equal the post-hoc long-loss values. The braking average used only while closing in stays post-hoc.
 
+Independent-miss comparison, 2026-12-22, written down before the runs in `output/blackout_hypothesis/braking_check/findings.md`: `blackout_iid`,
+the existing `detection_spatial_iid` plugin with the L4DR fit's per-frame miss probability (no bursts), HiDrive, AEB forgets, the same 11 tests, seeds 0 to 219,
+2,420 runs, 0 failed. Per frame both models use the same long-run rate; the realised Markov rate during the approach is 7 to 19% higher (lag of the chain).
+Prediction from the 5 s map: 0.0045 crashes (0.0057 with the per-frame chance scaled to the Markov realised rate). Observed: 0 crashes (one-sided 95% upper bound 0.12%, used for the ratio),
+against 73 of 2,420 (3.0%) with the Markov model; the map calls all 2,420 runs right. Bursts give at least 24 times more crashes at the same per-frame rate.
+A simulation result with an assumed AEB that forgets, not real-road risk.
+
+
