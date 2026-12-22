@@ -42,11 +42,11 @@ def export_maps():
 
 
 def fig2(col=False):
-    """Full width: 1 x 4 panels, 7.16 x 2.1 in. col=True: single column, 2 x 2 panels, 3.5 x 3.2 in."""
+    """Full width: 1 x 4 panels, 7.16 x 2.1 in. col=True: single column, 2 x 2 panels, 2.9 x 2.65 in (same aspect as 3.5 x 3.2)."""
     m = pd.read_csv(HERE / 'crash_maps_5s.csv')
     tests = [('ncap_ccrs_v10_i50', 'Standing lead, 10 km/h'), ('ncap_ccrs_v30_i50', 'Standing lead, 30 km/h'),
              ('ncap_ccrs_v50_i50', 'Standing lead, 50 km/h'), ('ncap_ccrm_v80_i50', 'Slower lead, 60 km/h')]
-    f, axs = plt.subplots(2, 2, figsize=(3.5, 3.2), sharex=True, sharey=True) if col else plt.subplots(1, 4, figsize=(7.16, 2.1), sharex=True, sharey=True)
+    f, axs = plt.subplots(2, 2, figsize=(2.9, 2.65), sharex=True, sharey=True) if col else plt.subplots(1, 4, figsize=(7.16, 2.1), sharex=True, sharey=True)
     axs = np.ravel(axs)
     for k, (ax, (t, title)) in enumerate(zip(axs, tests)):
         d = m[(m.test == t) & ~m.window_before_t0]
@@ -81,8 +81,8 @@ def fig2(col=False):
                  handlelength=1.6, handleheight=0.9, columnspacing=1.2, labelspacing=0.3, borderaxespad=0.1)
     else:
         axs[0].legend(handles=handles, loc='lower left', frameon=False, handlelength=1.0, handleheight=0.9, borderaxespad=0.2, labelspacing=0.3)
-    f.tight_layout(w_pad=0.6, h_pad=0.6, rect=(0, 0.15 if col else 0.07, 1, 1))
-    f.text(0.5, 0.115 if col else 0.015, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom', fontsize=8)
+    f.tight_layout(w_pad=0.6, h_pad=0.6, rect=(0, 0.185 if col else 0.07, 1, 1))
+    f.text(0.5, 0.128 if col else 0.015, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom', fontsize=8)
     f.savefig(HERE / ('fig2_crash_maps_col.pdf' if col else 'fig2_crash_maps.pdf'), **SAVE); return f
 
 
