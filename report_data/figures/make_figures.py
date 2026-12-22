@@ -1,0 +1,137 @@
+"""IEEE two-column figures for the report (Fig. 2 crash maps, Fig. 3 L* vs closing speed, Fig. 4 predicted vs observed).
+Each figure is made at its final printed size; save as vector PDF in report_data/figures/.
+
+Data: report_data/ (copied summaries) plus, for the crash maps, the 5 s map cells exported once from output/grids/blackout_hypothesis
+into report_data/figures/crash_maps_5s.csv (the runs themselves are not in Git). Seeds 0-219 everywhere.
+Run from the repository root: .venv/bin/python report_data/figures/make_figures.py
+"""
+import json
+from pathlib import Path
+import numpy as np, pandas as pd
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
+from scipy.stats import beta
+
+HERE = Path('report_data/figures'); RD = Path('report_data/blackout_hypothesis')
+CRASH, NOCRASH, MODEL, ACCENT = '#D55E00', '#E5E5E5', 'black', '#0072B2'
+plt.rcParams.update({'font.family': 'serif', 'font.serif': ['Times New Roman', 'STIXGeneral'], 'mathtext.fontset': 'stix',
+                     'font.size': 8, 'axes.labelsize': 8, 'axes.titlesize': 8, 'xtick.labelsize': 8, 'ytick.labelsize': 8,
+                     'legend.fontsize': 7.5, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6,
+                     'xtick.major.size': 2.5, 'ytick.major.size': 2.5, 'pdf.fonttype': 42, 'ps.fonttype': 42})
+SAVE = dict(bbox_inches='tight', pad_inches=0.02)
+num = json.load(open(RD / 'numbers.json'))['per_test']
+NAME = {'ncap_ccrs_v10_i50': 'Standing 10', 'ncap_ccrs_v20_i50': 'Standing 20', 'ncap_ccrs_v30_i50': 'Standing 30',
+        'ncap_ccrs_v40_i50': 'Standing 40', 'ncap_ccrs_v50_i50': 'Standing 50', 'ncap_ccrm_v30_i50': 'Slower 10',
+        'ncap_ccrm_v50_i50': 'Slower 30', 'ncap_ccrm_v70_i50': 'Slower 50', 'ncap_ccrm_v80_i50': 'Slower 60',
+        'ncap_ccrb_v50_i50': 'Braking 19', 'tasc_car_1582583': 'Braking 28 (TASC)'}  # number = closing speed at trigger, km/h
+
+
+def export_maps():
+    """Crash map cells (start, length, crash) on the 0.1-5.0 s map for every test, from the grid results (needs output/)."""
+    g = json.load(open('experiments/blackout_hypothesis.json')); start = g['base']['errors'][0]['start_s']
+    r = pd.read_csv('output/grids/blackout_hypothesis/results.csv'); r = r[r.group.isin(['forgets', 'forgets_long'])]
+    rows = []
+    for _, x in r.iterrows():
+        t = x.scenario; s0 = start[t] + x['errors.blackout.start_from_trigger_s']
+        rows.append(dict(test=t, start_rel_trigger_s=round(s0 - num[t]['trigger_s'], 3), length_s=x['errors.blackout.length_s'],
+                         window_before_t0=s0 < -1e-9, crash=bool(x.collision)))
+    pd.DataFrame(rows).sort_values(['test', 'start_rel_trigger_s', 'length_s']).to_csv(HERE / 'crash_maps_5s.csv', index=False)
+
+
+def fig2():
+    m = pd.read_csv(HERE / 'crash_maps_5s.csv')
+    tests = [('ncap_ccrs_v10_i50', 'Standing lead, 10 km/h'), ('ncap_ccrs_v30_i50', 'Standing lead, 30 km/h'),
+             ('ncap_ccrs_v50_i50', 'Standing lead, 50 km/h'), ('ncap_ccrm_v80_i50', 'Slower lead, 60 km/h')]
+    f, axs = plt.subplots(1, 4, figsize=(7.16, 2.1), sharex=True, sharey=True)
+    for k, (ax, (t, title)) in enumerate(zip(axs, tests)):
+        d = m[(m.test == t) & ~m.window_before_t0]
+        ax.set_facecolor('white')
+        for _, c in d.iterrows():  # one 0.1 s x 0.1 s cell per run; crash vermillion, no crash light grey
+            y0 = 0.0 if c.length_s < 0.15 else c.length_s - 0.05  # lowest row reaches the axis
+            ax.add_patch(plt.Rectangle((c.start_rel_trigger_s - 0.05, y0), 0.1, c.length_s + 0.05 - y0, lw=0,
+                                       facecolor=CRASH if c.crash else NOCRASH))
+        # The map runs to 5 s; the axis stops at 2.5 s, where all four tests have long crashed.
+        ax.set_xlim(-2.05, 0.55); ax.set_ylim(0, 2.5)
+        ax.axvline(0, color='black', ls='--', lw=0.7)
+        L = num[t]['lstar_s']; s = d[(d.length_s.round(1) == L) & d.crash].start_rel_trigger_s
+        s = s.iloc[int(np.argmin(np.abs(s.to_numpy())))]
+        ax.plot(s, L, marker='o', ms=3.2, mfc='black', mec='white', mew=0.5, zorder=4)
+        if k == 0:
+            ax.text(0.07, 0.08, 'AEB trigger', rotation=90, ha='left', va='bottom', fontsize=7.5)
+            ax.annotate('$L^*$', xy=(s, L), xytext=(s - 0.4, L - 0.55), ha='center', va='center', fontsize=8,
+                        arrowprops=dict(arrowstyle='-', lw=0.5, color='black', shrinkA=0, shrinkB=2))
+        ax.set_title(title, pad=3)
+        ax.set_xticks([-2, -1.5, -1, -0.5, 0, 0.5]); ax.set_xticklabels(['−2', '', '−1', '', '0', ''])
+        ax.tick_params(direction='out')
+    axs[0].set_ylabel('Blackout length (s)')
+    # Shared legend in the empty corner of the first panel (white there = blackout would start before the simulation does).
+    axs[0].legend(handles=[Patch(facecolor=CRASH, label='crash'), Patch(facecolor=NOCRASH, label='no crash'),
+                           Patch(facecolor='white', edgecolor='#8C8C8C', lw=0.4, label='not simulated')], loc='lower left',
+                  frameon=False, handlelength=1.0, handleheight=0.9, borderaxespad=0.2, labelspacing=0.3)
+    f.tight_layout(w_pad=0.6, rect=(0, 0.07, 1, 1))
+    f.text(0.5, 0.015, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom', fontsize=8)
+    f.savefig(HERE / 'fig2_crash_maps.pdf', **SAVE); return f
+
+
+def fig3():
+    T = pd.DataFrame(num).T; T[['closing_kph', 'lstar_s', 'posthoc_model_lstar_s']] = T[['closing_kph', 'lstar_s', 'posthoc_model_lstar_s']].astype(float)
+    f, ax = plt.subplots(figsize=(3.5, 2.4))
+    con = T[T.lead == 'constant'].copy()
+    # Small horizontal offset so tests with the same closing speed (10, 30, 50 km/h) do not hide each other:
+    # standing lead -0.6 km/h, slower lead +0.6 km/h; each test's model cross moves with it.
+    con['x'] = con.closing_kph + np.where(con.index.str.startswith('ncap_ccrm'), 0.6, -0.6)
+    for kind, mk, lab in (('ncap_ccrs', 'o', 'standing lead'), ('ncap_ccrm', '^', 'slower lead')):
+        s = con[con.index.str.startswith(kind)]
+        ax.scatter(s.x, s.lstar_s, marker=mk, s=22, color=CRASH, edgecolor='none', zorder=3, label=lab)
+    b = T[T.lead == 'braking']
+    ax.scatter(b.closing_kph, b.lstar_s, marker='s', s=18, color='#8C8C8C', edgecolor='none', zorder=3, label='braking lead (not in trend)')
+    # Kinematic model L = TTC - v_rel / (2a), with a averaged while still closing in (chosen after seeing the results); constant leads only.
+    ax.scatter(con.x, con.posthoc_model_lstar_s, marker='x', s=20, color=MODEL, linewidths=0.8, zorder=4, label='kinematic model')
+    ax.set_xlabel('Closing speed at trigger (km/h)'); ax.set_ylabel('Shortest fatal blackout $L^*$ (s)')
+    ax.set_ylim(0, 2.2); ax.set_xlim(5, 65); ax.set_xticks(range(10, 61, 10))
+    ax.spines[['top', 'right']].set_visible(False)
+    ax.legend(frameon=False, loc='upper right', handletextpad=0.3, borderaxespad=0.2, labelspacing=0.3)
+    f.tight_layout(); f.savefig(HERE / 'fig3_lstar_vs_closing_speed.pdf', **SAVE); return f
+
+
+def fig4():
+    # Seeds 0-219 for every bar, interval and observed rate (220 runs per test and model).
+    I = pd.read_csv(RD / 'braking_check/iid_per_test.csv', index_col=0)
+    order = sorted(I.index, key=lambda t: (num[t]['closing_kph'], NAME[t]))
+    def cp(k, n): return (0.0 if k == 0 else beta.ppf(.025, k, n - k + 1), 1.0 if k == n else beta.ppf(.975, k + 1, n - k))
+    f, ax = plt.subplots(figsize=(7.16, 2.2)); x = np.arange(len(order)); w = 0.36
+    km = I.loc[order, 'crashes_markov'].to_numpy(); n = I.loc[order, 'runs'].to_numpy()
+    obs = 100 * km / n; lo = np.array([cp(int(a), int(b))[0] for a, b in zip(km, n)]) * 100; hi = np.array([cp(int(a), int(b))[1] for a, b in zip(km, n)]) * 100
+    ax.bar(x - w / 2, obs, w, color=CRASH, zorder=2)
+    ax.errorbar(x - w / 2, obs, yerr=[obs - lo, hi - obs], fmt='none', ecolor='black', elinewidth=0.6, capsize=1.5, capthick=0.6, zorder=3)
+    ax.scatter(x - w / 2, 100 * I.loc[order, 'pred_markov'], marker='D', s=14, color=MODEL, zorder=4)
+    ki = I.loc[order, 'crashes_iid'].to_numpy()
+    ax.bar(x + w / 2, 100 * ki / n, w, color=NOCRASH, edgecolor='#8C8C8C', lw=0.4, zorder=2)
+    ax.scatter(x + w / 2, 100 * I.loc[order, 'pred_iid'], marker='D', s=14, color=NOCRASH, edgecolor='black', linewidths=0.5, zorder=4)
+    ax.set_xticks(x, [NAME[t].replace(' ', '\n', 1) for t in order]); ax.tick_params(axis='x', length=0)
+    ax.set_ylabel('Runs that crash (%)'); ax.set_ylim(0, 15); ax.set_yticks([0, 5, 10, 15]); ax.set_xlim(-0.6, len(order) - 0.4)
+    ax.spines[['top', 'right']].set_visible(False); ax.yaxis.grid(True, color='#E5E5E5', lw=0.5, zorder=0); ax.set_axisbelow(True)
+    ax.legend(handles=[Patch(facecolor=CRASH, label='observed, Markov misses (95% CI)'),
+                       Line2D([], [], marker='D', ls='none', color=MODEL, ms=3.8, label='predicted, Markov misses'),
+                       Patch(facecolor=NOCRASH, edgecolor='#8C8C8C', lw=0.4, label='observed, independent misses (all 0)'),
+                       Line2D([], [], marker='D', ls='none', mfc=NOCRASH, mec='black', mew=0.5, ms=3.8, label='predicted, independent misses')],
+              frameon=False, loc='upper left', ncol=2, columnspacing=1.2, handletextpad=0.4, borderaxespad=0.1)
+    f.tight_layout(); f.savefig(HERE / 'fig4_predicted_vs_observed.pdf', **SAVE); return f
+
+
+def text_check(fig, name):
+    """Smallest font size and any overlapping text boxes, at final size."""
+    fig.canvas.draw(); r = fig.canvas.get_renderer()
+    texts = [t for t in fig.findobj(matplotlib.text.Text) if t.get_visible() and t.get_text().strip()]
+    boxes = [(t.get_text().replace('\n', ' '), t.get_window_extent(r)) for t in texts]
+    over = [(a, b) for i, (a, ba) in enumerate(boxes) for (b, bb) in boxes[i + 1:] if ba.overlaps(bb)]
+    print(f'{name}: smallest text {min(t.get_fontsize() for t in texts):.1f} pt, overlapping text pairs: {over or "none"}')
+
+
+if __name__ == '__main__':
+    if Path('output/grids/blackout_hypothesis/results.csv').exists():
+        export_maps()
+    for fn, name in ((fig2, 'fig2'), (fig3, 'fig3'), (fig4, 'fig4')):
+        text_check(fn(), name)
