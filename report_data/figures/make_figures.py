@@ -583,42 +583,39 @@ def fig_error_models():
     J = json.load(open(HERE / 'error_models.json')); O = pd.read_csv(HERE / 'error_models_ou.csv')
     BLUE, LIGHT, DET = '#0072B2', '#56B4E9', '#4D4D4D'
     fig = plt.figure(figsize=(3.4, 2.4))
-    ad = fig.add_axes([0.01, 0.64, 0.98, 0.345]); ast = fig.add_axes([0.115, 0.575, 0.865, 0.055]); ao = fig.add_axes([0.15, 0.13, 0.83, 0.30])
-    # (a) diagram
-    ad.set_xlim(-2.6, 5.6); ad.set_ylim(-1.0, 1.08); ad.set_aspect('equal'); ad.axis('off')
+    ad = fig.add_axes([0.0, 0.67, 1.0, 0.31]); ast = fig.add_axes([0.06, 0.575, 0.88, 0.055]); ao = fig.add_axes([0.14, 0.13, 0.65, 0.35])
+    # (a) two-state chain, symbols only
+    ad.set_xlim(-2.6, 5.6); ad.set_ylim(-0.95, 1.0); ad.set_aspect('equal'); ad.axis('off')
     R = 0.42; P = {'D': (0, 0), 'M': (3, 0)}
     for k, c in (('D', DET), ('M', CRASH)):
         ad.add_patch(Circle(P[k], R, fc='white', ec=c, lw=1.0)); ad.text(*P[k], k, ha='center', va='center', fontsize=9, color=c)
     arr = dict(arrowstyle='-|>,head_length=3,head_width=1.6', lw=0.7, color='black', shrinkA=0, shrinkB=0)
     ad.add_patch(FancyArrowPatch((0.3, 0.3), (2.7, 0.3), connectionstyle='arc3,rad=-0.35', **arr))
     ad.add_patch(FancyArrowPatch((2.7, -0.3), (0.3, -0.3), connectionstyle='arc3,rad=-0.35', **arr))
-    ad.text(1.5, 0.08, f'$a\\approx{100 * J["a"]:.1f}$ %', ha='center', va='bottom', fontsize=7)
-    ad.text(1.5, -0.08, f'$q\\approx{100 * J["q"]:.0f}$ %', ha='center', va='top', fontsize=7)
+    ad.text(1.5, 0.78, '$a$', ha='center', va='bottom', fontsize=8)
+    ad.text(1.5, -0.74, '$q$', ha='center', va='top', fontsize=8)
     ad.add_patch(FancyArrowPatch((-0.3, 0.3), (-0.3, -0.3), connectionstyle='arc3,rad=1.6', **arr))
     ad.add_patch(FancyArrowPatch((3.3, -0.3), (3.3, 0.3), connectionstyle='arc3,rad=1.6', **arr))
-    ad.text(-1.05, 0, '$1-a$', ha='right', va='center', fontsize=7); ad.text(4.05, 0, '$1-q$', ha='left', va='center', fontsize=7)
-    ad.text(-2.6, 1.0, '(a) Detection', ha='left', va='top', fontsize=8, fontweight='bold')
-    ad.legend(handles=[Patch(facecolor=DET, label='D detected'), Patch(facecolor=CRASH, label='M missed')], frameon=False, loc='upper right',
-              bbox_to_anchor=(1.0, 1.02), fontsize=7, handlelength=0.9, handleheight=0.9, labelspacing=0.25, borderaxespad=0)
-    ad.text(5.6, -1.0, f'{J["dt_s"]:.1f} s frames', ha='right', va='bottom', fontsize=7)
-    # strip of sampled frames
-    m = J['strip_missed']; ast.set_xlim(0, len(m)); ast.set_ylim(0, 1); ast.axis('off')
+    ad.text(-2.6, 0.98, '(a) Detection', ha='left', va='top', fontsize=8, fontweight='bold')
+    # example strip sampled from the chain, burst marked with a bracket below
+    m = J['strip_missed']; ast.set_xlim(0, len(m)); ast.set_ylim(-1.3, 1); ast.axis('off')
     for i, v in enumerate(m): ast.add_patch(Rectangle((i + 0.08, 0.05), 0.84, 0.9, fc=CRASH if v else DET, lw=0))
-    ast.text(-0.4, 0.5, 'sampled', ha='right', va='center', fontsize=7)
-    b0 = m.index(1); b1 = len(m) - m[::-1].index(1); ast.text((b0 + b1) / 2, 1.08, f'burst, {(b1 - b0) * J["dt_s"]:.1f} s', ha='center', va='bottom', fontsize=7, color=CRASH)
-    # (b) distance error
+    b0 = m.index(1); b1 = len(m) - m[::-1].index(1); yb = -0.12
+    ast.plot([b0 + 0.08, b0 + 0.08, b1 - 0.08, b1 - 0.08], [yb + 0.12, yb, yb, yb + 0.12], color='black', lw=0.6, clip_on=False)
+    ast.text((b0 + b1) / 2, yb - 0.1, 'blackout', ha='center', va='top', fontsize=7)
+    # (b) distance error, direct labels at the right end
     t, sd = O.t_s.to_numpy(), J['sigma_total_m']
     ao.axhspan(-sd, sd, color=LIGHT, alpha=0.18, lw=0, zorder=0)
-    ao.plot(t, O.error_m, color=LIGHT, lw=0.6, zorder=2, label='drift + white noise')
-    ao.plot(t, O.drift_m, color=BLUE, lw=1.3, zorder=3, label='drift $\\sigma_x x_t$')
+    ao.plot(t, O.error_m, color=LIGHT, lw=0.6, zorder=2)
+    ao.plot(t, O.drift_m, color=BLUE, lw=1.3, zorder=3)
     ao.axhline(0, color='black', lw=0.4, zorder=1)
-    ao.set_xlim(0, 10); ao.set_ylim(-0.8, 0.8); ao.set_xlabel('Time (s)', labelpad=1); ao.set_ylabel('Error (m)', labelpad=1)
-    ao.text(9.9, -sd - 0.03, f'band $\\pm\\sigma$ = {sd:.2f} m', ha='right', va='top', fontsize=7, color=BLUE)
-    x0 = 0.3; y = -0.66
-    ao.annotate('', (x0 + J['tau_s'], y), (x0, y), arrowprops=dict(arrowstyle='<->,head_length=0.25,head_width=0.12', lw=0.6, color='black', shrinkA=0, shrinkB=0))
-    ao.text(x0 + J['tau_s'] + 0.15, y, f'drift lasts $\\approx\\tau$ = {J["tau_s"]:.1f} s', ha='left', va='center', fontsize=7)
-    ao.legend(frameon=False, loc='lower right', bbox_to_anchor=(1.0, 0.99), ncol=2, fontsize=7, handlelength=1.4, borderaxespad=0, columnspacing=1.0)
-    ao.text(-0.17, 1.06, '(b) Distance error', transform=ao.transAxes, ha='left', va='bottom', fontsize=8, fontweight='bold')
+    ao.set_xlim(0, 10); ao.set_ylim(-0.8, 0.8); ao.set_yticks([-0.5, 0, 0.5]); ao.set_yticklabels(['−0.5', '0', '0.5'])
+    ao.set_xlabel('Time (s)', labelpad=1); ao.set_ylabel('Error (m)', labelpad=1)
+    yd, ye = O.drift_m.iloc[-1], O.error_m.iloc[-1]
+    if abs(yd - ye) < 0.22: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.11, mid - s_ * 0.11
+    ao.text(10.15, yd, 'drift', ha='left', va='center', fontsize=7, color=BLUE, clip_on=False)
+    ao.text(10.15, ye, 'drift + noise', ha='left', va='center', fontsize=7, color=LIGHT, clip_on=False)
+    ao.text(-0.2, 1.05, '(b) Distance error', transform=ao.transAxes, ha='left', va='bottom', fontsize=8, fontweight='bold')
     fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.4 in page, all content placed inside
     return fig
 
