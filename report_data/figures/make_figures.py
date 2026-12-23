@@ -588,10 +588,11 @@ def fig_error_models():
     from matplotlib.patches import Rectangle, Circle, FancyArrowPatch
     J = json.load(open(HERE / 'error_models.json')); O = pd.read_csv(HERE / 'error_models_ou.csv')
     BLUE, LIGHT, DET = '#0072B2', '#56B4E9', '#4D4D4D'
-    fig = plt.figure(figsize=(3.4, 2.6))
-    ad = fig.add_axes([0.1, 0.72, 0.8, 0.27]); ast = fig.add_axes([0.1, 0.585, 0.8, 0.05]); ao = fig.add_axes([0.14, 0.12, 0.66, 0.36])
+    W, H = 3.4, 2.4; fig = plt.figure(figsize=(W, H))
+    box = lambda x, y, w, h: fig.add_axes([x / W, y / H, w / W, h / H])  # positions in inches
+    ad = box(0.34, 1.68, 2.72, 0.66); ast = box(0.34, 1.46, 2.72, 0.13); ao = box(0.48, 0.3, 2.24, 0.92)
     # (a) chain
-    ad.set_xlim(-1.6, 4.6); ad.set_ylim(-0.95, 0.95); ad.set_aspect('equal'); ad.axis('off')
+    ad.set_xlim(-1.6, 4.6); ad.set_ylim(-0.95, 0.98); ad.set_aspect('equal'); ad.axis('off')
     for x, k, c in ((0, 'D', DET), (3, 'M', CRASH)):
         ad.add_patch(Circle((x, 0), 0.42, fc=c, ec='none')); ad.text(x, 0, k, ha='center', va='center', fontsize=8, color='white')
     arr = dict(arrowstyle='-|>,head_length=2.5,head_width=1.3', lw=0.6, color='black', shrinkA=0, shrinkB=0)
@@ -600,7 +601,7 @@ def fig_error_models():
     ad.add_patch(FancyArrowPatch((-0.3, 0.3), (-0.3, -0.3), connectionstyle='arc3,rad=1.6', **arr))
     ad.add_patch(FancyArrowPatch((3.3, -0.3), (3.3, 0.3), connectionstyle='arc3,rad=1.6', **arr))
     ad.text(1.5, 0.76, '$a$', ha='center', va='bottom', fontsize=8); ad.text(1.5, -0.74, '$q$', ha='center', va='top', fontsize=8)
-    fig.text(0.02, 0.985, '(a)', ha='left', va='top', fontsize=8, fontweight='bold')
+    fig.text(0.02, 0.99, '(a)', ha='left', va='top', fontsize=8, fontweight='bold')
     # 40-frame sample of the chain, bracket over the missed frames
     m = J['strip_missed']; ast.set_xlim(0, len(m)); ast.set_ylim(0, 1); ast.axis('off')
     for i, v in enumerate(m): ast.add_patch(Rectangle((i + 0.08, 0), 0.84, 1, fc=CRASH if v else DET, lw=0))
@@ -612,14 +613,14 @@ def fig_error_models():
     ao.axhspan(-sd, sd, color=LIGHT, alpha=0.18, lw=0, zorder=0)
     ao.axhline(0, color='black', lw=0.4, zorder=1)
     ao.plot(t, O.error_m, color=LIGHT, lw=0.6, zorder=2); ao.plot(t, O.drift_m, color=BLUE, lw=1.3, zorder=3)
-    ao.set_xlim(0, 10); ao.set_ylim(-0.75, 0.75); ao.set_yticks([-0.5, 0, 0.5]); ao.set_yticklabels(['−0.5', '0', '0.5'])
+    ao.set_xlim(0, 10); ao.set_ylim(-0.6, 0.6); ao.spines[['top', 'right']].set_visible(False); ao.set_yticks([-0.5, 0, 0.5]); ao.set_yticklabels(['−0.5', '0', '0.5'])
     ao.set_xticks([0, 2, 4, 6, 8, 10]); ao.set_xlabel('Time (s)', labelpad=1); ao.set_ylabel('Range error (m)', labelpad=1)
     yd, ye = O.drift_m.iloc[-1], O.error_m.iloc[-1]
     if abs(yd - ye) < 0.22: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.11, mid - s_ * 0.11
     ao.text(10.15, yd, 'drift', ha='left', va='center', fontsize=7, color=BLUE)
     ao.text(10.15, ye, 'drift + noise', ha='left', va='center', fontsize=7, color=LIGHT)
-    fig.text(0.02, 0.52, '(b)', ha='left', va='top', fontsize=8, fontweight='bold')
-    fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.6 in page, all content placed inside
+    fig.text(0.02, 1.34 / H, '(b)', ha='left', va='top', fontsize=8, fontweight='bold')
+    fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.4 in page, all content placed inside
     return fig
 
 
