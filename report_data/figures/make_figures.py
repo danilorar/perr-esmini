@@ -418,6 +418,50 @@ def fig4_dumbbell():
     f.tight_layout(); f.savefig(HERE / 'fig4_predicted_vs_observed_dumbbell.pdf', **SAVE); return f
 
 
+
+PEM_RUN = 'output/grids/sensor_breakdown_vanish_all/runs/ncap_ccrs_v50_i50__hidrive_l4dr_all_1x__seed'
+
+
+def export_pem_example():
+    """One full-model run (detection + distance + size, L4DR fit, HiDrive, AEB forgets) of Euro NCAP CCRs 50 km/h, for fig_pem_example.
+    Seed rule: the lowest seed with at least one blackout of 0.3 s or more before the trigger (needs output/)."""
+    for seed in range(20):
+        d = PEM_RUN + str(seed); tr = json.load(open(d + '/summary.json'))['first_trigger_time_s']
+        p = pd.read_csv(d + '/perception_applied.tsv.gz', sep='\t'); p = p[p.object_name == p.object_name.iloc[0]]
+        miss = (p.valid == 0).to_numpy(); run = best = 0
+        for m, t in zip(miss, p.time_s):
+            run = run + 1 if (m and t < tr) else 0; best = max(best, run)
+        if best * 0.01 >= 0.3 - 1e-9: break
+    out = pd.DataFrame(dict(t_rel_trigger_s=(p.time_s - tr).round(3), true_range_m=p.true_range_m,
+                            perceived_range_m=p.raw_range_m.where(p.valid == 1), missed=miss.astype(int),
+                            true_length_m=p['size_bearing.true_length_m'], perceived_length_m=p['size_bearing.estimated_length_m'].where(p.valid == 1)))
+    out.attrs['seed'] = seed; out.to_csv(HERE / 'pem_example.csv', index=False, float_format='%.4f')
+    json.dump(dict(run=PEM_RUN + str(seed), seed=seed, trigger_s=tr, longest_blackout_before_trigger_s=round(best * 0.01, 2)),
+              open(HERE / 'pem_example.json', 'w'), indent=1)
+
+
+def fig_pem_example():
+    """Single column, 3.4 x 2.4 in: true and perceived range (top) and lead length (bottom) of one full-model run, missed frames shaded."""
+    d = pd.read_csv(HERE / 'pem_example.csv'); t = d.t_rel_trigger_s.to_numpy(); BLUE, MISS = '#0072B2', '#F6C9AE'
+    f, (a1, a2) = plt.subplots(2, 1, figsize=(3.4, 2.4), sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1]))
+    m = d.missed.to_numpy().astype(bool); edges = np.flatnonzero(np.diff(np.r_[0, m.astype(int), 0]))
+    for ax in (a1, a2):
+        for s0, s1 in zip(edges[::2], edges[1::2]): ax.axvspan(t[s0], t[s1 - 1] + 0.01, color=MISS, lw=0, zorder=0)
+        ax.axvline(0, color='black', ls='--', lw=0.6, dashes=(3, 2), zorder=1)
+        ax.spines[['top', 'right']].set_visible(False)
+    a1.plot(t, d.true_range_m, color='black', lw=0.9, label='true', zorder=2)
+    a1.plot(t, d.perceived_range_m, color=BLUE, lw=0.9, label='perceived', zorder=3)
+    a2.plot(t, d.true_length_m, color='black', lw=0.9, zorder=2); a2.plot(t, d.perceived_length_m, color=BLUE, lw=0.9, zorder=3)
+    a1.set_ylabel('Range (m)'); a2.set_ylabel('Length (m)'); a2.set_xlabel('Time relative to AEB trigger (s)')
+    a1.set_ylim(0, None); lo, hi = np.nanmin(d[['true_length_m', 'perceived_length_m']].to_numpy()), np.nanmax(d[['true_length_m', 'perceived_length_m']].to_numpy())
+    a2.set_ylim(lo - 0.15 * (hi - lo) - 0.05, hi + 0.15 * (hi - lo) + 0.05); a1.set_xlim(t[0], t[-1])
+    a1.text(0.06, 0.98, 'AEB trigger', transform=matplotlib.transforms.blended_transform_factory(a1.transData, a1.transAxes), rotation=90,
+            ha='left', va='top', fontsize=7.5)
+    a1.legend(handles=[Line2D([], [], color='black', lw=0.9, label='true'), Line2D([], [], color=BLUE, lw=0.9, label='perceived'),
+                       Patch(facecolor=MISS, label='missed')], frameon=False, loc='upper right', fontsize=7.5, handlelength=1.4, labelspacing=0.3)
+    f.tight_layout(h_pad=0.3); f.align_ylabels((a1, a2)); f.savefig(HERE / 'fig_pem_example.pdf', **SAVE); return f
+
+
 def text_check(fig, name):
     """Smallest font size and any overlapping text boxes, at final size."""
     fig.canvas.draw(); r = fig.canvas.get_renderer()
@@ -429,6 +473,6 @@ def text_check(fig, name):
 
 if __name__ == '__main__':
     if Path('output/grids/blackout_hypothesis/results.csv').exists():
-        export_maps(); export_pi()
-    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows'), (fig4_pairs, 'fig4_pairs'), (fig4_dumbbell, 'fig4_dumbbell')):
+        export_maps(); export_pi(); export_pem_example()
+    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows'), (fig4_pairs, 'fig4_pairs'), (fig4_dumbbell, 'fig4_dumbbell'), (fig_pem_example, 'fig_pem')):
         text_check(fn(), name)

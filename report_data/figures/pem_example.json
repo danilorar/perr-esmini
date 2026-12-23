@@ -1,0 +1,6 @@
+{
+ "run": "output/grids/sensor_breakdown_vanish_all/runs/ncap_ccrs_v50_i50__hidrive_l4dr_all_1x__seed1",
+ "seed": 1,
+ "trigger_s": 3.18,
+ "longest_blackout_before_trigger_s": 0.8
+}
