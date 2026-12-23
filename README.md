@@ -7,7 +7,7 @@ whether the car crashes. The controller reacts to the errors, so the loop is clo
 
 ![Closed loop: esmini gives the true state, the perception error model turns it into the perceived object list, and the controller under test sends brake and throttle commands back](docs/figures/architecture.png)
 
-*The controller receives only the perceived object list; collisions are measured on the true state.
+*The controller receives only the perceived object list. Collisions are measured on the true state.
 The class is logged but not sent to the controller.*
 
 **Report:** _link will be added here (work in progress)._
@@ -17,8 +17,10 @@ the configs in `configs/kradar_fitted/` use values fitted on the K-Radar dataset
 
 ## Setup
 
-You need Python 3.11 or newer, about 3 GB of disk and a C++ compiler with CMake
-(Windows: Visual Studio "Desktop development with C++"; macOS: `xcode-select --install` and `brew install cmake`).
+You need Python 3.11 or newer, about 3 GB of disk and a C++ compiler with CMake:
+
+- **Windows:** Visual Studio with "Desktop development with C++".
+- **macOS:** `xcode-select --install` and `brew install cmake`.
 
 ```bash
 git clone https://github.com/danilorar/perr-esmini.git
@@ -51,7 +53,7 @@ A configuration lists only what differs from the defaults:
 ## How it works
 
 Before each controller step, esmini sends the true state of every object to Python. Error plugins
-(`pipeline/errors/`, one file each) change what the controller should see; esmini shows the targets there for that
+(`pipeline/errors/`, one file each) change what the controller should see. esmini shows the targets there for that
 step only. Collisions, logs and replays stay true, and any controller gets the errors with no extra code.
 
 ## Where to read more
@@ -67,6 +69,6 @@ step only. Collisions, logs and replays stay true, and any controller gets the e
 ## Good to know
 
 - The scenarios are TASC data, even where a file or ID says GIDAS. The K-Radar tables and TASC case folders are
-  not in this public repository (licence and teacher's data); see [docs/USAGE.md](docs/USAGE.md#k-radar-data).
+  not in this public repository (licence and teacher's data). See [docs/USAGE.md](docs/USAGE.md#k-radar-data).
 - The same seed gives the same result on the same machine.
 - AI agents must not read the HiDrive sources: see `pipeline/controllers/hidrive/AGENTS.md`.
