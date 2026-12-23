@@ -343,6 +343,32 @@ def fig4_scatter():
     f.tight_layout(); f.savefig(HERE / 'fig4_predicted_vs_observed_scatter.pdf', **SAVE); return f
 
 
+
+def fig4_rows():
+    """Single column, 3.4 x 3.0 in: one row per test, sorted by closing speed (10 km/h at the top). Observed crash rate of the
+    detection-alone runs (Markov misses, seeds 0-219) with its 95 % Clopper-Pearson interval, and the predicted rate (step-4 forward
+    calculation, 5 s map). Braking-lead rows in grey."""
+    I = pd.read_csv(RD / 'braking_check/iid_per_test.csv', index_col=0)
+    order = sorted(I.index, key=lambda t: (num[t]['closing_kph'], NAME[t]))
+    def cp(k, n): return (0.0 if k == 0 else beta.ppf(.025, k, n - k + 1), 1.0 if k == n else beta.ppf(.975, k + 1, n - k))
+    f, ax = plt.subplots(figsize=(3.4, 3.0)); GREY = '#8C8C8C'
+    for y, t in enumerate(order):
+        k, n = int(I.loc[t, 'crashes_markov']), int(I.loc[t, 'runs']); lo, hi = cp(k, n); col = GREY if I.loc[t, 'lead'] == 'braking' else CRASH
+        ax.plot([100 * lo, 100 * hi], [y, y], color=col, lw=1.0, solid_capstyle='butt', zorder=2)
+        ax.scatter(100 * k / n, y, marker='o', s=18, color=col, edgecolor='none', zorder=3, clip_on=False)
+        ax.scatter(100 * I.loc[t, 'pred_markov'], y, marker='D', s=16, facecolor='none', edgecolor='black', linewidths=0.7, zorder=4, clip_on=False)
+    ax.set_yticks(range(len(order))); ax.set_yticklabels([NAME[t] for t in order])
+    for lab, t in zip(ax.get_yticklabels(), order):
+        if I.loc[t, 'lead'] == 'braking': lab.set_color('#6E6E6E')  # slightly darker than the marks so the label stays readable
+    ax.set_ylim(len(order) - 0.5, -0.5); ax.set_xlim(0, 14); ax.set_xticks(range(0, 15, 2)); ax.set_xlabel('Crash rate (%)')
+    ax.tick_params(axis='y', length=0); ax.grid(axis='y', color='#E5E5E5', lw=0.5, zorder=0); ax.set_axisbelow(True)
+    ax.spines[['top', 'right', 'left']].set_visible(False)
+    ax.legend(handles=[Line2D([], [], color=CRASH, lw=1.0, marker='o', ms=4, mec='none', label='observed (95 % CI)'),
+                       Line2D([], [], ls='none', marker='D', ms=4, mfc='none', mec='black', mew=0.7, label='predicted')],
+              frameon=False, loc='upper right', handletextpad=0.4, borderaxespad=0.2, labelspacing=0.3, fontsize=7.5, handlelength=1.8)
+    f.tight_layout(); f.savefig(HERE / 'fig4_predicted_vs_observed_rows.pdf', **SAVE); return f
+
+
 def text_check(fig, name):
     """Smallest font size and any overlapping text boxes, at final size."""
     fig.canvas.draw(); r = fig.canvas.get_renderer()
@@ -355,5 +381,5 @@ def text_check(fig, name):
 if __name__ == '__main__':
     if Path('output/grids/blackout_hypothesis/results.csv').exists():
         export_maps(); export_pi()
-    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter')):
+    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows')):
         text_check(fn(), name)
