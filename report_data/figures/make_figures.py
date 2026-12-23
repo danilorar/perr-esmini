@@ -203,9 +203,11 @@ def fig2_pred():
         top.text(0.04, 0.05, f'$L^*$ = {L:.1f} s', transform=top.transAxes, ha='left', va='bottom', fontsize=8)  # same place as the sum below
         tot = 100 * float(((e.pi + e.pi_carried) * e.crash).sum())
         bot.text(0.04, 0.05, f'$\\Sigma$ = {tot:.2f} %', transform=bot.transAxes, ha='left', va='bottom', fontsize=8)
-    f.subplots_adjust(left=0.065, right=0.885, top=0.93, bottom=0.185, wspace=0.08, hspace=0.18)
-    f.text(0.008, (axs[1, 0].get_position().y0 + axs[0, 0].get_position().y1) / 2, 'Blackout length (s)', rotation=90, ha='left', va='center')
-    f.text((axs[1, 0].get_position().x0 + axs[1, 3].get_position().x1) / 2, 0.088, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom')
+    f.subplots_adjust(left=0.065, right=0.885, top=0.93, bottom=0.2, wspace=0.08, hspace=0.18)
+    f.text(0.008, (axs[1, 0].get_position().y0 + axs[0, 0].get_position().y1) / 2, 'Blackout length $\\ell$ (s)', rotation=90, ha='left', va='center')
+    f.canvas.draw(); inv = f.transFigure.inverted()  # x label just under the tick numbers, measured from the drawing
+    tick_bottom = min(inv.transform(t.get_window_extent())[0, 1] for t in axs[1, 0].get_xticklabels() if t.get_text())
+    f.text((axs[1, 0].get_position().x0 + axs[1, 3].get_position().x1) / 2, tick_bottom - 0.012, 'Blackout start $t_s$ relative to AEB trigger (s)', ha='center', va='top')
     for row, (cm_, nm_, lab) in enumerate(((SPEED_CMAP, SPEED_NORM, 'Impact speed (km/h)'), (PI_CMAP, PI_NORM, 'Chance of that blackout (%)'))):
         p0 = axs[row, 3].get_position(); cax = f.add_axes([0.9, p0.y0, 0.012, p0.height])
         cb = f.colorbar(matplotlib.cm.ScalarMappable(norm=nm_, cmap=cm_), cax=cax); cb.set_label(lab, fontsize=7.5)
@@ -214,7 +216,7 @@ def fig2_pred():
         else: cb.set_ticks([0.002, 0.005, 0.01, 0.02, 0.05]); cb.set_ticklabels(['0.002', '0.005', '0.01', '0.02', '0.05'])
     handles = [Patch(facecolor=NOCRASH, label='no crash'),
                Patch(facecolor='white', edgecolor='#8C8C8C', lw=0.4, label='not simulated'),
-               Line2D([], [], color='black', ls='--', lw=0.6, dashes=(3, 2), label='blackout ends $L^*$ after trigger'),
+               Line2D([], [], color='black', ls='--', lw=0.6, dashes=(3, 2), label='$t_s + \\ell = L^*$'),
                Line2D([], [], marker='o', ls='none', ms=3.2, mfc='black', mec='white', mew=0.5, label='$L^*$')]
     f.legend(handles=handles, loc='lower center', ncol=5, frameon=False, bbox_to_anchor=(0.475, 0.0), handlelength=1.6, handleheight=0.9, columnspacing=1.2)
     f.savefig(HERE / 'fig2_maps_and_prediction.pdf', **SAVE); return f
