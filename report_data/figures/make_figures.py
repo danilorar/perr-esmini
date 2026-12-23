@@ -26,6 +26,8 @@ SAVE = dict(bbox_inches='tight', pad_inches=0.02)
 # on the light-orange to dark-red part of ColorBrewer OrRd (sequential, colour-blind safe), one scale for all panels.
 SPEED_CMAP = matplotlib.colors.LinearSegmentedColormap.from_list('orrd_part', plt.get_cmap('OrRd')(np.linspace(0.3, 1.0, 256)))
 SPEED_NORM = matplotlib.colors.Normalize(0, 60)
+# Chance of each blackout (pi): sequential blues, log scale set from the data.
+PI_CMAP = matplotlib.colors.LinearSegmentedColormap.from_list('blues_part', plt.get_cmap('Blues')(np.linspace(0.25, 1.0, 256)))
 num = json.load(open(RD / 'numbers.json'))['per_test']
 FIG2_TESTS = [('ncap_ccrs_v10_i50', 'Standing lead, 10 km/h'), ('ncap_ccrs_v30_i50', 'Standing lead, 30 km/h'),
               ('ncap_ccrs_v50_i50', 'Standing lead, 50 km/h'), ('ncap_ccrm_v80_i50', 'Slower lead, 60 km/h')]
@@ -85,9 +87,14 @@ def export_pi():
     pd.DataFrame(rows).to_csv(HERE / 'pi_5s.csv', index=False, float_format='%.6g')
 
 
-def fig2(col=False):
-    """Full width: 1 x 4 panels, 7.16 x 2.1 in. col=True: single column, 2 x 2 panels, 2.9 x 2.65 in (same aspect as 3.5 x 3.2)."""
+def fig2(col=False, pi=False):
+    """Full width: 1 x 4 panels, 7.16 x 2.1 in. col=True: single column, 2 x 2 panels, 2.9 x 2.65 in (same aspect as 3.5 x 3.2).
+    pi=True (single column only): crash cells coloured by the chance pi of that blackout (step-4 forward calculation, pi_5s.csv) instead of
+    impact speed, with the sum over the whole 5 s map per panel; losses already running at the first simulated start are summed, not drawn."""
     m = pd.read_csv(HERE / 'crash_maps_5s.csv')
+    if pi:
+        q = pd.read_csv(HERE / 'pi_5s.csv'); PIV = {(r.test, round(r.start_rel_trigger_s, 2), round(r.length_s, 1)): r.pi for r in q.itertuples()}
+        vis = q[q.crash & (q.length_s <= 2.5 + 1e-9) & (q.pi > 0)].pi * 100; PI_NORM = matplotlib.colors.LogNorm(vis.min(), vis.max())
     tests = [('ncap_ccrs_v10_i50', 'Standing lead, 10 km/h'), ('ncap_ccrs_v30_i50', 'Standing lead, 30 km/h'),
              ('ncap_ccrs_v50_i50', 'Standing lead, 50 km/h'), ('ncap_ccrm_v80_i50', 'Slower lead, 60 km/h')]
     f, axs = plt.subplots(2, 2, figsize=(2.9, 2.65), sharex=True, sharey=True) if col else plt.subplots(1, 4, figsize=(7.16, 2.1), sharex=True, sharey=True)
@@ -98,7 +105,8 @@ def fig2(col=False):
         for _, c in d.iterrows():  # one 0.1 s x 0.1 s cell per run; crash vermillion, no crash light grey
             y0 = 0.0 if c.length_s < 0.15 else c.length_s - 0.05  # lowest row reaches the axis
             ax.add_patch(plt.Rectangle((c.start_rel_trigger_s - 0.05, y0), 0.1, c.length_s + 0.05 - y0, lw=0,
-                                       facecolor=(SPEED_CMAP(SPEED_NORM(c.relative_impact_speed_kph)) if col else CRASH) if c.crash else NOCRASH))
+                                       facecolor=((PI_CMAP(PI_NORM(100 * PIV[(t, round(c.start_rel_trigger_s, 2), round(c.length_s, 1))])) if pi else
+                                                   SPEED_CMAP(SPEED_NORM(c.relative_impact_speed_kph))) if col else CRASH) if c.crash else NOCRASH))
         # The map runs to 5 s; the axis stops at 2.5 s, where all four tests have long crashed.
         ax.set_xlim(-2.05, 0.55); ax.set_ylim(0, 2.5)
         ax.axvline(0, color='black', ls='--', lw=0.7)
@@ -115,6 +123,9 @@ def fig2(col=False):
             ax.text(0.07, 0.08, 'AEB trigger', rotation=90, ha='left', va='bottom', fontsize=7.5)
             ax.annotate('$L^*$', xy=(s, L), xytext=(s - 0.4, L - 0.55), ha='center', va='center', fontsize=8,
                         arrowprops=dict(arrowstyle='-', lw=0.5, color='black', shrinkA=0, shrinkB=2))
+        if pi:  # sum of pi * crash over the whole 5 s map, carried-in losses included (equals the Fig. 4 Markov prediction)
+            e = q[q.test == t]; ax.text(0.04, 0.05, f'$\\Sigma$ = {100 * float(((e.pi + e.pi_carried) * e.crash).sum()):.2f} %', transform=ax.transAxes,
+                                        ha='left', va='bottom', fontsize=7.5)
         ax.set_title(title, pad=3)
         ax.set_xticks([-2, -1.5, -1, -0.5, 0, 0.5]); ax.set_xticklabels(['−2', '', '−1', '', '0', ''])
         ax.tick_params(direction='out')
@@ -135,14 +146,17 @@ def fig2(col=False):
         f.text((axs[2].get_position().x0 + axs[3].get_position().x1) / 2, tick_bottom - 0.012, 'Blackout start relative to AEB trigger (s)',
                ha='center', va='top', fontsize=8)
         cax = f.add_axes([0.66, 0.075, 0.32, 0.03])
-        cb = f.colorbar(matplotlib.cm.ScalarMappable(norm=SPEED_NORM, cmap=SPEED_CMAP), cax=cax, orientation='horizontal')
-        cb.set_label('Impact speed (km/h)', fontsize=8, labelpad=2); cb.ax.xaxis.set_label_position('top')
-        cb.ax.tick_params(labelsize=8, width=0.6, length=2.5); cb.outline.set_linewidth(0.6); cb.set_ticks([0, 20, 40, 60])
+        cb = f.colorbar(matplotlib.cm.ScalarMappable(norm=PI_NORM if pi else SPEED_NORM, cmap=PI_CMAP if pi else SPEED_CMAP), cax=cax, orientation='horizontal')
+        cb.set_label('Chance of that blackout (%)' if pi else 'Impact speed (km/h)', fontsize=8, labelpad=2); cb.ax.xaxis.set_label_position('top')
+        cb.ax.tick_params(labelsize=8, width=0.6, length=2.5); cb.outline.set_linewidth(0.6)
+        if pi: cb.ax.xaxis.label.set_horizontalalignment('right'); cb.ax.xaxis.label.set_verticalalignment('bottom'); cb.ax.xaxis.set_label_coords(1.0, 1.25)  # long label: end it at the bar's right end
+        if pi: cb.set_ticks([0.002, 0.01, 0.05]); cb.set_ticklabels(['0.002', '0.01', '0.05']); cb.ax.tick_params(which='minor', width=0.4, length=1.5)
+        else: cb.set_ticks([0, 20, 40, 60])
     else:
         axs[0].legend(handles=handles, loc='lower left', frameon=False, handlelength=1.0, handleheight=0.9, borderaxespad=0.2, labelspacing=0.3)
         f.tight_layout(w_pad=0.6, h_pad=0.6, rect=(0, 0.07, 1, 1))
         f.text(0.5, 0.015, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom', fontsize=8)
-    f.savefig(HERE / ('fig2_crash_maps_col.pdf' if col else 'fig2_crash_maps.pdf'), **SAVE); return f
+    f.savefig(HERE / (('fig2_crash_maps_pi.pdf' if pi else 'fig2_crash_maps_col.pdf') if col else 'fig2_crash_maps.pdf'), **SAVE); return f
 
 
 
@@ -151,7 +165,6 @@ def fig2_pred():
     Bottom: chance pi of each blackout (step-4 forward calculation), drawn in crash cells only (no crash light grey, as on top); the sum is over the whole 5 s map,
     including the losses already running at the first simulated start (pi_carried), which are not drawn."""
     m = pd.read_csv(HERE / 'crash_maps_5s.csv'); q = pd.read_csv(HERE / 'pi_5s.csv')
-    PI_CMAP = matplotlib.colors.LinearSegmentedColormap.from_list('blues_part', plt.get_cmap('Blues')(np.linspace(0.25, 1.0, 256)))
     vis = q[q.crash & (q.length_s <= 2.5 + 1e-9) & (q.pi > 0)].pi * 100; PI_NORM = matplotlib.colors.LogNorm(vis.min(), vis.max())
     f, axs = plt.subplots(2, 4, figsize=(7.16, 3.2), sharex=True, sharey=True)
     for k, (t, title) in enumerate(FIG2_TESTS):
@@ -262,5 +275,5 @@ def text_check(fig, name):
 if __name__ == '__main__':
     if Path('output/grids/blackout_hypothesis/results.csv').exists():
         export_maps(); export_pi()
-    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig4, 'fig4')):
+    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig4, 'fig4')):
         text_check(fn(), name)
