@@ -190,6 +190,13 @@ def fig2_pred():
             for target in (-1.8, -0.8):
                 c = d[(d.length_s.round(1) == 2.0) & ((d.start_rel_trigger_s - target).abs() < 0.06)].iloc[0]
                 top.plot(c.start_rel_trigger_s, c.length_s, marker='o', ms=3.4, mfc='white', mec='black', mew=0.7, zorder=5)
+                # Label: when this blackout ends relative to the trigger (start + length). Left one below its circle (the dashed line
+                # passes above it), right one to the right of its circle (clear of the title and the trigger line).
+                end = c.start_rel_trigger_s + c.length_s; lab = f'ends\n{end:+.1f} s'  # two short lines: fits beside the dashed line
+                if target < -1: top.annotate(lab, (c.start_rel_trigger_s, c.length_s), xytext=(0, -4), textcoords='offset points', ha='left', linespacing=0.95,
+                                             va='top', fontsize=7, color='black').set_x(-2.0)
+                else: top.annotate(lab, (c.start_rel_trigger_s, c.length_s), xytext=(4, 0), textcoords='offset points', ha='left', va='center', linespacing=0.95,
+                                   fontsize=7, color='black')
         if k == 0:
             top.text(0.07, 0.08, 'AEB trigger', rotation=90, ha='left', va='bottom', fontsize=7.5)
             top.annotate('$L^*$', xy=(s_, L), xytext=(s_ - 0.4, L - 0.55), ha='center', va='center', fontsize=8,
