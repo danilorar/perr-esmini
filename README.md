@@ -5,6 +5,11 @@ This pipeline runs rear-end scenarios in [esmini](https://github.com/esmini/esmi
 perception errors (wrong distance, missed detections, wrong size) to what the controller sees, and records
 whether the car crashes. The controller reacts to the errors, so the loop is closed.
 
+![Closed loop: esmini gives the true state, the perception error model turns it into the perceived object list, and the controller under test sends brake and throttle commands back](docs/figures/architecture.png)
+
+*The controller receives only the perceived object list; collisions are measured on the true state.
+The class is logged but not sent to the controller.*
+
 **Report:** _link will be added here (work in progress)._
 
 Most error values are assumed, so those results show sensitivity, not measured sensor risk. The `fitted` plugin and
@@ -63,6 +68,5 @@ step only. Collisions, logs and replays stay true, and any controller gets the e
 
 - The scenarios are TASC data, even where a file or ID says GIDAS. The K-Radar tables and TASC case folders are
   not in this public repository (licence and teacher's data); see [docs/USAGE.md](docs/USAGE.md#k-radar-data).
-- Controllers get the observations directly: the course does not allow a Kalman filter.
 - The same seed gives the same result on the same machine.
 - AI agents must not read the HiDrive sources: see `pipeline/controllers/hidrive/AGENTS.md`.

@@ -1,0 +1,16 @@
+% Standalone render of fig_architecture.tex (the report's Fig. 1) for the README.
+% Build: pdflatex architecture.tex && pdftoppm -png -r 250 -singlefile architecture.pdf architecture
+% The float, caption and citations of the report version are dropped here.
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}  % Times, as in the IEEE report
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.multipart}
+\setlength{\textwidth}{7.16in}
+\renewenvironment{figure*}[1][]{}{}
+\renewcommand{\caption}[1]{}
+\renewcommand{\label}[1]{}
+\renewcommand{\cite}[1]{\unskip}  % drop the citation and the space before it
+\renewcommand{\centering}{}
+\begin{document}
+\input{fig_architecture}
+\end{document}
