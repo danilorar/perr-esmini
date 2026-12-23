@@ -235,6 +235,53 @@ def fig3():
     f.tight_layout(); f.savefig(HERE / 'fig3_lstar_vs_closing_speed.pdf', **SAVE); return f
 
 
+
+def fig3_survival():
+    """Single column, 3.4 x 2.4 in: chance that a blackout, once started, lasts at least l, near the car (within the fit's range and angle
+    start, where the L4DR miss chance is the base rate p and the recovery chance per frame is q = period / mean loss).
+    Markov: (1 - q)^(l/dt - 1). Independent misses at the same rate: p^(l/dt - 1). Tests marked at their L* on the Markov line."""
+    D = next(e for e in json.load(open('configs/kradar_fitted/baseline_l4dr.json'))['errors'] if e['type'] == 'detection_spatial_v1')
+    dt, p = D['sensor_period_s'], D['base_miss_rate']; q = dt / D['miss_mean_s']
+    surv = lambda l, r: r ** (np.asarray(l) / dt - 1)
+    T = pd.DataFrame(num).T; T[['closing_kph', 'lstar_s']] = T[['closing_kph', 'lstar_s']].astype(float)
+    f, ax = plt.subplots(figsize=(3.4, 2.4))
+    l = np.linspace(dt, 2.5, 300)
+    ax.plot(l, surv(l, 1 - q), color='black', lw=1.0, label=f'Markov misses, $q$ = {q:.3f}', zorder=2)
+    ax.plot(l, surv(l, p), color='black', lw=1.0, ls='--', dashes=(4, 2), label=f'independent misses, $p$ = {p:.4f}', zorder=2)
+    CS_CMAP, CS_NORM = plt.get_cmap('viridis'), matplotlib.colors.Normalize(10, 60)
+    # L* is on a 0.1 s grid and several tests share a value (0.4 s: two, 0.5 s: three). Markers closer than GAP are drawn as a chain GAP
+    # apart, centred on the chain's mean true L* (shift at most 0.05 s), so all stay visible; each marker stays on the Markov line at its drawn position.
+    GAP = 0.055; T = T.sort_values(['lstar_s', 'lead', 'closing_kph']); v = T.lstar_s.to_numpy(); chains = [[i] for i in range(len(v))]
+    pos = lambda c: v[c].mean() + (np.arange(len(c)) - (len(c) - 1) / 2) * GAP
+    while True:  # merge neighbouring chains whose drawn markers would be closer than GAP
+        k = next((k for k in range(len(chains) - 1) if pos(chains[k + 1])[0] - pos(chains[k])[-1] < GAP - 1e-9), None)
+        if k is None: break
+        chains[k] = chains[k] + chains.pop(k + 1)
+    T['x'] = np.concatenate([pos(c) for c in chains])
+    con = T[T.lead == 'constant']
+    for kind, mk, lab in (('ncap_ccrs', 'o', 'standing lead'), ('ncap_ccrm', '^', 'slower lead')):
+        c = con[con.index.str.startswith(kind)]
+        ax.scatter(c.x, surv(c.x, 1 - q), marker=mk, s=17, c=c.closing_kph, cmap=CS_CMAP, norm=CS_NORM, edgecolor='black', linewidths=0.4,
+                   zorder=4, label=lab)
+    b = T[T.lead == 'braking']
+    ax.scatter(b.x, surv(b.x, 1 - q), marker='s', s=14, color='#8C8C8C', edgecolor='black', linewidths=0.4, zorder=3, label='braking lead')
+    ax.set_yscale('log'); ax.set_xlim(0, 2.5); ax.set_ylim(1e-4, 1.5); ax.set_yticks([1, 1e-1, 1e-2, 1e-3, 1e-4])
+    # The independent-miss line leaves the plot after a few frames; its value at 2.5 s is printed instead.
+    ex = int(np.floor(np.log10(surv(2.5, p)))); ax.text(0.47, 1.6e-4, f'dashed line at 2.5 s: {surv(2.5, p) / 10 ** ex:.0f}' + ' $\\times\\,10^{' + str(ex) + '}$',
+                                                       fontsize=7.5, ha='left', va='bottom')
+    ax.set_xlabel('Blackout length $\\ell$ (s)'); ax.set_ylabel('Chance blackout lasts $\\geq\\ell$')
+    ax.spines[['top', 'right']].set_visible(False)
+    h, lb = ax.get_legend_handles_labels()
+    h = h[:2] + [Line2D([], [], marker=m, ls='none', ms=4.5, mfc=c, mec='black', mew=0.4) for m, c in (('o', 'white'), ('^', 'white'), ('s', '#8C8C8C'))]  # neutral fill: colour = closing speed
+    ax.legend(h, lb, frameon=False, loc='lower right', handletextpad=0.4, borderaxespad=0.2, labelspacing=0.3, fontsize=7.5, handlelength=2.0,
+              bbox_to_anchor=(1.0, 0.1))
+    f.tight_layout(rect=(0, 0, 0.9, 1))
+    p0 = ax.get_position(); cax = f.add_axes([0.905, p0.y0 + 0.3 * p0.height, 0.022, 0.65 * p0.height])
+    cb = f.colorbar(matplotlib.cm.ScalarMappable(norm=CS_NORM, cmap=CS_CMAP), cax=cax); cb.set_ticks([10, 30, 60])
+    cb.set_label('Closing speed (km/h)', fontsize=7.5); cb.ax.tick_params(labelsize=7.5, width=0.6, length=2); cb.outline.set_linewidth(0.6)
+    f.savefig(HERE / 'fig3_blackout_survival.pdf', **SAVE); return f
+
+
 def fig4():
     # Seeds 0-219 for every bar, interval and observed rate (220 runs per test and model).
     I = pd.read_csv(RD / 'braking_check/iid_per_test.csv', index_col=0)
@@ -275,5 +322,5 @@ def text_check(fig, name):
 if __name__ == '__main__':
     if Path('output/grids/blackout_hypothesis/results.csv').exists():
         export_maps(); export_pi()
-    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig4, 'fig4')):
+    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4')):
         text_check(fn(), name)
