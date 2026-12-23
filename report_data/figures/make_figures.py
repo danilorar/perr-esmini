@@ -22,6 +22,10 @@ plt.rcParams.update({'font.family': 'serif', 'font.serif': ['Times New Roman', '
                      'legend.fontsize': 7.5, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6,
                      'xtick.major.size': 2.5, 'ytick.major.size': 2.5, 'pdf.fonttype': 42, 'ps.fonttype': 42})
 SAVE = dict(bbox_inches='tight', pad_inches=0.02)
+# Fig. 2 single-column: crash cells coloured by relative impact speed (our speed minus the lead's at impact, as logged by the runs),
+# on the light-orange to dark-red part of ColorBrewer OrRd (sequential, colour-blind safe), one scale for all panels.
+SPEED_CMAP = matplotlib.colors.LinearSegmentedColormap.from_list('orrd_part', plt.get_cmap('OrRd')(np.linspace(0.3, 1.0, 256)))
+SPEED_NORM = matplotlib.colors.Normalize(0, 60)
 num = json.load(open(RD / 'numbers.json'))['per_test']
 NAME = {'ncap_ccrs_v10_i50': 'Standing 10', 'ncap_ccrs_v20_i50': 'Standing 20', 'ncap_ccrs_v30_i50': 'Standing 30',
         'ncap_ccrs_v40_i50': 'Standing 40', 'ncap_ccrs_v50_i50': 'Standing 50', 'ncap_ccrm_v30_i50': 'Slower 10',
@@ -30,14 +34,15 @@ NAME = {'ncap_ccrs_v10_i50': 'Standing 10', 'ncap_ccrs_v20_i50': 'Standing 20', 
 
 
 def export_maps():
-    """Crash map cells (start, length, crash) on the 0.1-5.0 s map for every test, from the grid results (needs output/)."""
+    """Crash map cells (start, length, crash, impact speeds as logged by the runs) on the 0.1-5.0 s map for every test, from the grid results (needs output/)."""
     g = json.load(open('experiments/blackout_hypothesis.json')); start = g['base']['errors'][0]['start_s']
     r = pd.read_csv('output/grids/blackout_hypothesis/results.csv'); r = r[r.group.isin(['forgets', 'forgets_long'])]
     rows = []
     for _, x in r.iterrows():
         t = x.scenario; s0 = start[t] + x['errors.blackout.start_from_trigger_s']
         rows.append(dict(test=t, start_rel_trigger_s=round(s0 - num[t]['trigger_s'], 3), length_s=x['errors.blackout.length_s'],
-                         window_before_t0=s0 < -1e-9, crash=bool(x.collision)))
+                         window_before_t0=s0 < -1e-9, crash=bool(x.collision),
+                         impact_speed_kph=x.impact_speed_kph, relative_impact_speed_kph=x.relative_impact_speed_kph))
     pd.DataFrame(rows).sort_values(['test', 'start_rel_trigger_s', 'length_s']).to_csv(HERE / 'crash_maps_5s.csv', index=False)
 
 
@@ -54,7 +59,7 @@ def fig2(col=False):
         for _, c in d.iterrows():  # one 0.1 s x 0.1 s cell per run; crash vermillion, no crash light grey
             y0 = 0.0 if c.length_s < 0.15 else c.length_s - 0.05  # lowest row reaches the axis
             ax.add_patch(plt.Rectangle((c.start_rel_trigger_s - 0.05, y0), 0.1, c.length_s + 0.05 - y0, lw=0,
-                                       facecolor=CRASH if c.crash else NOCRASH))
+                                       facecolor=(SPEED_CMAP(SPEED_NORM(c.relative_impact_speed_kph)) if col else CRASH) if c.crash else NOCRASH))
         # The map runs to 5 s; the axis stops at 2.5 s, where all four tests have long crashed.
         ax.set_xlim(-2.05, 0.55); ax.set_ylim(0, 2.5)
         ax.axvline(0, color='black', ls='--', lw=0.7)
@@ -75,18 +80,29 @@ def fig2(col=False):
         ax.set_xticks([-2, -1.5, -1, -0.5, 0, 0.5]); ax.set_xticklabels(['−2', '', '−1', '', '0', ''])
         ax.tick_params(direction='out')
         ax.set_yticks([0, 0.5, 1, 1.5, 2, 2.5]); ax.set_yticklabels(['0.0', '0.5', '1.0', '1.5', '2.0', '2.5'])
-    for ax in (axs[[0, 2]] if col else axs[:1]): ax.set_ylabel('Blackout length (s)')
+    if not col: axs[0].set_ylabel('Blackout length (s)')  # single column: one shared label, set below
     # Shared legend in the empty corner of the first panel (white there = blackout would start before the simulation does).
     handles = [Patch(facecolor=CRASH, label='crash'), Patch(facecolor=NOCRASH, label='no crash'),
                Patch(facecolor='white', edgecolor='#8C8C8C', lw=0.4, label='not simulated')]
-    if col:  # legend below the panels, so the extra line entry has room
-        handles.append(Line2D([], [], color='black', ls='--', lw=0.6, dashes=(3, 2), label='blackout ends $L^*$ after trigger'))
-        f.legend(handles=[handles[i] for i in (0, 2, 1, 3)], loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.0),
-                 handlelength=1.6, handleheight=0.9, columnspacing=1.2, labelspacing=0.3, borderaxespad=0.1)
+    if col:  # below the panels: legend on the left, colour bar for the crash cells on the right
+        handles = handles[1:] + [Line2D([], [], color='black', ls='--', lw=0.6, dashes=(3, 2), label='blackout ends $L^*$ after trigger')]
+        f.legend(handles=handles, loc='lower left', ncol=1, frameon=False, bbox_to_anchor=(0.0, 0.0),
+                 handlelength=1.6, handleheight=0.9, labelspacing=0.3, borderaxespad=0.1)
+        f.subplots_adjust(left=0.135, right=0.985, top=0.94, bottom=0.315, wspace=0.13, hspace=0.33)  # panels placed by hand
+        f.canvas.draw(); r_ = f.canvas.get_renderer(); inv = f.transFigure.inverted()
+        tick_bottom = min(inv.transform(t.get_window_extent(r_))[0, 1] for t in axs[2].get_xticklabels() if t.get_text())
+        lo_, hi_ = axs[2].get_position().y0, axs[0].get_position().y1
+        f.text(0.005, (lo_ + hi_) / 2, 'Blackout length (s)', rotation=90, ha='left', va='center', fontsize=8)
+        f.text((axs[2].get_position().x0 + axs[3].get_position().x1) / 2, tick_bottom - 0.012, 'Blackout start relative to AEB trigger (s)',
+               ha='center', va='top', fontsize=8)
+        cax = f.add_axes([0.66, 0.075, 0.32, 0.03])
+        cb = f.colorbar(matplotlib.cm.ScalarMappable(norm=SPEED_NORM, cmap=SPEED_CMAP), cax=cax, orientation='horizontal')
+        cb.set_label('Impact speed (km/h)', fontsize=8, labelpad=2); cb.ax.xaxis.set_label_position('top')
+        cb.ax.tick_params(labelsize=8, width=0.6, length=2.5); cb.outline.set_linewidth(0.6); cb.set_ticks([0, 20, 40, 60])
     else:
         axs[0].legend(handles=handles, loc='lower left', frameon=False, handlelength=1.0, handleheight=0.9, borderaxespad=0.2, labelspacing=0.3)
-    f.tight_layout(w_pad=0.6, h_pad=0.6, rect=(0, 0.185 if col else 0.07, 1, 1))
-    f.text(0.5, 0.128 if col else 0.015, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom', fontsize=8)
+        f.tight_layout(w_pad=0.6, h_pad=0.6, rect=(0, 0.07, 1, 1))
+        f.text(0.5, 0.015, 'Blackout start relative to AEB trigger (s)', ha='center', va='bottom', fontsize=8)
     f.savefig(HERE / ('fig2_crash_maps_col.pdf' if col else 'fig2_crash_maps.pdf'), **SAVE); return f
 
 
