@@ -199,9 +199,8 @@ def fig2_pred():
                                    fontsize=7, color='black')
         if k == 0:
             top.text(0.07, 0.08, 'AEB trigger', rotation=90, ha='left', va='bottom', fontsize=7.5)
-            top.annotate('$L^*$', xy=(s_, L), xytext=(s_ - 0.4, L - 0.55), ha='center', va='center', fontsize=8,
-                         arrowprops=dict(arrowstyle='-', lw=0.5, color='black', shrinkA=0, shrinkB=2))
         top.set_title(title, pad=3)
+        top.text(0.04, 0.05, f'$L^*$ = {L:.1f} s', transform=top.transAxes, ha='left', va='bottom', fontsize=8)  # same place as the sum below
         tot = 100 * float(((e.pi + e.pi_carried) * e.crash).sum())
         bot.text(0.04, 0.05, f'$\\Sigma$ = {tot:.2f} %', transform=bot.transAxes, ha='left', va='bottom', fontsize=8)
     f.subplots_adjust(left=0.065, right=0.885, top=0.93, bottom=0.185, wspace=0.08, hspace=0.18)
