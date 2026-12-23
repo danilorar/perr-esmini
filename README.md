@@ -10,10 +10,14 @@ whether the car crashes. The controller reacts to the errors, so the loop is clo
 *The controller receives only the perceived object list. Collisions are measured on the true state.
 The class is logged but not sent to the controller.*
 
+**Main finding:** collisions come from bursts of missed detections around the moment the AEB should brake. A crash
+map plus the detection model predicts how often each test crashes.
+
 **Report:** _link will be added here (work in progress)._
 
-Most error values are assumed, so those results show sensitivity, not measured sensor risk. The `fitted` plugin and
-the configs in `configs/kradar_fitted/` use values fitted on the K-Radar dataset instead ([docs/KRADAR.md](docs/KRADAR.md)).
+The report's results use error values fitted on the K-Radar dataset (configs in `configs/kradar_fitted/`,
+see [docs/KRADAR.md](docs/KRADAR.md)). Other configs use assumed values and show
+sensitivity, not measured sensor risk.
 
 ## Setup
 
@@ -53,8 +57,8 @@ A configuration lists only what differs from the defaults:
 ## How it works
 
 Before each controller step, esmini sends the true state of every object to Python. Error plugins
-(`pipeline/errors/`, one file each) change what the controller should see. esmini shows the targets there for that
-step only. Collisions, logs and replays stay true, and any controller gets the errors with no extra code.
+(`pipeline/errors/`, one file each) change what the controller sees, for that step only. Collisions, logs and
+replays stay true, so any controller gets the errors with no extra code.
 
 ## Where to read more
 
@@ -68,7 +72,7 @@ step only. Collisions, logs and replays stay true, and any controller gets the e
 
 ## Good to know
 
-- The scenarios are TASC data, even where a file or ID says GIDAS. The K-Radar tables and TASC case folders are
+- The real crash cases are TASC data, even where a file or ID says GIDAS. The K-Radar tables and TASC case folders are
   not in this public repository (licence and teacher's data). See [docs/USAGE.md](docs/USAGE.md#k-radar-data).
 - The same seed gives the same result on the same machine.
 - AI agents must not read the HiDrive sources: see `pipeline/controllers/hidrive/AGENTS.md`.
