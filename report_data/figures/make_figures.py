@@ -487,38 +487,54 @@ def export_filmstrip():
                          lead_x_m=r * np.cos(b), lead_y_m=r * np.sin(b), lead_length_m=p['size_bearing.true_length_m'].loc[t], lead_width_m=p['size_bearing.true_width_m'].loc[t],
                          seen=valid, perc_x_m=o.observed_center_x_m.loc[t] - cx if valid else np.nan, perc_y_m=o.observed_center_y_m.loc[t] - cy if valid else np.nan,
                          perc_length_m=p['size_bearing.estimated_length_m'].loc[t] if valid else np.nan, perc_width_m=p['size_bearing.estimated_width_m'].loc[t] if valid else np.nan))
+    b = e[e.brake_active.astype(bool) & (e.index >= S['first_brake_time_s'])]  # AEB's mean deceleration in this run: speed drop / braking time
+    decel = float((b.speed_mps.iloc[0] - b.speed_mps.iloc[-1]) / (b.index[-1] - b.index[0]))
+    for r_ in rows: r_['stopping_distance_m'] = (r_['ego_speed_kph'] / 3.6) ** 2 / (2 * decel)
     pd.DataFrame(rows).to_csv(HERE / 'filmstrip_frames.csv', index=False, float_format='%.3f')
     json.dump(dict(run=d, seed=seed, perfect_sensor_trigger_s=tref, seen_again_s=float(seen), collision_s=hit, own_trigger_s=S['first_trigger_time_s'],
-                   first_brake_s=S['first_brake_time_s'], impact_speed_kph=S['collision_details']['ego_speed_kph']), open(HERE / 'filmstrip_frames.json', 'w'), indent=1)
+                   first_brake_s=S['first_brake_time_s'], impact_speed_kph=S['collision_details']['ego_speed_kph'],
+                   aeb_mean_decel_mps2=decel), open(HERE / 'filmstrip_frames.json', 'w'), indent=1)
 
 
 def fig_filmstrip():
-    """Single column, 3.4 x 2.6 in: four top-down frames of the lane, ego-centred (x = distance ahead of the ego's centre), same scale."""
-    F = pd.read_csv(HERE / 'filmstrip_frames.csv'); BLUE = '#0072B2'
+    """Single column, 3.4 x 2.6 in: four top-down frames of the lane at one x-scale (distance from the ego's rear). The lateral scale is
+    stretched 2x so the strips fill the height. Light vermillion band: stopping distance v^2/(2a) ahead of the ego, with a the AEB's mean
+    deceleration in this run. The perceived box is drawn only where an edge is off by 0.5 m or more."""
+    F = pd.read_csv(HERE / 'filmstrip_frames.csv'); BLUE, BAND, UNSEEN = '#0072B2', '#F6C9AE', '#D9D9D9'
     f, axs = plt.subplots(len(F), 1, figsize=(3.4, 2.6), sharex=True)
-    X0, X1, LANE = -3.0, 42.0, 3.5  # covers the lead 1 s before the trigger (39 m ahead)
-    for ax, (_, r) in zip(axs, F.iterrows()):
-        ax.set_aspect('equal'); ax.set_xlim(X0, X1); ax.set_ylim(-LANE / 2 - 0.3, LANE / 2 + 0.3)
+    LANE, STRETCH, SHOW = 3.5, 2.0, 0.5; R0 = EGO_L / 2  # x: distance from the ego's rear = distance from its centre + half its length
+    for k, (ax, (_, r)) in enumerate(zip(axs, F.iterrows())):
+        ax.set_aspect(STRETCH); ax.set_xlim(0, 45); ax.set_ylim(-LANE / 2 - 0.15, LANE / 2 + 0.15)
         for yy in (-LANE / 2, LANE / 2): ax.axhline(yy, color='#8C8C8C', lw=0.5)
-        ego = CRASH if r.brake_active or r.caption.startswith('seen again') else '#BDBDBD'
-        ax.add_patch(plt.Rectangle((-EGO_L / 2, -EGO_W / 2), EGO_L, EGO_W, facecolor=ego, edgecolor='none', zorder=2))
-        ax.add_patch(plt.Rectangle((r.lead_x_m - r.lead_length_m / 2, r.lead_y_m - r.lead_width_m / 2), r.lead_length_m, r.lead_width_m,
-                                   facecolor='none', edgecolor='black', lw=0.8, zorder=3))
-        if r.seen:
-            ax.add_patch(plt.Rectangle((r.perc_x_m - r.perc_length_m / 2, r.perc_y_m - r.perc_width_m / 2), r.perc_length_m, r.perc_width_m,
-                                       facecolor='none', edgecolor=BLUE, lw=0.8, ls=(0, (2.5, 1.5)), zorder=4))
+        ax.add_patch(plt.Rectangle((EGO_L, -EGO_W / 2), r.stopping_distance_m, EGO_W, facecolor=BAND, edgecolor='none', zorder=1))
+        ego = CRASH if r.brake_active else '#BDBDBD'
+        ax.add_patch(plt.Rectangle((0, -EGO_W / 2), EGO_L, EGO_W, facecolor=ego, edgecolor='none', zorder=2))
+        lx = r.lead_x_m + R0 - r.lead_length_m / 2
+        ax.add_patch(plt.Rectangle((lx, r.lead_y_m - r.lead_width_m / 2), r.lead_length_m, r.lead_width_m, facecolor=UNSEEN if not r.seen else 'none',
+                                   edgecolor='#8C8C8C' if not r.seen else 'black', lw=0.8, zorder=3))
+        if not r.seen:
+            ax.text(lx + r.lead_length_m + 0.8, 0, 'not seen by AEB', ha='left', va='center', fontsize=7, color='#6E6E6E')
+        else:
+            px = r.perc_x_m + R0
+            edges = np.abs([px - r.perc_length_m / 2 - lx, px + r.perc_length_m / 2 - (lx + r.lead_length_m),
+                            r.perc_y_m + r.perc_width_m / 2 - (r.lead_y_m + r.lead_width_m / 2), r.perc_y_m - r.perc_width_m / 2 - (r.lead_y_m - r.lead_width_m / 2)])
+            if edges.max() >= SHOW:
+                ax.add_patch(plt.Rectangle((px - r.perc_length_m / 2, r.perc_y_m - r.perc_width_m / 2), r.perc_length_m, r.perc_width_m,
+                                           facecolor='none', edgecolor=BLUE, lw=0.8, ls=(0, (2.5, 1.5)), zorder=4))
+        if k == 0: ax.text(EGO_L + r.stopping_distance_m / 2, 0, 'stopping distance', ha='center', va='center', fontsize=7, color='#8A3B12', zorder=2)
         ax.set_yticks([]); ax.spines[['top', 'right', 'left']].set_visible(False)
         if ax is not axs[-1]: ax.spines['bottom'].set_visible(False); ax.tick_params(axis='x', length=0)
         tl = '0.0 s' if abs(r.t_rel_trigger_s) < 0.05 else f'{r.t_rel_trigger_s:+.1f} s'.replace('-', '\u2212')
         ax.text(-0.03, 0.5, f'{tl}\n{r.caption}', transform=ax.transAxes, ha='right', va='center', fontsize=7.5, linespacing=1.0)
-    axs[-1].set_xlabel('Distance ahead of ego centre (m)')
+    axs[-1].set_xticks(range(0, 46, 5)); axs[-1].set_xticklabels([str(v) if v % 10 == 0 else '' for v in range(0, 46, 5)])
+    axs[-1].set_xlabel('Distance from ego rear (m)')
+    axs[-1].text(44.5, 0, 'lateral scale \u00d72', ha='right', va='center', fontsize=7, color='#6E6E6E')  # empty end of the last strip
     f.legend(handles=[Patch(facecolor='#BDBDBD', label='ego'), Patch(facecolor=CRASH, label='ego, AEB'),
                       Patch(facecolor='none', edgecolor='black', lw=0.8, label='true lead'),
                       Patch(facecolor='none', edgecolor=BLUE, lw=0.8, ls=(0, (2.5, 1.5)), label='perceived lead')],
              loc='upper center', ncol=4, frameon=False, fontsize=7, handlelength=1.3, columnspacing=0.8, handletextpad=0.4, bbox_to_anchor=(0.6, 1.0))
-    f.subplots_adjust(left=0.36, right=0.98, top=0.9, bottom=0.17, hspace=0.25)
+    f.subplots_adjust(left=0.36, right=0.98, top=0.92, bottom=0.17, hspace=0.08)
     f.savefig(HERE / 'fig_filmstrip.pdf', **SAVE); return f
-
 
 def text_check(fig, name):
     """Smallest font size and any overlapping text boxes, at final size."""

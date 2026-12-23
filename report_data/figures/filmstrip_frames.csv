@@ -1,5 +1,5 @@
-t_s,t_rel_trigger_s,caption,ego_speed_kph,brake_active,lead_x_m,lead_y_m,lead_length_m,lead_width_m,seen,perc_x_m,perc_y_m,perc_length_m,perc_width_m
-2.190,-1.000,detected,50.000,False,39.007,0.000,4.023,1.712,True,39.258,0.137,4.259,1.951
-3.190,0.000,missed,50.000,False,25.118,0.000,4.023,1.712,False,,,,
-4.000,0.810,"seen again, AEB brakes",50.000,True,13.868,0.000,4.023,1.712,True,14.180,0.244,4.382,2.004
-4.730,1.540,collision,43.574,True,4.293,0.000,4.023,1.712,True,4.834,0.174,4.463,2.028
+t_s,t_rel_trigger_s,caption,ego_speed_kph,brake_active,lead_x_m,lead_y_m,lead_length_m,lead_width_m,seen,perc_x_m,perc_y_m,perc_length_m,perc_width_m,stopping_distance_m
+2.190,-1.000,detected,50.000,False,39.007,0.000,4.023,1.712,True,39.258,0.137,4.259,1.951,28.694
+3.190,0.000,missed,50.000,False,25.118,0.000,4.023,1.712,False,,,,,28.694
+4.000,0.810,"seen again, AEB brakes",50.000,True,13.868,0.000,4.023,1.712,True,14.180,0.244,4.382,2.004,28.694
+4.730,1.540,collision,43.574,True,4.293,0.000,4.023,1.712,True,4.834,0.174,4.463,2.028,21.793

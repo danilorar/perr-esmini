@@ -6,5 +6,6 @@
  "collision_s": 4.73,
  "own_trigger_s": 4.0,
  "first_brake_s": 4.2,
- "impact_speed_kph": 43.5740004
+ "impact_speed_kph": 43.5740004,
+ "aeb_mean_decel_mps2": 3.3613207547169783
 }
