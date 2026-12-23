@@ -208,7 +208,7 @@ def fig2_pred():
     f.canvas.draw(); inv = f.transFigure.inverted()  # x label just under the tick numbers, measured from the drawing
     tick_bottom = min(inv.transform(t.get_window_extent())[0, 1] for t in axs[1, 0].get_xticklabels() if t.get_text())
     f.text((axs[1, 0].get_position().x0 + axs[1, 3].get_position().x1) / 2, tick_bottom - 0.012, 'Blackout start $t_s$ relative to AEB trigger (s)', ha='center', va='top')
-    for row, (cm_, nm_, lab) in enumerate(((SPEED_CMAP, SPEED_NORM, 'Impact speed (km/h)'), (PI_CMAP, PI_NORM, 'Chance of that blackout (%)'))):
+    for row, (cm_, nm_, lab) in enumerate(((SPEED_CMAP, SPEED_NORM, 'Impact speed (km/h)'), (PI_CMAP, PI_NORM, 'Probability of that blackout (%)'))):
         p0 = axs[row, 3].get_position(); cax = f.add_axes([0.9, p0.y0, 0.012, p0.height])
         cb = f.colorbar(matplotlib.cm.ScalarMappable(norm=nm_, cmap=cm_), cax=cax); cb.set_label(lab, fontsize=7.5)
         cb.ax.tick_params(labelsize=7.5, width=0.6, length=2.5); cb.ax.tick_params(which='minor', width=0.4, length=1.5); cb.outline.set_linewidth(0.6)
