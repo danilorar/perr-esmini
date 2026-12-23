@@ -543,60 +543,54 @@ ERR_SEED = 0  # rng seed for both samples; the strip window rule is fixed in exp
 
 
 def export_error_models():
-    import sys; sys.path.insert(0, '.')
+    """Parameters and samples for fig_error_models, from configs/kradar_fitted/baseline_l4dr.json through the plugins' own code:
+    detection_spatial_v1 (p at zero range/bearing excess -> frames.markov_parameters; draws frames.markov_draw, as the plugin) and
+    fitted (row 0-25 m, tau of the 'all' row; unit OU fitted.ou from one gauss stream, white noise from the next draws, as the plugin).
+    Small bearing: angle factor 1 and recovery factor exp(0) = 1."""
+    import sys, math, random; sys.path.insert(0, '.')
     from pipeline.config import validate
     from pipeline.errors import fitted
+    from pipeline.errors.frames import markov_parameters, markov_draw
     cfg = validate(json.load(open('configs/kradar_fitted/baseline_l4dr.json')))
     det = [e for e in cfg['errors'] if e['type'] == 'detection_spatial_v1'][0]
     fit = fitted.load([e for e in cfg['errors'] if e['type'] == 'fitted'][0])
-    dt = det['sensor_period_s']; p = det['base_miss_rate']; q = dt / det['miss_mean_s']; a = p * q / (1 - p)
-    near = fit['rows'][0][2]; tau = fit['tau_s']
-    rng = np.random.default_rng(ERR_SEED)
-    # Chain sample from D; window rule: first 40-frame window with exactly one burst of 4-10 frames, at least 8 frames from each edge.
-    n, s = 200000, np.zeros(200000, bool)
-    u = rng.random(n)
-    for i in range(1, n): s[i] = (u[i] < 1 - q) if s[i - 1] else (u[i] < a)
-    start = None
-    for i in range(0, n - 40):
-        w = s[i:i + 40]
-        if w.any():
-            e = np.flatnonzero(np.diff(np.r_[0, w.astype(int), 0]))
-            if len(e) == 2 and 4 <= e[1] - e[0] <= 10 and e[0] >= 8 and e[1] <= 32: start = i; break
-    strip = s[start:start + 40]
-    # 10 s timeline (100 frames): first window with exactly one burst of 4-10 frames that starts between frames 30 and 60.
-    start100 = None
-    for i in range(0, n - 100):
-        w = s[i:i + 100]
-        if w.any():
-            e = np.flatnonzero(np.diff(np.r_[0, w.astype(int), 0]))
-            if len(e) == 2 and 4 <= e[1] - e[0] <= 10 and 30 <= e[0] <= 60: start100 = i; break
-    # OU sample, 10 s, stationary start.
-    rho = np.exp(-dt / tau); z = [rng.standard_normal()]
-    for _ in range(99): z.append(rho * z[-1] + np.sqrt(1 - rho ** 2) * rng.standard_normal())
-    z = np.array(z); w = rng.standard_normal(100)
-    t = np.arange(100) * dt
-    pd.DataFrame({'t_s': t, 'drift_m': near['sigma_ou_m'] * z, 'error_m': near['sigma_ou_m'] * z + near['sigma_white_m'] * w}
-                 ).to_csv(HERE / 'error_models_ou.csv', index=False)
-    json.dump({'source': 'configs/kradar_fitted/baseline_l4dr.json (detection_spatial_v1, fitted l4dr range cell 0-25 m)', 'seed': ERR_SEED,
-               'dt_s': dt, 'p_miss': p, 'q': q, 'a': a, 'tau_s': tau, 'sigma_ou_m': near['sigma_ou_m'], 'sigma_white_m': near['sigma_white_m'],
-               'sigma_total_m': float(np.hypot(near['sigma_ou_m'], near['sigma_white_m'])), 'bias_m_left_out': near['b_m'],
-               'strip_start_frame': int(start), 'strip_missed': strip.astype(int).tolist(),
-               'strip_rule': 'first 40-frame window with exactly one burst of 4-10 frames, >= 8 frames from each edge',
-               'timeline_start_frame': int(start100), 'timeline_missed': s[start100:start100 + 100].astype(int).tolist(),
-               'timeline_rule': 'first 100-frame window with exactly one burst of 4-10 frames starting at frame 30-60'},
-              open(HERE / 'error_models.json', 'w'), indent=1)
+    dt, p0, T0 = det['sensor_period_s'], det['base_miss_rate'], det['miss_mean_s']
+    a, q = markov_parameters(p0, T0, dt)  # (enter, recover) per frame
+    lo, hi, row = fit['rows'][0]; tau, period = fit['tau_s'], fit['period_s']
+    sx, sw = row['sigma_ou_m'], row['sigma_white_m']; sd = math.hypot(sx, sw)
+    # Chain, drawn as the plugin does for one target (id 1): first frame from p0, then a / q.
+    n, missed = 20000, []
+    for f in range(n):
+        u = markov_draw(ERR_SEED, f, 1, f == 0)
+        missed.append(u < p0 if f == 0 else (not (u < q)) if missed[-1] else (u < a))
+    s = np.array(missed, bool); start = None
+    for i in range(n - 40):  # rule fixed before looking: first 40-frame window with exactly one burst, >= 8 frames from both edges
+        e = np.flatnonzero(np.diff(np.r_[0, s[i:i + 40].astype(int), 0]))
+        if len(e) == 2 and e[0] >= 8 and e[1] <= 32: start = i; break
+    # Distance error over 10 s (100 frames), as the plugin: one stream, OU draws first, then the white-noise draws.
+    stream = random.Random(f'{ERR_SEED}:example:1:range'); frames = 100
+    z = np.array(fitted.ou(tau, period, [stream.gauss(0.0, 1.0) for _ in range(frames)]))
+    w = np.array([stream.gauss(0.0, 1.0) for _ in range(frames)])
+    drift, err = sx * z, sx * z + sw * w
+    pd.DataFrame({'t_s': np.arange(frames) * period, 'drift_m': drift, 'error_m': err}).to_csv(HERE / 'error_models_ou.csv', index=False)
+    out = {'source': 'configs/kradar_fitted/baseline_l4dr.json via detection_spatial_v1/frames.markov_parameters and fitted.load/fitted.ou',
+           'seed': ERR_SEED, 'dt_s': dt, 'p0': p0, 'T0_s': T0, 'a': a, 'q': q, 'check_q_dt_over_T0': dt / T0, 'check_a': p0 * q / (1 - p0),
+           'band': f'{lo:g}-{hi:g} m', 'b_m': row['b_m'], 'sigma_x_m': sx, 'sigma_w_m': sw, 'sigma_m': sd, 'tau_s': tau,
+           'share_error_within_1sigma': float(np.mean(np.abs(err) <= sd)),
+           'strip_start_frame': int(start), 'strip_missed': s[start:start + 40].astype(int).tolist(),
+           'strip_rule': 'first 40-frame window with exactly one burst, >= 8 frames from both edges'}
+    json.dump(out, open(HERE / 'error_models.json', 'w'), indent=1)
+    return out
 
 
 def fig_error_models():
-    """One 10 s example of what the AEB receives with the L4DR fit: frames seen or missed (detection chain), and the distance
-    error on the frames it is seen (slow drift + frame noise). Both sampled with ERR_SEED; the window rule is in export_error_models."""
+    """(a) the detection chain and a 40-frame sample of it; (b) a 10 s sample of the distance error (bias left out). L4DR fit, near range."""
     from matplotlib.patches import Rectangle, Circle, FancyArrowPatch
     J = json.load(open(HERE / 'error_models.json')); O = pd.read_csv(HERE / 'error_models_ou.csv')
     BLUE, LIGHT, DET = '#0072B2', '#56B4E9', '#4D4D4D'
-    m = np.array(J['timeline_missed'], bool); t = O.t_s.to_numpy(); dt = J['dt_s']; sd = J['sigma_total_m']
-    fig = plt.figure(figsize=(3.4, 2.4))
-    ad = fig.add_axes([0.17, 0.74, 0.66, 0.25]); a1 = fig.add_axes([0.17, 0.585, 0.66, 0.08]); a2 = fig.add_axes([0.17, 0.135, 0.66, 0.4], sharex=a1)
-    # Markov chain: the two states have the colours of the frames below; a = chance per frame to lose the lead, q = to find it again
+    fig = plt.figure(figsize=(3.4, 2.6))
+    ad = fig.add_axes([0.1, 0.72, 0.8, 0.27]); ast = fig.add_axes([0.1, 0.585, 0.8, 0.05]); ao = fig.add_axes([0.14, 0.12, 0.66, 0.36])
+    # (a) chain
     ad.set_xlim(-1.6, 4.6); ad.set_ylim(-0.95, 0.95); ad.set_aspect('equal'); ad.axis('off')
     for x, k, c in ((0, 'D', DET), (3, 'M', CRASH)):
         ad.add_patch(Circle((x, 0), 0.42, fc=c, ec='none')); ad.text(x, 0, k, ha='center', va='center', fontsize=8, color='white')
@@ -606,28 +600,26 @@ def fig_error_models():
     ad.add_patch(FancyArrowPatch((-0.3, 0.3), (-0.3, -0.3), connectionstyle='arc3,rad=1.6', **arr))
     ad.add_patch(FancyArrowPatch((3.3, -0.3), (3.3, 0.3), connectionstyle='arc3,rad=1.6', **arr))
     ad.text(1.5, 0.76, '$a$', ha='center', va='bottom', fontsize=8); ad.text(1.5, -0.74, '$q$', ha='center', va='top', fontsize=8)
-    ad.text(-0.55, 0.62, 'detected', ha='right', va='bottom', fontsize=7); ad.text(3.55, 0.62, 'missed', ha='left', va='bottom', fontsize=7)
-    # top: one box per 0.1 s frame
-    for i, v in enumerate(m): a1.add_patch(Rectangle((i * dt + 0.012, 0), dt - 0.024, 1, fc=CRASH if v else DET, lw=0))
-    a1.set_ylim(0, 1); a1.axis('off')
-    a1.text(-0.25, 0.5, 'Lead\ndetected?', ha='right', va='center', fontsize=8, linespacing=1.0)
-    b0 = int(np.argmax(m)); b1 = len(m) - int(np.argmax(m[::-1]))
-    a1.text(b1 * dt + 0.1, 1.1, f'blackout {(b1 - b0) * dt:.1f} s', ha='left', va='bottom', fontsize=7, color=CRASH)
-    a1.text(10.15, 0.5, 'frames\nof 0.1 s', ha='left', va='center', fontsize=7, linespacing=1.0)
-    # bottom: distance error, missing while the lead is not detected
-    drift = np.where(m, np.nan, O.drift_m); err = np.where(m, np.nan, O.error_m)
-    a2.axhspan(-sd, sd, color=LIGHT, alpha=0.18, lw=0, zorder=0)
-    a2.axvspan(b0 * dt, b1 * dt, color=CRASH, alpha=0.12, lw=0, zorder=0)
-    a2.plot(t + dt / 2, err, color=LIGHT, lw=0.6, zorder=2); a2.plot(t + dt / 2, drift, color=BLUE, lw=1.3, zorder=3)
-    a2.axhline(0, color='black', lw=0.4, zorder=1)
-    a2.text((b0 + b1) / 2 * dt, -0.7, 'no\nvalue', ha='center', va='bottom', fontsize=7, color=CRASH, linespacing=1.0)
-    a2.set_xlim(0, 10); a2.set_ylim(-0.75, 0.75); a2.set_yticks([-0.5, 0, 0.5]); a2.set_yticklabels(['−0.5', '0', '0.5'])
-    a2.set_xlabel('Time (s)', labelpad=1); a2.set_ylabel('Distance error (m)', labelpad=1)
+    fig.text(0.02, 0.985, '(a)', ha='left', va='top', fontsize=8, fontweight='bold')
+    # 40-frame sample of the chain, bracket over the missed frames
+    m = J['strip_missed']; ast.set_xlim(0, len(m)); ast.set_ylim(0, 1); ast.axis('off')
+    for i, v in enumerate(m): ast.add_patch(Rectangle((i + 0.08, 0), 0.84, 1, fc=CRASH if v else DET, lw=0))
+    b0 = m.index(1); b1 = len(m) - m[::-1].index(1); yb = 1.25
+    ast.plot([b0 + 0.08, b0 + 0.08, b1 - 0.08, b1 - 0.08], [yb - 0.18, yb, yb, yb - 0.18], color='black', lw=0.6, clip_on=False)
+    ast.text((b0 + b1) / 2, yb + 0.12, 'blackout', ha='center', va='bottom', fontsize=7)
+    # (b) distance error, bias left out
+    t, sd = O.t_s.to_numpy(), J['sigma_m']
+    ao.axhspan(-sd, sd, color=LIGHT, alpha=0.18, lw=0, zorder=0)
+    ao.axhline(0, color='black', lw=0.4, zorder=1)
+    ao.plot(t, O.error_m, color=LIGHT, lw=0.6, zorder=2); ao.plot(t, O.drift_m, color=BLUE, lw=1.3, zorder=3)
+    ao.set_xlim(0, 10); ao.set_ylim(-0.75, 0.75); ao.set_yticks([-0.5, 0, 0.5]); ao.set_yticklabels(['−0.5', '0', '0.5'])
+    ao.set_xticks([0, 2, 4, 6, 8, 10]); ao.set_xlabel('Time (s)', labelpad=1); ao.set_ylabel('Range error (m)', labelpad=1)
     yd, ye = O.drift_m.iloc[-1], O.error_m.iloc[-1]
-    if abs(yd - ye) < 0.36: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.18, mid - s_ * 0.18
-    a2.text(10.15, yd, 'slow drift', ha='left', va='center', fontsize=7, color=BLUE)
-    a2.text(10.15, ye, 'with frame\nnoise', ha='left', va='center', fontsize=7, color=LIGHT, linespacing=1.0)
-    fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.4 in page, all content placed inside
+    if abs(yd - ye) < 0.22: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.11, mid - s_ * 0.11
+    ao.text(10.15, yd, 'drift', ha='left', va='center', fontsize=7, color=BLUE)
+    ao.text(10.15, ye, 'drift + noise', ha='left', va='center', fontsize=7, color=LIGHT)
+    fig.text(0.02, 0.52, '(b)', ha='left', va='top', fontsize=8, fontweight='bold')
+    fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.6 in page, all content placed inside
     return fig
 
 
