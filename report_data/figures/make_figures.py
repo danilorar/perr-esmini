@@ -536,6 +536,93 @@ def fig_filmstrip():
     f.subplots_adjust(left=0.36, right=0.98, top=0.92, bottom=0.17, hspace=0.08)
     f.savefig(HERE / 'fig_filmstrip.pdf', **SAVE); return f
 
+# Fig. error models: the two error models of the L4DR fit, read from configs/kradar_fitted/baseline_l4dr.json through the plugins' own
+# loaders. (a) detection chain: stationary miss share p and mean loss -> q = dt/mean loss, a = p q / (1 - p) (near car: within 20 m, 5 deg).
+# (b) range error, eq. 2: sigma_ou * z_t (unit OU, correlation time tau) + sigma_white * w_t, near-car cell 0-25 m, bias b left out.
+ERR_SEED = 0  # rng seed for both samples; the strip window rule is fixed in export_error_models before looking at it
+
+
+def export_error_models():
+    import sys; sys.path.insert(0, '.')
+    from pipeline.config import validate
+    from pipeline.errors import fitted
+    cfg = validate(json.load(open('configs/kradar_fitted/baseline_l4dr.json')))
+    det = [e for e in cfg['errors'] if e['type'] == 'detection_spatial_v1'][0]
+    fit = fitted.load([e for e in cfg['errors'] if e['type'] == 'fitted'][0])
+    dt = det['sensor_period_s']; p = det['base_miss_rate']; q = dt / det['miss_mean_s']; a = p * q / (1 - p)
+    near = fit['rows'][0][2]; tau = fit['tau_s']
+    rng = np.random.default_rng(ERR_SEED)
+    # Chain sample from D; window rule: first 40-frame window with exactly one burst of 4-10 frames, at least 8 frames from each edge.
+    n, s = 200000, np.zeros(200000, bool)
+    u = rng.random(n)
+    for i in range(1, n): s[i] = (u[i] < 1 - q) if s[i - 1] else (u[i] < a)
+    start = None
+    for i in range(0, n - 40):
+        w = s[i:i + 40]
+        if w.any():
+            e = np.flatnonzero(np.diff(np.r_[0, w.astype(int), 0]))
+            if len(e) == 2 and 4 <= e[1] - e[0] <= 10 and e[0] >= 8 and e[1] <= 32: start = i; break
+    strip = s[start:start + 40]
+    # OU sample, 10 s, stationary start.
+    rho = np.exp(-dt / tau); z = [rng.standard_normal()]
+    for _ in range(99): z.append(rho * z[-1] + np.sqrt(1 - rho ** 2) * rng.standard_normal())
+    z = np.array(z); w = rng.standard_normal(100)
+    t = np.arange(100) * dt
+    pd.DataFrame({'t_s': t, 'drift_m': near['sigma_ou_m'] * z, 'error_m': near['sigma_ou_m'] * z + near['sigma_white_m'] * w}
+                 ).to_csv(HERE / 'error_models_ou.csv', index=False)
+    json.dump({'source': 'configs/kradar_fitted/baseline_l4dr.json (detection_spatial_v1, fitted l4dr range cell 0-25 m)', 'seed': ERR_SEED,
+               'dt_s': dt, 'p_miss': p, 'q': q, 'a': a, 'tau_s': tau, 'sigma_ou_m': near['sigma_ou_m'], 'sigma_white_m': near['sigma_white_m'],
+               'sigma_total_m': float(np.hypot(near['sigma_ou_m'], near['sigma_white_m'])), 'bias_m_left_out': near['b_m'],
+               'strip_start_frame': int(start), 'strip_missed': strip.astype(int).tolist(),
+               'strip_rule': 'first 40-frame window with exactly one burst of 4-10 frames, >= 8 frames from each edge'},
+              open(HERE / 'error_models.json', 'w'), indent=1)
+
+
+def fig_error_models():
+    from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
+    J = json.load(open(HERE / 'error_models.json')); O = pd.read_csv(HERE / 'error_models_ou.csv')
+    BLUE, LIGHT, DET = '#0072B2', '#56B4E9', '#4D4D4D'
+    fig = plt.figure(figsize=(3.4, 2.4))
+    ad = fig.add_axes([0.01, 0.64, 0.98, 0.345]); ast = fig.add_axes([0.115, 0.575, 0.865, 0.055]); ao = fig.add_axes([0.15, 0.13, 0.83, 0.30])
+    # (a) diagram
+    ad.set_xlim(-2.6, 5.6); ad.set_ylim(-1.0, 1.08); ad.set_aspect('equal'); ad.axis('off')
+    R = 0.42; P = {'D': (0, 0), 'M': (3, 0)}
+    for k, c in (('D', DET), ('M', CRASH)):
+        ad.add_patch(Circle(P[k], R, fc='white', ec=c, lw=1.0)); ad.text(*P[k], k, ha='center', va='center', fontsize=9, color=c)
+    arr = dict(arrowstyle='-|>,head_length=3,head_width=1.6', lw=0.7, color='black', shrinkA=0, shrinkB=0)
+    ad.add_patch(FancyArrowPatch((0.3, 0.3), (2.7, 0.3), connectionstyle='arc3,rad=-0.35', **arr))
+    ad.add_patch(FancyArrowPatch((2.7, -0.3), (0.3, -0.3), connectionstyle='arc3,rad=-0.35', **arr))
+    ad.text(1.5, 0.08, f'$a\\approx{100 * J["a"]:.1f}$ %', ha='center', va='bottom', fontsize=7)
+    ad.text(1.5, -0.08, f'$q\\approx{100 * J["q"]:.0f}$ %', ha='center', va='top', fontsize=7)
+    ad.add_patch(FancyArrowPatch((-0.3, 0.3), (-0.3, -0.3), connectionstyle='arc3,rad=1.6', **arr))
+    ad.add_patch(FancyArrowPatch((3.3, -0.3), (3.3, 0.3), connectionstyle='arc3,rad=1.6', **arr))
+    ad.text(-1.05, 0, '$1-a$', ha='right', va='center', fontsize=7); ad.text(4.05, 0, '$1-q$', ha='left', va='center', fontsize=7)
+    ad.text(-2.6, 1.0, '(a) Detection', ha='left', va='top', fontsize=8, fontweight='bold')
+    ad.legend(handles=[Patch(facecolor=DET, label='D detected'), Patch(facecolor=CRASH, label='M missed')], frameon=False, loc='upper right',
+              bbox_to_anchor=(1.0, 1.02), fontsize=7, handlelength=0.9, handleheight=0.9, labelspacing=0.25, borderaxespad=0)
+    ad.text(5.6, -1.0, f'{J["dt_s"]:.1f} s frames', ha='right', va='bottom', fontsize=7)
+    # strip of sampled frames
+    m = J['strip_missed']; ast.set_xlim(0, len(m)); ast.set_ylim(0, 1); ast.axis('off')
+    for i, v in enumerate(m): ast.add_patch(Rectangle((i + 0.08, 0.05), 0.84, 0.9, fc=CRASH if v else DET, lw=0))
+    ast.text(-0.4, 0.5, 'sampled', ha='right', va='center', fontsize=7)
+    b0 = m.index(1); b1 = len(m) - m[::-1].index(1); ast.text((b0 + b1) / 2, 1.08, f'burst, {(b1 - b0) * J["dt_s"]:.1f} s', ha='center', va='bottom', fontsize=7, color=CRASH)
+    # (b) distance error
+    t, sd = O.t_s.to_numpy(), J['sigma_total_m']
+    ao.axhspan(-sd, sd, color=LIGHT, alpha=0.18, lw=0, zorder=0)
+    ao.plot(t, O.error_m, color=LIGHT, lw=0.6, zorder=2, label='drift + white noise')
+    ao.plot(t, O.drift_m, color=BLUE, lw=1.3, zorder=3, label='drift $\\sigma_x x_t$')
+    ao.axhline(0, color='black', lw=0.4, zorder=1)
+    ao.set_xlim(0, 10); ao.set_ylim(-0.8, 0.8); ao.set_xlabel('Time (s)', labelpad=1); ao.set_ylabel('Error (m)', labelpad=1)
+    ao.text(9.9, -sd - 0.03, f'band $\\pm\\sigma$ = {sd:.2f} m', ha='right', va='top', fontsize=7, color=BLUE)
+    x0 = 0.3; y = -0.66
+    ao.annotate('', (x0 + J['tau_s'], y), (x0, y), arrowprops=dict(arrowstyle='<->,head_length=0.25,head_width=0.12', lw=0.6, color='black', shrinkA=0, shrinkB=0))
+    ao.text(x0 + J['tau_s'] + 0.15, y, f'drift lasts $\\approx\\tau$ = {J["tau_s"]:.1f} s', ha='left', va='center', fontsize=7)
+    ao.legend(frameon=False, loc='lower right', bbox_to_anchor=(1.0, 0.99), ncol=2, fontsize=7, handlelength=1.4, borderaxespad=0, columnspacing=1.0)
+    ao.text(-0.17, 1.06, '(b) Distance error', transform=ao.transAxes, ha='left', va='bottom', fontsize=8, fontweight='bold')
+    fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.4 in page, all content placed inside
+    return fig
+
+
 def text_check(fig, name):
     """Smallest font size and any overlapping text boxes, at final size."""
     fig.canvas.draw(); r = fig.canvas.get_renderer()
@@ -548,5 +635,6 @@ def text_check(fig, name):
 if __name__ == '__main__':
     if Path('output/grids/blackout_hypothesis/results.csv').exists():
         export_maps(); export_pi(); export_pem_example(); export_filmstrip()
-    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows'), (fig4_pairs, 'fig4_pairs'), (fig4_dumbbell, 'fig4_dumbbell'), (fig_pem_example, 'fig_pem'), (fig_filmstrip, 'fig_filmstrip')):
+    if not (HERE / 'error_models.json').exists(): export_error_models()
+    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows'), (fig4_pairs, 'fig4_pairs'), (fig4_dumbbell, 'fig4_dumbbell'), (fig_pem_example, 'fig_pem'), (fig_filmstrip, 'fig_filmstrip'), (fig_error_models, 'fig_error_models')):
         text_check(fn(), name)
