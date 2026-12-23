@@ -1,0 +1,10 @@
+{
+ "run": "output/grids/sensor_breakdown_vanish_all/runs/ncap_ccrs_v50_i50__hidrive_l4dr_all_1x__seed5",
+ "seed": 5,
+ "perfect_sensor_trigger_s": 3.19,
+ "seen_again_s": 4.0,
+ "collision_s": 4.73,
+ "own_trigger_s": 4.0,
+ "first_brake_s": 4.2,
+ "impact_speed_kph": 43.5740004
+}

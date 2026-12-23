@@ -462,6 +462,64 @@ def fig_pem_example():
     f.tight_layout(h_pad=0.3); f.align_ylabels((a1, a2)); f.savefig(HERE / 'fig_pem_example.pdf', **SAVE); return f
 
 
+
+# Ego box (VW_Golf_Sportsvan_2015, OSC-NCAP-scenarios/OpenSCENARIO/NCAP/Catalogs/Vehicles/Vehicles.xosc): length, width, centre ahead of reference.
+EGO_L, EGO_W, EGO_CX = 4.358, 1.815, 1.349
+
+
+def export_filmstrip():
+    """Four frames of one full-model run (detection + distance + size, L4DR fit, HiDrive, AEB forgets) of Euro NCAP CCRs 50 km/h that
+    collides after a blackout covering the trigger. Run rule: the lowest colliding seed whose target is missed at the perfect-sensor
+    trigger time. Times are relative to that trigger (needs output/)."""
+    tref = json.load(open(PEM_RUN.replace('sensor_breakdown_vanish_all', 'sensor_breakdown_vanish_ccr').replace('l4dr_all_1x__seed', 'none__seed') + '0/summary.json'))['first_trigger_time_s']
+    for seed in range(20):
+        d = PEM_RUN + str(seed); S = json.load(open(d + '/summary.json'))
+        o = pd.read_csv(d + '/observations.csv.gz'); o = o.set_index(o.time_s.round(2))
+        if S['collision'] and not o.observation_valid.loc[round(tref, 2)]: break
+    e = pd.read_csv(d + '/ego.csv.gz'); e = e.set_index(e.time_s.round(2))  # times rounded to the 0.01 s step
+    p = pd.read_csv(d + '/perception_applied.tsv.gz', sep='\t'); p = p[p.object_name == p.object_name.iloc[0]]; p = p.set_index(p.time_s.round(2))
+    seen = o.index[(o.index > tref) & o.observation_valid.astype(bool)][0]; hit = S['collision_details']['time_s']
+    rows = []
+    for t, cap in ((round(tref - 1.0, 2), 'detected'), (round(tref, 2), 'missed'), (round(seen, 2), 'seen again, AEB brakes'), (round(hit, 2), 'collision')):
+        cx = e.x_m.loc[t] + EGO_CX * np.cos(e.heading_rad.loc[t]); cy = e.y_m.loc[t]; r, b = o.true_range_m.loc[t], np.radians(o.bearing_deg.loc[t])
+        valid = bool(o.observation_valid.loc[t])
+        rows.append(dict(t_s=t, t_rel_trigger_s=round(t - tref, 2), caption=cap, ego_speed_kph=e.speed_kph.loc[t], brake_active=bool(e.brake_active.loc[t]),
+                         lead_x_m=r * np.cos(b), lead_y_m=r * np.sin(b), lead_length_m=p['size_bearing.true_length_m'].loc[t], lead_width_m=p['size_bearing.true_width_m'].loc[t],
+                         seen=valid, perc_x_m=o.observed_center_x_m.loc[t] - cx if valid else np.nan, perc_y_m=o.observed_center_y_m.loc[t] - cy if valid else np.nan,
+                         perc_length_m=p['size_bearing.estimated_length_m'].loc[t] if valid else np.nan, perc_width_m=p['size_bearing.estimated_width_m'].loc[t] if valid else np.nan))
+    pd.DataFrame(rows).to_csv(HERE / 'filmstrip_frames.csv', index=False, float_format='%.3f')
+    json.dump(dict(run=d, seed=seed, perfect_sensor_trigger_s=tref, seen_again_s=float(seen), collision_s=hit, own_trigger_s=S['first_trigger_time_s'],
+                   first_brake_s=S['first_brake_time_s'], impact_speed_kph=S['collision_details']['ego_speed_kph']), open(HERE / 'filmstrip_frames.json', 'w'), indent=1)
+
+
+def fig_filmstrip():
+    """Single column, 3.4 x 2.6 in: four top-down frames of the lane, ego-centred (x = distance ahead of the ego's centre), same scale."""
+    F = pd.read_csv(HERE / 'filmstrip_frames.csv'); BLUE = '#0072B2'
+    f, axs = plt.subplots(len(F), 1, figsize=(3.4, 2.6), sharex=True)
+    X0, X1, LANE = -3.0, 42.0, 3.5  # covers the lead 1 s before the trigger (39 m ahead)
+    for ax, (_, r) in zip(axs, F.iterrows()):
+        ax.set_aspect('equal'); ax.set_xlim(X0, X1); ax.set_ylim(-LANE / 2 - 0.3, LANE / 2 + 0.3)
+        for yy in (-LANE / 2, LANE / 2): ax.axhline(yy, color='#8C8C8C', lw=0.5)
+        ego = CRASH if r.brake_active or r.caption.startswith('seen again') else '#BDBDBD'
+        ax.add_patch(plt.Rectangle((-EGO_L / 2, -EGO_W / 2), EGO_L, EGO_W, facecolor=ego, edgecolor='none', zorder=2))
+        ax.add_patch(plt.Rectangle((r.lead_x_m - r.lead_length_m / 2, r.lead_y_m - r.lead_width_m / 2), r.lead_length_m, r.lead_width_m,
+                                   facecolor='none', edgecolor='black', lw=0.8, zorder=3))
+        if r.seen:
+            ax.add_patch(plt.Rectangle((r.perc_x_m - r.perc_length_m / 2, r.perc_y_m - r.perc_width_m / 2), r.perc_length_m, r.perc_width_m,
+                                       facecolor='none', edgecolor=BLUE, lw=0.8, ls=(0, (2.5, 1.5)), zorder=4))
+        ax.set_yticks([]); ax.spines[['top', 'right', 'left']].set_visible(False)
+        if ax is not axs[-1]: ax.spines['bottom'].set_visible(False); ax.tick_params(axis='x', length=0)
+        tl = '0.0 s' if abs(r.t_rel_trigger_s) < 0.05 else f'{r.t_rel_trigger_s:+.1f} s'.replace('-', '\u2212')
+        ax.text(-0.03, 0.5, f'{tl}\n{r.caption}', transform=ax.transAxes, ha='right', va='center', fontsize=7.5, linespacing=1.0)
+    axs[-1].set_xlabel('Distance ahead of ego centre (m)')
+    f.legend(handles=[Patch(facecolor='#BDBDBD', label='ego'), Patch(facecolor=CRASH, label='ego, AEB'),
+                      Patch(facecolor='none', edgecolor='black', lw=0.8, label='true lead'),
+                      Patch(facecolor='none', edgecolor=BLUE, lw=0.8, ls=(0, (2.5, 1.5)), label='perceived lead')],
+             loc='upper center', ncol=4, frameon=False, fontsize=7, handlelength=1.3, columnspacing=0.8, handletextpad=0.4, bbox_to_anchor=(0.6, 1.0))
+    f.subplots_adjust(left=0.36, right=0.98, top=0.9, bottom=0.17, hspace=0.25)
+    f.savefig(HERE / 'fig_filmstrip.pdf', **SAVE); return f
+
+
 def text_check(fig, name):
     """Smallest font size and any overlapping text boxes, at final size."""
     fig.canvas.draw(); r = fig.canvas.get_renderer()
@@ -473,6 +531,6 @@ def text_check(fig, name):
 
 if __name__ == '__main__':
     if Path('output/grids/blackout_hypothesis/results.csv').exists():
-        export_maps(); export_pi(); export_pem_example()
-    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows'), (fig4_pairs, 'fig4_pairs'), (fig4_dumbbell, 'fig4_dumbbell'), (fig_pem_example, 'fig_pem')):
+        export_maps(); export_pi(); export_pem_example(); export_filmstrip()
+    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows'), (fig4_pairs, 'fig4_pairs'), (fig4_dumbbell, 'fig4_dumbbell'), (fig_pem_example, 'fig_pem'), (fig_filmstrip, 'fig_filmstrip')):
         text_check(fn(), name)
