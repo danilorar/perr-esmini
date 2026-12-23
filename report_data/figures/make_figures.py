@@ -620,7 +620,7 @@ def fig_error_models():
     ao.text(10.15, yd, 'drift', ha='left', va='center', fontsize=7, color=BLUE)
     ao.text(10.15, ye, 'drift + noise', ha='left', va='center', fontsize=7, color=LIGHT)
     fig.text(0.02, 1.155 / H, '(b)', ha='left', va='top', fontsize=8, fontweight='bold')
-    fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.2 in page, all content placed inside
+    fig.savefig(HERE / 'fig_error_models.pdf', bbox_inches='tight', pad_inches=0.01)  # tight crop, no white margin
     return fig
 
 
