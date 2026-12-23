@@ -391,6 +391,33 @@ def fig4_pairs():
     f.tight_layout(); f.savefig(HERE / 'fig4_predicted_vs_observed_pairs.pdf', **SAVE); return f
 
 
+
+def fig4_dumbbell():
+    """Single column, 3.4 x 3.2 in, rows as fig4_pairs: predicted rate (step-4 forward calculation) as a grey open circle, observed rate of
+    the detection-alone runs (seeds 0-219) as a vermillion dot with its 95 % Clopper-Pearson interval in light vermillion behind it,
+    and a thin grey line joining the two."""
+    I = pd.read_csv(RD / 'braking_check/iid_per_test.csv', index_col=0)
+    order = sorted(I.index, key=lambda t: (num[t]['closing_kph'], NAME[t]))
+    def cp(k, n): return (0.0 if k == 0 else beta.ppf(.025, k, n - k + 1), 1.0 if k == n else beta.ppf(.975, k + 1, n - k))
+    LIGHT, PGREY = '#F2B795', '#7A7A7A'  # light vermillion for the interval, grey for the predicted marker
+    f, ax = plt.subplots(figsize=(3.4, 3.2)); y = np.arange(len(order))
+    pr = 100 * I.loc[order, 'pred_markov'].to_numpy(); k = I.loc[order, 'crashes_markov'].to_numpy(); n = I.loc[order, 'runs'].to_numpy()
+    ob = 100 * k / n; ci = np.array([cp(int(a), int(b)) for a, b in zip(k, n)]) * 100
+    ax.hlines(y, ci[:, 0], ci[:, 1], color=LIGHT, lw=1.4, zorder=1)
+    ax.hlines(y, np.minimum(pr, ob), np.maximum(pr, ob), color='#8C8C8C', lw=0.8, zorder=2)
+    ax.scatter(ob, y, s=22, color=CRASH, edgecolor='none', zorder=3, clip_on=False)
+    ax.scatter(pr, y, s=22, facecolor='none', edgecolor=PGREY,  # open: an equal observed dot stays visible
+               linewidths=0.9, zorder=4, clip_on=False)
+    ax.set_yticks(y); ax.set_yticklabels([NAME[t] for t in order]); ax.set_ylim(len(order) - 0.5, -0.5)
+    ax.set_xlim(0, 14); ax.set_xticks(range(0, 15, 2)); ax.set_xlabel('Runs that crash (%)')
+    ax.grid(axis='x', color='#E5E5E5', lw=0.5); ax.set_axisbelow(True)
+    ax.tick_params(axis='y', length=0); ax.spines[['top', 'right', 'left']].set_visible(False)
+    ax.legend(handles=[Line2D([], [], ls='none', marker='o', ms=4.5, mfc='none', mec=PGREY, mew=0.9, label='predicted'),
+                       Line2D([], [], color=LIGHT, lw=1.4, marker='o', ms=4.5, mfc=CRASH, mec='none', label='observed (95 % CI)')],
+              loc='lower center', bbox_to_anchor=(0.4, 1.0), ncol=2, frameon=False, handlelength=1.6, columnspacing=1.5, borderaxespad=0.2, fontsize=7.5)
+    f.tight_layout(); f.savefig(HERE / 'fig4_predicted_vs_observed_dumbbell.pdf', **SAVE); return f
+
+
 def text_check(fig, name):
     """Smallest font size and any overlapping text boxes, at final size."""
     fig.canvas.draw(); r = fig.canvas.get_renderer()
@@ -403,5 +430,5 @@ def text_check(fig, name):
 if __name__ == '__main__':
     if Path('output/grids/blackout_hypothesis/results.csv').exists():
         export_maps(); export_pi()
-    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows'), (fig4_pairs, 'fig4_pairs')):
+    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows'), (fig4_pairs, 'fig4_pairs'), (fig4_dumbbell, 'fig4_dumbbell')):
         text_check(fn(), name)
