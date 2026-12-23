@@ -590,18 +590,29 @@ def export_error_models():
 def fig_error_models():
     """One 10 s example of what the AEB receives with the L4DR fit: frames seen or missed (detection chain), and the distance
     error on the frames it is seen (slow drift + frame noise). Both sampled with ERR_SEED; the window rule is in export_error_models."""
-    from matplotlib.patches import Rectangle
+    from matplotlib.patches import Rectangle, Circle, FancyArrowPatch
     J = json.load(open(HERE / 'error_models.json')); O = pd.read_csv(HERE / 'error_models_ou.csv')
     BLUE, LIGHT, DET = '#0072B2', '#56B4E9', '#4D4D4D'
     m = np.array(J['timeline_missed'], bool); t = O.t_s.to_numpy(); dt = J['dt_s']; sd = J['sigma_total_m']
     fig = plt.figure(figsize=(3.4, 2.4))
-    a1 = fig.add_axes([0.17, 0.78, 0.66, 0.12]); a2 = fig.add_axes([0.17, 0.135, 0.66, 0.575], sharex=a1)
+    ad = fig.add_axes([0.17, 0.74, 0.66, 0.25]); a1 = fig.add_axes([0.17, 0.585, 0.66, 0.08]); a2 = fig.add_axes([0.17, 0.135, 0.66, 0.4], sharex=a1)
+    # Markov chain: the two states have the colours of the frames below; a = chance per frame to lose the lead, q = to find it again
+    ad.set_xlim(-1.6, 4.6); ad.set_ylim(-0.95, 0.95); ad.set_aspect('equal'); ad.axis('off')
+    for x, k, c in ((0, 'D', DET), (3, 'M', CRASH)):
+        ad.add_patch(Circle((x, 0), 0.42, fc=c, ec='none')); ad.text(x, 0, k, ha='center', va='center', fontsize=8, color='white')
+    arr = dict(arrowstyle='-|>,head_length=2.5,head_width=1.3', lw=0.6, color='black', shrinkA=0, shrinkB=0)
+    ad.add_patch(FancyArrowPatch((0.3, 0.3), (2.7, 0.3), connectionstyle='arc3,rad=-0.35', **arr))
+    ad.add_patch(FancyArrowPatch((2.7, -0.3), (0.3, -0.3), connectionstyle='arc3,rad=-0.35', **arr))
+    ad.add_patch(FancyArrowPatch((-0.3, 0.3), (-0.3, -0.3), connectionstyle='arc3,rad=1.6', **arr))
+    ad.add_patch(FancyArrowPatch((3.3, -0.3), (3.3, 0.3), connectionstyle='arc3,rad=1.6', **arr))
+    ad.text(1.5, 0.76, '$a$', ha='center', va='bottom', fontsize=8); ad.text(1.5, -0.74, '$q$', ha='center', va='top', fontsize=8)
+    ad.text(-0.55, 0.62, 'detected', ha='right', va='bottom', fontsize=7); ad.text(3.55, 0.62, 'missed', ha='left', va='bottom', fontsize=7)
     # top: one box per 0.1 s frame
     for i, v in enumerate(m): a1.add_patch(Rectangle((i * dt + 0.012, 0), dt - 0.024, 1, fc=CRASH if v else DET, lw=0))
     a1.set_ylim(0, 1); a1.axis('off')
     a1.text(-0.25, 0.5, 'Lead\ndetected?', ha='right', va='center', fontsize=8, linespacing=1.0)
     b0 = int(np.argmax(m)); b1 = len(m) - int(np.argmax(m[::-1]))
-    a1.text((b0 + b1) / 2 * dt, 1.15, f'blackout {(b1 - b0) * dt:.1f} s', ha='center', va='bottom', fontsize=7, color=CRASH)
+    a1.text(b1 * dt + 0.1, 1.1, f'blackout {(b1 - b0) * dt:.1f} s', ha='left', va='bottom', fontsize=7, color=CRASH)
     a1.text(10.15, 0.5, 'frames\nof 0.1 s', ha='left', va='center', fontsize=7, linespacing=1.0)
     # bottom: distance error, missing while the lead is not detected
     drift = np.where(m, np.nan, O.drift_m); err = np.where(m, np.nan, O.error_m)
@@ -609,11 +620,11 @@ def fig_error_models():
     a2.axvspan(b0 * dt, b1 * dt, color=CRASH, alpha=0.12, lw=0, zorder=0)
     a2.plot(t + dt / 2, err, color=LIGHT, lw=0.6, zorder=2); a2.plot(t + dt / 2, drift, color=BLUE, lw=1.3, zorder=3)
     a2.axhline(0, color='black', lw=0.4, zorder=1)
-    a2.text((b0 + b1) / 2 * dt, -0.68, 'no\nvalue', ha='center', va='bottom', fontsize=7, color=CRASH, linespacing=1.0)
+    a2.text((b0 + b1) / 2 * dt, -0.7, 'no\nvalue', ha='center', va='bottom', fontsize=7, color=CRASH, linespacing=1.0)
     a2.set_xlim(0, 10); a2.set_ylim(-0.75, 0.75); a2.set_yticks([-0.5, 0, 0.5]); a2.set_yticklabels(['−0.5', '0', '0.5'])
     a2.set_xlabel('Time (s)', labelpad=1); a2.set_ylabel('Distance error (m)', labelpad=1)
     yd, ye = O.drift_m.iloc[-1], O.error_m.iloc[-1]
-    if abs(yd - ye) < 0.2: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.1, mid - s_ * 0.1
+    if abs(yd - ye) < 0.36: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.18, mid - s_ * 0.18
     a2.text(10.15, yd, 'slow drift', ha='left', va='center', fontsize=7, color=BLUE)
     a2.text(10.15, ye, 'with frame\nnoise', ha='left', va='center', fontsize=7, color=LIGHT, linespacing=1.0)
     fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.4 in page, all content placed inside
