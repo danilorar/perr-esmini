@@ -590,7 +590,7 @@ def fig_error_models():
     BLUE, LIGHT, DET = '#0072B2', '#56B4E9', '#4D4D4D'
     W, H = 3.4, 2.4; fig = plt.figure(figsize=(W, H))
     box = lambda x, y, w, h: fig.add_axes([x / W, y / H, w / W, h / H])  # positions in inches
-    ad = box(0.34, 1.68, 2.72, 0.66); ast = box(0.34, 1.46, 2.72, 0.13); ao = box(0.48, 0.3, 2.24, 0.92)
+    ad = box(0.34, 1.68, 2.72, 0.66); ast = box(0.34, 1.40, 2.72, 0.13); ao = box(0.48, 0.3, 2.24, 0.87)
     # (a) chain
     ad.set_xlim(-1.6, 4.6); ad.set_ylim(-0.95, 0.98); ad.set_aspect('equal'); ad.axis('off')
     for x, k, c in ((0, 'D', DET), (3, 'M', CRASH)):
@@ -619,7 +619,7 @@ def fig_error_models():
     if abs(yd - ye) < 0.22: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.11, mid - s_ * 0.11
     ao.text(10.15, yd, 'drift', ha='left', va='center', fontsize=7, color=BLUE)
     ao.text(10.15, ye, 'drift + noise', ha='left', va='center', fontsize=7, color=LIGHT)
-    fig.text(0.02, 1.34 / H, '(b)', ha='left', va='top', fontsize=8, fontweight='bold')
+    fig.text(0.02, 1.29 / H, '(b)', ha='left', va='top', fontsize=8, fontweight='bold')
     fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.4 in page, all content placed inside
     return fig
 
