@@ -564,15 +564,9 @@ def export_error_models():
         u = markov_draw(ERR_SEED, f, 1, f == 0)
         missed.append(u < p0 if f == 0 else (not (u < q)) if missed[-1] else (u < a))
     s = np.array(missed, bool); start = None
-    for i in range(n - 60):  # rule fixed before looking: first 60-frame window with exactly one burst of 6-7 frames, >= 10 frames from both edges
-        e = np.flatnonzero(np.diff(np.r_[0, s[i:i + 60].astype(int), 0]))
-        if len(e) == 2 and 6 <= e[1] - e[0] <= 7 and e[0] >= 10 and e[1] <= 50: start = i; break
-    k = int(s[start:start + 60].sum())
-    # Independent misses, drawn as detection_spatial_iid does (u = hash of seed, frame, id; missed if u < p0), same seed and id;
-    # rule: first 60-frame window with exactly k misses (k = the Markov burst length).
-    from pipeline.errors.frames import mix, ID_OFFSET, TO_UNIT
-    iid = np.array([((mix(mix(ERR_SEED) ^ mix(f) ^ mix(1 + ID_OFFSET)) >> 11) * TO_UNIT) < p0 for f in range(200000)])
-    c = np.convolve(iid.astype(int), np.ones(60, int), 'valid'); istart = int(np.flatnonzero(c == k)[0])
+    for i in range(n - 40):  # rule fixed before looking: first 40-frame window with exactly one burst, >= 8 frames from both edges
+        e = np.flatnonzero(np.diff(np.r_[0, s[i:i + 40].astype(int), 0]))
+        if len(e) == 2 and e[0] >= 8 and e[1] <= 32: start = i; break
     # Distance error over 10 s (100 frames), as the plugin: one stream, OU draws first, then the white-noise draws.
     stream = random.Random(f'{ERR_SEED}:example:1:range'); frames = 100
     z = np.array(fitted.ou(tau, period, [stream.gauss(0.0, 1.0) for _ in range(frames)]))
@@ -583,56 +577,49 @@ def export_error_models():
            'seed': ERR_SEED, 'dt_s': dt, 'p0': p0, 'T0_s': T0, 'a': a, 'q': q, 'check_q_dt_over_T0': dt / T0, 'check_a': p0 * q / (1 - p0),
            'band': f'{lo:g}-{hi:g} m', 'b_m': row['b_m'], 'sigma_x_m': sx, 'sigma_w_m': sw, 'sigma_m': sd, 'tau_s': tau,
            'share_error_within_1sigma': float(np.mean(np.abs(err) <= sd)),
-           'markov_seed': ERR_SEED, 'markov_start_frame': int(start), 'markov_missed': s[start:start + 60].astype(int).tolist(), 'markov_misses': k,
-           'markov_rule': 'first 60-frame window with exactly one burst of 6-7 frames, >= 10 frames from both edges',
-           'iid_seed': ERR_SEED, 'iid_start_frame': istart, 'iid_missed': iid[istart:istart + 60].astype(int).tolist(),
-           'iid_misses': int(iid[istart:istart + 60].sum()), 'iid_rule': 'first 60-frame window with the same number of misses as the Markov row',
-           'iid_share_of_windows_with_k_misses': float(np.mean(c == k)), 'iid_share_of_windows_with_k_or_more': float(np.mean(c >= k))}
+           'strip_start_frame': int(start), 'strip_missed': s[start:start + 40].astype(int).tolist(),
+           'strip_rule': 'first 40-frame window with exactly one burst, >= 8 frames from both edges'}
     json.dump(out, open(HERE / 'error_models.json', 'w'), indent=1)
     return out
 
 
 def fig_error_models():
-    """(a) the detection chain, and 60 frames of it next to 60 independent frames with the same number of misses;
-    (b) a 10 s sample of the range error (bias left out). L4DR fit, near range."""
+    """(a) the detection chain and a 40-frame sample of it; (b) a 10 s sample of the distance error (bias left out). L4DR fit, near range."""
     from matplotlib.patches import Rectangle, Circle, FancyArrowPatch
     J = json.load(open(HERE / 'error_models.json')); O = pd.read_csv(HERE / 'error_models_ou.csv')
     BLUE, LIGHT, DET = '#0072B2', '#56B4E9', '#4D4D4D'
     W, H = 3.4, 2.2; fig = plt.figure(figsize=(W, H))
     box = lambda x, y, w, h: fig.add_axes([x / W, y / H, w / W, h / H])  # positions in inches
-    ad = box(0.8, 1.68, 2.4, 0.46); sm = box(0.8, 1.40, 2.4, 0.1); si = box(0.8, 1.24, 2.4, 0.1); ao = box(0.48, 0.3, 2.24, 0.72)
+    ad = box(0.34, 1.61, 2.72, 0.46); ast = box(0.34, 1.33, 2.72, 0.13); ao = box(0.48, 0.3, 2.24, 0.80)
     # (a) chain
     ad.set_xlim(-1.6, 4.6); ad.set_ylim(-0.95, 0.98); ad.set_aspect('equal'); ad.axis('off')
     for x, k, c in ((0, 'D', DET), (3, 'M', CRASH)):
-        ad.add_patch(Circle((x, 0), 0.42, fc=c, ec='none')); ad.text(x, 0, k, ha='center', va='center', fontsize=7, color='white')
-    arr = dict(arrowstyle='-|>,head_length=2.2,head_width=1.1', lw=0.6, color='black', shrinkA=0, shrinkB=0)
+        ad.add_patch(Circle((x, 0), 0.42, fc=c, ec='none')); ad.text(x, 0, k, ha='center', va='center', fontsize=8, color='white')
+    arr = dict(arrowstyle='-|>,head_length=2.5,head_width=1.3', lw=0.6, color='black', shrinkA=0, shrinkB=0)
     ad.add_patch(FancyArrowPatch((0.3, 0.3), (2.7, 0.3), connectionstyle='arc3,rad=-0.35', **arr))
     ad.add_patch(FancyArrowPatch((2.7, -0.3), (0.3, -0.3), connectionstyle='arc3,rad=-0.35', **arr))
     ad.add_patch(FancyArrowPatch((-0.3, 0.3), (-0.3, -0.3), connectionstyle='arc3,rad=1.6', **arr))
     ad.add_patch(FancyArrowPatch((3.3, -0.3), (3.3, 0.3), connectionstyle='arc3,rad=1.6', **arr))
-    ad.text(1.5, 0.76, '$a$', ha='center', va='bottom', fontsize=7); ad.text(1.5, -0.74, '$q$', ha='center', va='top', fontsize=7)
+    ad.text(1.5, 0.76, '$a$', ha='center', va='bottom', fontsize=8); ad.text(1.5, -0.74, '$q$', ha='center', va='top', fontsize=8)
     fig.text(0.02, 0.99, '(a)', ha='left', va='top', fontsize=8, fontweight='bold')
-    # two 60-frame rows with the same number of misses
-    for ax, key, name in ((sm, 'markov_missed', 'Markov'), (si, 'iid_missed', 'independent')):
-        m = J[key]; ax.set_xlim(0, len(m)); ax.set_ylim(0, 1); ax.axis('off')
-        for i, v in enumerate(m): ax.add_patch(Rectangle((i + 0.1, 0), 0.8, 1, fc=CRASH if v else DET, lw=0))
-        ax.text(-0.8, 0.5, name, ha='right', va='center', fontsize=7)
-    m = J['markov_missed']; b0 = m.index(1); b1 = len(m) - m[::-1].index(1); yb = 1.35
-    sm.plot([b0 + 0.1, b0 + 0.1, b1 - 0.1, b1 - 0.1], [yb - 0.25, yb, yb, yb - 0.25], color='black', lw=0.6, clip_on=False)
-    sm.text((b0 + b1) / 2, yb + 0.15, 'blackout', ha='center', va='bottom', fontsize=7)
-    # (b) range error, bias left out (unchanged)
+    # 40-frame sample of the chain, bracket over the missed frames
+    m = J['strip_missed']; ast.set_xlim(0, len(m)); ast.set_ylim(0, 1); ast.axis('off')
+    for i, v in enumerate(m): ast.add_patch(Rectangle((i + 0.08, 0), 0.84, 1, fc=CRASH if v else DET, lw=0))
+    b0 = m.index(1); b1 = len(m) - m[::-1].index(1); yb = 1.25
+    ast.plot([b0 + 0.08, b0 + 0.08, b1 - 0.08, b1 - 0.08], [yb - 0.18, yb, yb, yb - 0.18], color='black', lw=0.6, clip_on=False)
+    ast.text((b0 + b1) / 2, yb + 0.12, 'blackout', ha='center', va='bottom', fontsize=7)
+    # (b) distance error, bias left out
     t, sd = O.t_s.to_numpy(), J['sigma_m']
     ao.axhspan(-sd, sd, color=LIGHT, alpha=0.18, lw=0, zorder=0)
     ao.axhline(0, color='black', lw=0.4, zorder=1)
     ao.plot(t, O.error_m, color=LIGHT, lw=0.6, zorder=2); ao.plot(t, O.drift_m, color=BLUE, lw=1.3, zorder=3)
-    ao.set_xlim(0, 10); ao.set_ylim(-0.6, 0.6); ao.spines[['top', 'right']].set_visible(False)
-    ao.set_yticks([-0.5, 0, 0.5]); ao.set_yticklabels(['−0.5', '0', '0.5'])
+    ao.set_xlim(0, 10); ao.set_ylim(-0.6, 0.6); ao.spines[['top', 'right']].set_visible(False); ao.set_yticks([-0.5, 0, 0.5]); ao.set_yticklabels(['−0.5', '0', '0.5'])
     ao.set_xticks([0, 2, 4, 6, 8, 10]); ao.set_xlabel('Time (s)', labelpad=1); ao.set_ylabel('Range error (m)', labelpad=1)
     yd, ye = O.drift_m.iloc[-1], O.error_m.iloc[-1]
-    if abs(yd - ye) < 0.24: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.12, mid - s_ * 0.12
+    if abs(yd - ye) < 0.22: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.11, mid - s_ * 0.11
     ao.text(10.15, yd, 'drift', ha='left', va='center', fontsize=7, color=BLUE)
     ao.text(10.15, ye, 'drift + noise', ha='left', va='center', fontsize=7, color=LIGHT)
-    fig.text(0.02, 1.12 / H, '(b)', ha='left', va='top', fontsize=8, fontweight='bold')
+    fig.text(0.02, 1.22 / H, '(b)', ha='left', va='top', fontsize=8, fontweight='bold')
     fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.2 in page, all content placed inside
     return fig
 
