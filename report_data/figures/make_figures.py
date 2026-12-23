@@ -369,6 +369,28 @@ def fig4_rows():
     f.tight_layout(); f.savefig(HERE / 'fig4_predicted_vs_observed_rows.pdf', **SAVE); return f
 
 
+
+def fig4_pairs():
+    """Single column, 3.4 x 3.2 in: one row per test, sorted by closing speed (10 km/h at the top), two thin bars per row: predicted crash
+    rate (step-4 forward calculation, 5 s map) in the 'no crash' grey, and observed rate of the detection-alone runs (Markov misses,
+    seeds 0-219) in vermillion with its 95 % Clopper-Pearson interval."""
+    I = pd.read_csv(RD / 'braking_check/iid_per_test.csv', index_col=0)
+    order = sorted(I.index, key=lambda t: (num[t]['closing_kph'], NAME[t]))
+    def cp(k, n): return (0.0 if k == 0 else beta.ppf(.025, k, n - k + 1), 1.0 if k == n else beta.ppf(.975, k + 1, n - k))
+    f, ax = plt.subplots(figsize=(3.4, 3.2)); h = 0.34; y = np.arange(len(order))
+    pr = 100 * I.loc[order, 'pred_markov'].to_numpy(); k = I.loc[order, 'crashes_markov'].to_numpy(); n = I.loc[order, 'runs'].to_numpy()
+    ob = 100 * k / n; ci = np.array([cp(int(a), int(b)) for a, b in zip(k, n)]) * 100
+    ax.barh(y - h / 2, pr, height=h, color=NOCRASH, edgecolor='#8C8C8C', linewidth=0.4, label='predicted', zorder=2)  # edge: light grey on white
+    ax.barh(y + h / 2, ob, height=h, color=CRASH, edgecolor='none', label='observed (95 % CI)', zorder=2)
+    ax.errorbar(ob, y + h / 2, xerr=[ob - ci[:, 0], ci[:, 1] - ob], fmt='none', ecolor='black', elinewidth=0.6, capsize=1.5, capthick=0.6, zorder=3)
+    ax.set_yticks(y); ax.set_yticklabels([NAME[t] for t in order]); ax.set_ylim(len(order) - 0.5, -0.5)
+    ax.set_xlim(0, 14); ax.set_xticks(range(0, 15, 2)); ax.set_xlabel('Runs that crash (%)')
+    ax.tick_params(axis='y', length=0); ax.spines[['top', 'right', 'left']].set_visible(False)
+    ax.legend(loc='lower center', bbox_to_anchor=(0.4, 1.0), ncol=2, frameon=False, handlelength=1.4, handleheight=0.7, columnspacing=1.5,
+              borderaxespad=0.2, fontsize=7.5)
+    f.tight_layout(); f.savefig(HERE / 'fig4_predicted_vs_observed_pairs.pdf', **SAVE); return f
+
+
 def text_check(fig, name):
     """Smallest font size and any overlapping text boxes, at final size."""
     fig.canvas.draw(); r = fig.canvas.get_renderer()
@@ -381,5 +403,5 @@ def text_check(fig, name):
 if __name__ == '__main__':
     if Path('output/grids/blackout_hypothesis/results.csv').exists():
         export_maps(); export_pi()
-    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows')):
+    for fn, name in ((fig2, 'fig2'), (lambda: fig2(col=True), 'fig2_col'), (lambda: fig2(col=True, pi=True), 'fig2_pi'), (fig2_pred, 'fig2_pred'), (fig3, 'fig3'), (fig3_survival, 'fig3_surv'), (fig4, 'fig4'), (fig4_scatter, 'fig4_scatter'), (fig4_rows, 'fig4_rows'), (fig4_pairs, 'fig4_pairs')):
         text_check(fn(), name)
