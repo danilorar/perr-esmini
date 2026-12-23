@@ -563,6 +563,13 @@ def export_error_models():
             e = np.flatnonzero(np.diff(np.r_[0, w.astype(int), 0]))
             if len(e) == 2 and 4 <= e[1] - e[0] <= 10 and e[0] >= 8 and e[1] <= 32: start = i; break
     strip = s[start:start + 40]
+    # 10 s timeline (100 frames): first window with exactly one burst of 4-10 frames that starts between frames 30 and 60.
+    start100 = None
+    for i in range(0, n - 100):
+        w = s[i:i + 100]
+        if w.any():
+            e = np.flatnonzero(np.diff(np.r_[0, w.astype(int), 0]))
+            if len(e) == 2 and 4 <= e[1] - e[0] <= 10 and 30 <= e[0] <= 60: start100 = i; break
     # OU sample, 10 s, stationary start.
     rho = np.exp(-dt / tau); z = [rng.standard_normal()]
     for _ in range(99): z.append(rho * z[-1] + np.sqrt(1 - rho ** 2) * rng.standard_normal())
@@ -574,48 +581,41 @@ def export_error_models():
                'dt_s': dt, 'p_miss': p, 'q': q, 'a': a, 'tau_s': tau, 'sigma_ou_m': near['sigma_ou_m'], 'sigma_white_m': near['sigma_white_m'],
                'sigma_total_m': float(np.hypot(near['sigma_ou_m'], near['sigma_white_m'])), 'bias_m_left_out': near['b_m'],
                'strip_start_frame': int(start), 'strip_missed': strip.astype(int).tolist(),
-               'strip_rule': 'first 40-frame window with exactly one burst of 4-10 frames, >= 8 frames from each edge'},
+               'strip_rule': 'first 40-frame window with exactly one burst of 4-10 frames, >= 8 frames from each edge',
+               'timeline_start_frame': int(start100), 'timeline_missed': s[start100:start100 + 100].astype(int).tolist(),
+               'timeline_rule': 'first 100-frame window with exactly one burst of 4-10 frames starting at frame 30-60'},
               open(HERE / 'error_models.json', 'w'), indent=1)
 
 
 def fig_error_models():
-    from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
+    """One 10 s example of what the AEB receives with the L4DR fit: frames seen or missed (detection chain), and the distance
+    error on the frames it is seen (slow drift + frame noise). Both sampled with ERR_SEED; the window rule is in export_error_models."""
+    from matplotlib.patches import Rectangle
     J = json.load(open(HERE / 'error_models.json')); O = pd.read_csv(HERE / 'error_models_ou.csv')
     BLUE, LIGHT, DET = '#0072B2', '#56B4E9', '#4D4D4D'
+    m = np.array(J['timeline_missed'], bool); t = O.t_s.to_numpy(); dt = J['dt_s']; sd = J['sigma_total_m']
     fig = plt.figure(figsize=(3.4, 2.4))
-    ad = fig.add_axes([0.0, 0.67, 1.0, 0.31]); ast = fig.add_axes([0.06, 0.575, 0.88, 0.055]); ao = fig.add_axes([0.14, 0.13, 0.65, 0.35])
-    # (a) two-state chain, symbols only
-    ad.set_xlim(-2.6, 5.6); ad.set_ylim(-0.95, 1.0); ad.set_aspect('equal'); ad.axis('off')
-    R = 0.42; P = {'D': (0, 0), 'M': (3, 0)}
-    for k, c in (('D', DET), ('M', CRASH)):
-        ad.add_patch(Circle(P[k], R, fc='white', ec=c, lw=1.0)); ad.text(*P[k], k, ha='center', va='center', fontsize=9, color=c)
-    arr = dict(arrowstyle='-|>,head_length=3,head_width=1.6', lw=0.7, color='black', shrinkA=0, shrinkB=0)
-    ad.add_patch(FancyArrowPatch((0.3, 0.3), (2.7, 0.3), connectionstyle='arc3,rad=-0.35', **arr))
-    ad.add_patch(FancyArrowPatch((2.7, -0.3), (0.3, -0.3), connectionstyle='arc3,rad=-0.35', **arr))
-    ad.text(1.5, 0.78, '$a$', ha='center', va='bottom', fontsize=8)
-    ad.text(1.5, -0.74, '$q$', ha='center', va='top', fontsize=8)
-    ad.add_patch(FancyArrowPatch((-0.3, 0.3), (-0.3, -0.3), connectionstyle='arc3,rad=1.6', **arr))
-    ad.add_patch(FancyArrowPatch((3.3, -0.3), (3.3, 0.3), connectionstyle='arc3,rad=1.6', **arr))
-    ad.text(-2.6, 0.98, '(a) Detection', ha='left', va='top', fontsize=8, fontweight='bold')
-    # example strip sampled from the chain, burst marked with a bracket below
-    m = J['strip_missed']; ast.set_xlim(0, len(m)); ast.set_ylim(-1.3, 1); ast.axis('off')
-    for i, v in enumerate(m): ast.add_patch(Rectangle((i + 0.08, 0.05), 0.84, 0.9, fc=CRASH if v else DET, lw=0))
-    b0 = m.index(1); b1 = len(m) - m[::-1].index(1); yb = -0.12
-    ast.plot([b0 + 0.08, b0 + 0.08, b1 - 0.08, b1 - 0.08], [yb + 0.12, yb, yb, yb + 0.12], color='black', lw=0.6, clip_on=False)
-    ast.text((b0 + b1) / 2, yb - 0.1, 'blackout', ha='center', va='top', fontsize=7)
-    # (b) distance error, direct labels at the right end
-    t, sd = O.t_s.to_numpy(), J['sigma_total_m']
-    ao.axhspan(-sd, sd, color=LIGHT, alpha=0.18, lw=0, zorder=0)
-    ao.plot(t, O.error_m, color=LIGHT, lw=0.6, zorder=2)
-    ao.plot(t, O.drift_m, color=BLUE, lw=1.3, zorder=3)
-    ao.axhline(0, color='black', lw=0.4, zorder=1)
-    ao.set_xlim(0, 10); ao.set_ylim(-0.8, 0.8); ao.set_yticks([-0.5, 0, 0.5]); ao.set_yticklabels(['−0.5', '0', '0.5'])
-    ao.set_xlabel('Time (s)', labelpad=1); ao.set_ylabel('Error (m)', labelpad=1)
+    a1 = fig.add_axes([0.17, 0.78, 0.66, 0.12]); a2 = fig.add_axes([0.17, 0.135, 0.66, 0.575], sharex=a1)
+    # top: one box per 0.1 s frame
+    for i, v in enumerate(m): a1.add_patch(Rectangle((i * dt + 0.012, 0), dt - 0.024, 1, fc=CRASH if v else DET, lw=0))
+    a1.set_ylim(0, 1); a1.axis('off')
+    a1.text(-0.25, 0.5, 'Lead\ndetected?', ha='right', va='center', fontsize=8, linespacing=1.0)
+    b0 = int(np.argmax(m)); b1 = len(m) - int(np.argmax(m[::-1]))
+    a1.text((b0 + b1) / 2 * dt, 1.15, f'blackout {(b1 - b0) * dt:.1f} s', ha='center', va='bottom', fontsize=7, color=CRASH)
+    a1.text(10.15, 0.5, 'frames\nof 0.1 s', ha='left', va='center', fontsize=7, linespacing=1.0)
+    # bottom: distance error, missing while the lead is not detected
+    drift = np.where(m, np.nan, O.drift_m); err = np.where(m, np.nan, O.error_m)
+    a2.axhspan(-sd, sd, color=LIGHT, alpha=0.18, lw=0, zorder=0)
+    a2.axvspan(b0 * dt, b1 * dt, color=CRASH, alpha=0.12, lw=0, zorder=0)
+    a2.plot(t + dt / 2, err, color=LIGHT, lw=0.6, zorder=2); a2.plot(t + dt / 2, drift, color=BLUE, lw=1.3, zorder=3)
+    a2.axhline(0, color='black', lw=0.4, zorder=1)
+    a2.text((b0 + b1) / 2 * dt, -0.68, 'no\nvalue', ha='center', va='bottom', fontsize=7, color=CRASH, linespacing=1.0)
+    a2.set_xlim(0, 10); a2.set_ylim(-0.75, 0.75); a2.set_yticks([-0.5, 0, 0.5]); a2.set_yticklabels(['−0.5', '0', '0.5'])
+    a2.set_xlabel('Time (s)', labelpad=1); a2.set_ylabel('Distance error (m)', labelpad=1)
     yd, ye = O.drift_m.iloc[-1], O.error_m.iloc[-1]
-    if abs(yd - ye) < 0.22: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.11, mid - s_ * 0.11
-    ao.text(10.15, yd, 'drift', ha='left', va='center', fontsize=7, color=BLUE, clip_on=False)
-    ao.text(10.15, ye, 'drift + noise', ha='left', va='center', fontsize=7, color=LIGHT, clip_on=False)
-    ao.text(-0.2, 1.05, '(b) Distance error', transform=ao.transAxes, ha='left', va='bottom', fontsize=8, fontweight='bold')
+    if abs(yd - ye) < 0.2: mid = (yd + ye) / 2; s_ = 1 if yd >= ye else -1; yd, ye = mid + s_ * 0.1, mid - s_ * 0.1
+    a2.text(10.15, yd, 'slow drift', ha='left', va='center', fontsize=7, color=BLUE)
+    a2.text(10.15, ye, 'with frame\nnoise', ha='left', va='center', fontsize=7, color=LIGHT, linespacing=1.0)
     fig.savefig(HERE / 'fig_error_models.pdf')  # exact 3.4 x 2.4 in page, all content placed inside
     return fig
 
